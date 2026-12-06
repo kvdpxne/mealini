@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue'
 import {storeToRefs} from 'pinia'
-import {Link2, Package, Plus, Share2} from 'lucide-vue-next'
+import {Link2, ListChecks, Package, Plus, Share2} from 'lucide-vue-next'
 import {useShoppingStore} from '@/stores/shopping.store'
 import {useShoppingView} from '@/composables/useShoppingView'
 import ShoppingStoreBar from '@/components/shopping/ShoppingStoreBar.vue'
@@ -18,11 +18,16 @@ import {useShoppingSetsStore} from '@/stores/shoppingSets.store'
 import SaveCurrentListModal from '@/components/shopping/SaveCurrentListModal.vue'
 import AddFromSetModal from '@/components/shopping/AddFromSetModal.vue'
 import ShareShoppingListModal from '@/components/shopping/ShareShoppingListModal.vue'
+import DropdownMenu from '@/components/shared/DropdownMenu.vue'
+import DropdownMenuItem from '@/components/shared/DropdownMenuItem.vue'
+import Pagination from '@/components/shared/Pagination.vue'
+import CollapsibleAdd from '@/components/shared/CollapsibleAdd.vue'
 
 const shoppingStore = useShoppingStore()
 const {error} = storeToRefs(shoppingStore)
 
 const shoppingSetsStore = useShoppingSetsStore()
+const showAddForm = ref(false)
 const showSaveSet = ref(false)
 const showAddFromSet = ref(false)
 const showShareLink = ref(false)
@@ -36,8 +41,8 @@ const {
   stores, zones, currentMapUrl,
   isOnline,
   movingAll,
-  search, newItem, newQuantity, newUnit, newNote,
-  toBuy, isSearchActive,
+  search, sort, newItem, newQuantity, newUnit, newNote,
+  toBuy, toBuyPagination, isSearchActive,
   activeStore, routeSortEnabled, useGroupedView, showBoughtSection,
   groups, zoneIdFor,
   selectStore,
@@ -49,11 +54,29 @@ const {
   bought,
   clearError,
 } = useShoppingView()
+
+const showQuickAdd = ref(false)
+
+const {
+  paginated: paginatedToBuy,
+  page: toBuyPage,
+  pageSize: toBuyPageSize,
+  total: toBuyTotal,
+  totalPages: toBuyTotalPages,
+  goTo: toBuyGoTo,
+  setPageSize: toBuySetPageSize,
+} = toBuyPagination
 </script>
 
 <template>
   <div class="shopping-view">
-    <h1>Lista zakupów</h1>
+    <header class="page-head">
+      <h1>Lista zakupów</h1>
+      <p class="sub">
+        Wspólna lista z partnerem. Grupuj produkty po strefach sklepu,
+        udostępniaj linkiem lub wysyłaj do Google Keep.
+      </p>
+    </header>
 
     <ShoppingStoreBar
       :stores="stores"
@@ -75,18 +98,31 @@ const {
       :map-url="currentMapUrl"
     />
 
-    <ShoppingAddForm
-      v-model:name="newItem"
-      v-model:quantity="newQuantity"
-      v-model:unit="newUnit"
-      v-model:note="newNote"
+    <CollapsibleAdd v-model:open="showAddForm" label="Dodaj pozycję" :disabled="!isOnline">
+      <ShoppingAddForm
+        v-model:name="newItem"
+        v-model:quantity="newQuantity"
+        v-model:unit="newUnit"
+        v-model:note="newNote"
+        :disabled="!isOnline"
+        @submit="handleAdd"
+      />
+    </CollapsibleAdd>
+
+    <CollapsibleAdd
+      v-if="suggestions.length > 0"
+      v-model:open="showQuickAdd"
+      label="Szybkie dodanie"
       :disabled="!isOnline"
-      @submit="handleAdd"
-    />
-
-    <QuickAddChips :suggestions="suggestions" :disabled="!isOnline" @add="handleQuickAdd"/>
-
-    <ShoppingFilters v-model:search="search"/>
+    >
+      <QuickAddChips
+        :show-label="false"
+        :suggestions="suggestions"
+        :disabled="!isOnline"
+        @add="handleQuickAdd"
+      />
+    </CollapsibleAdd>
+    <ShoppingFilters v-model:search="search" v-model:sort="sort" />
 
     <ErrorBanner v-if="error" :message="error" @dismiss="clearError"/>
 
@@ -94,44 +130,47 @@ const {
       <div class="section-head">
         <h2>Do kupienia <span v-if="toBuy.length" class="count">({{ toBuy.length }})</span></h2>
 
-        <div class="bulk-actions">
-          <button
-            class="secondary"
-            :disabled="!isOnline"
-            title="Wygeneruj link do odhaczania przez inną osobę"
-            @click="showShareLink = true"
-          >
-            <Link2 :size="14"/>
-            <span>Udostępnij link</span>
-          </button>
-          <button
-            class="secondary"
-            :disabled="!isOnline"
-            title="Skopiuj lub udostępnij jako tekst (Google Keep)"
-            @click="showShareText = true"
-          >
-            <Share2 :size="14"/>
-            <span>Wyślij do Keep</span>
-          </button>
+        <div class="section-actions">
+          <!-- Menu zestawów -->
+          <DropdownMenu label="Zestawy zakupów">
+            <DropdownMenuItem
+              v-if="hasItemsToSave"
+              :icon="Package"
+              :disabled="!isOnline"
+              @click="showSaveSet = true"
+            >
+              Zapisz jako zestaw
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="hasSetToOffer"
+              :icon="Plus"
+              :disabled="!isOnline"
+              @click="showAddFromSet = true"
+            >
+              Dodaj z zestawu
+            </DropdownMenuItem>
+            <DropdownMenuItem :icon="ListChecks" to="/sets">
+              Zarządzaj zestawami
+            </DropdownMenuItem>
+          </DropdownMenu>
 
-          <button
-            v-if="hasItemsToSave"
-            class="secondary"
-            :disabled="!isOnline"
-            @click="showSaveSet = true"
-          >
-            <Package :size="14"/>
-            <span>Zapisz jako zestaw</span>
-          </button>
-          <button
-            v-if="hasSetToOffer"
-            class="secondary"
-            :disabled="!isOnline"
-            @click="showAddFromSet = true"
-          >
-            <Plus :size="14"/>
-            <span>Dodaj z zestawu</span>
-          </button>
+          <!-- Menu udostępniania -->
+          <DropdownMenu label="Udostępnij listę">
+            <DropdownMenuItem
+              :icon="Link2"
+              :disabled="!isOnline"
+              @click="showShareLink = true"
+            >
+              Udostępnij link
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              :icon="Share2"
+              :disabled="!isOnline"
+              @click="showShareText = true"
+            >
+              Wyślij do Keep
+            </DropdownMenuItem>
+          </DropdownMenu>
         </div>
       </div>
 
@@ -152,10 +191,10 @@ const {
       />
       <ShoppingItemList
         v-else
-        :items="toBuy"
+        :items="paginatedToBuy"
         :loading="loading"
         :disabled="!isOnline"
-        empty-text="..."
+        :empty-text="isSearchActive ? 'Brak wyników.' : 'Nic do kupienia.'"
         @toggle="handleToggle"
         @delete="handleDelete"
         @move-to-fridge="handleMoveToFridge"
@@ -163,6 +202,14 @@ const {
         @update-quantity="handleUpdateQuantity"
         @update-note="handleUpdateNote"
         @update-image="handleUpdateImage"
+      />
+      <Pagination
+        :page="toBuyPage"
+        :total-pages="toBuyTotalPages"
+        :page-size="toBuyPageSize"
+        :total="toBuyTotal"
+        @update:page="toBuyGoTo"
+        @update:page-size="toBuySetPageSize"
       />
     </section>
 
@@ -213,6 +260,7 @@ const {
   margin-top: 0.5rem;
 }
 
+/* rozszerz .secondary o linki RouterLink */
 .secondary {
   display: inline-flex;
   align-items: center;
@@ -223,6 +271,9 @@ const {
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: inherit;
 }
 
 .secondary:hover:not(:disabled) {
@@ -232,5 +283,55 @@ const {
 .secondary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.shopping-view h1 {
+  margin: 0 0 1rem;
+}
+
+.shopping-view h2 {
+  font-size: 1.05rem;
+  margin: 0;
+  color: #374151;
+}
+
+.count {
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.section-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.shopping-view h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.sub {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 </style>

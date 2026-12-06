@@ -2,17 +2,18 @@
 import {Plus} from 'lucide-vue-next'
 import type {ShoppingSuggestion} from '@/services/shopping-history.service'
 
-defineProps<{
+withDefaults(defineProps<{
   suggestions: ShoppingSuggestion[]
   disabled?: boolean
-}>()
+  showLabel?: boolean
+}>(), { showLabel: true })
 
 const emit = defineEmits<{ (e: 'add', name: string): void }>()
 </script>
 
 <template>
   <div v-if="suggestions.length > 0" class="quick-add">
-    <span class="quick-add__label">Często kupujesz:</span>
+    <span v-if="showLabel" class="quick-add__label">Często kupujesz:</span>
     <div class="quick-add__chips">
       <button
         v-for="s in suggestions"

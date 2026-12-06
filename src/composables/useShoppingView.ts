@@ -8,7 +8,7 @@ import {useProductLocationsStore} from '@/stores/productLocations.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
-import {useShoppingItems} from '@/composables/useShoppingItems'
+import {type ShoppingSort, useShoppingItems} from '@/composables/useShoppingItems'
 import {useShoppingLocationGroups} from '@/composables/useShoppingLocationGroups'
 import {useSelectedStore} from '@/composables/useSelectedStore'
 import {useRouteSortPreference} from '@/composables/useRouteSortPreference'
@@ -16,6 +16,7 @@ import {useOnlineStatus} from '@/composables/useOnlineStatus'
 import {useUserPreferences} from '@/composables/useUserPreferences'
 import {useToastStore} from '@/stores/toast.store'
 import type {ShoppingListItem} from '@/types/database.types'
+import {usePagination} from '@/composables/usePagination'
 
 export function useShoppingView() {
   const shoppingStore = useShoppingStore()
@@ -39,6 +40,7 @@ export function useShoppingView() {
   const {isEnabled, setEnabled} = useRouteSortPreference()
 
   const search = ref('')
+  const sort = ref<ShoppingSort>('name-asc')
   const newItem = ref('')
   const newQuantity = ref(1)
   const newUnit = ref('szt')
@@ -62,7 +64,14 @@ export function useShoppingView() {
   )
   const showBoughtSection = computed(() => bought.value.length > 0 || loading.value)
 
-  const {groups, zoneIdFor} = useShoppingLocationGroups(toBuy, zones, locations)
+  const toBuyPagination = usePagination(toBuy, {
+    initialPageSize: 20,
+    resetKey: computed(
+      () => `${search.value}|${sort.value}|${activeStoreId.value}|${useGroupedView.value}`,
+    ),
+  })
+
+  const {groups, zoneIdFor} = useShoppingLocationGroups(toBuyPagination.paginated, zones, locations)
 
   function handleToggleRouteSort(enabled: boolean) {
     if (!activeStoreId.value) return
@@ -109,6 +118,7 @@ export function useShoppingView() {
       )
       return true as const
     }, {success: 'Dodano do listy'})
+    toBuyPagination.reset()
     if (result && preferences.value.clearInputAfterAdd) {
       newItem.value = ''
       newQuantity.value = 1
@@ -123,6 +133,7 @@ export function useShoppingView() {
       await shoppingStore.addItem(authStore.householdId!, name)
       return true as const
     }, {success: `Dodano: ${name}`})
+    toBuyPagination.reset()
   }
 
   async function handleToggle(id: string) {
@@ -251,8 +262,8 @@ export function useShoppingView() {
     items, suggestions, error, loading,
     stores, zones, currentMapUrl,
     isOnline, preferences, movingAll,
-    search, newItem, newQuantity, newUnit, newNote,
-    toBuy, bought, isSearchActive,
+    search, sort, newItem, newQuantity, newUnit, newNote,
+    toBuy, toBuyPagination, bought, isSearchActive,
     activeStoreId, activeStore, routeSortEnabled, useGroupedView, showBoughtSection,
     groups, zoneIdFor,
     selectStore, handleToggleRouteSort,

@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import {toRef} from 'vue'
 import {PackagePlus} from 'lucide-vue-next'
 import ShoppingItemList from './ShoppingItemList.vue'
+import Pagination from '@/components/shared/Pagination.vue'
+import {usePagination} from '@/composables/usePagination'
 import type {ShoppingListItem} from '@/types/database.types'
 
-defineProps<{
+const props = defineProps<{
   bought: ShoppingListItem[]
   loading: boolean
   isOnline: boolean
@@ -21,6 +24,17 @@ const emit = defineEmits<{
   (e: 'update-note', id: string, note: string | null): void
   (e: 'update-image', id: string, path: string | null): void
 }>()
+
+const pagination = usePagination(toRef(props, 'bought'), {initialPageSize: 20})
+const {
+  paginated: paginatedBought,
+  page: boughtPage,
+  pageSize: boughtPageSize,
+  total: boughtTotal,
+  totalPages: boughtTotalPages,
+  goTo: boughtGoTo,
+  setPageSize: boughtSetPageSize,
+} = pagination
 </script>
 
 <template>
@@ -36,7 +50,7 @@ const emit = defineEmits<{
       </div>
     </div>
     <ShoppingItemList
-      :items="bought"
+      :items="paginatedBought"
       :loading="loading"
       :disabled="!isOnline"
       :editable="true"
@@ -48,6 +62,14 @@ const emit = defineEmits<{
       @update-quantity="(id, qty, unit) => emit('update-quantity', id, qty, unit)"
       @update-note="(id, note) => emit('update-note', id, note)"
       @update-image="(id, path) => emit('update-image', id, path)"
+    />
+    <Pagination
+      :page="boughtPage"
+      :total-pages="boughtTotalPages"
+      :page-size="boughtPageSize"
+      :total="boughtTotal"
+      @update:page="boughtGoTo"
+      @update:page-size="boughtSetPageSize"
     />
   </section>
 </template>

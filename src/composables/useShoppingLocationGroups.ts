@@ -35,11 +35,8 @@ export function useShoppingLocationGroups(
       }
     }
 
-    const byName = (a: ShoppingListItem, b: ShoppingListItem) =>
-      a.name.localeCompare(b.name, 'pl')
-    for (const arr of byZone.values()) arr.sort(byName)
-    unassigned.sort(byName)
-
+    // Kolejność wewnątrz strefy wynika z `items.value` (sort user).
+    // Strefy w kolejności `zones.value` (route order).
     const result: ZoneGroup[] = zones.value
       .map(zone => ({zone, items: byZone.get(zone.id) ?? []}))
       .filter(g => g.items.length > 0)

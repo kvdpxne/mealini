@@ -19,6 +19,7 @@ const expiryDate = ref('')
 const note = ref('')
 const submitting = ref(false)
 const localError = ref<string | null>(null)
+const emit = defineEmits<{ (e: 'added'): void }>()
 
 async function handleSubmit() {
   if (!authStore.householdId || !name.value.trim()) return
@@ -34,6 +35,7 @@ async function handleSubmit() {
       expiry_date: expiryDate.value || null,
       note: note.value.trim() || null,
     })
+    emit('added');
     if (preferences.value.clearInputAfterAdd) {
       name.value = ''
       category.value = ''

@@ -6,6 +6,7 @@ import {daysBetween, parseLocalDate, todayLocalMidnight} from '@/utils/date'
 export type ExpiryStatus = 'expired' | 'expiring' | 'fresh' | 'no-date'
 export type ExpiryFilter = 'all' | ExpiryStatus
 export type ProductCategoryFilter = 'all' | 'uncategorized' | ProductCategory
+export type FridgeSort = 'name-asc' | 'name-desc' | 'created-desc' | 'created-asc'
 
 function categorizeExpiry(expiry: string | null): ExpiryStatus {
   if (!expiry) return 'no-date'
@@ -25,6 +26,7 @@ export function useFridgeItems(
   searchQuery?: Ref<string>,
   expiryFilter?: Ref<ExpiryFilter>,
   productCategory?: Ref<ProductCategoryFilter>,
+  sort?: Ref<FridgeSort>,
 ) {
   const filteredSorted = computed(() => {
     let list = [...source.value]
@@ -46,15 +48,22 @@ export function useFridgeItems(
       list = list.filter(i => categorizeExpiry(i.expiry_date) === exp)
     }
 
-    const order: Record<ExpiryStatus, number> = {
-      expired: 0, expiring: 1, fresh: 2, 'no-date': 3,
-    }
-    return list.sort((a, b) => {
-      const catA = categorizeExpiry(a.expiry_date)
-      const catB = categorizeExpiry(b.expiry_date)
-      if (order[catA] !== order[catB]) return order[catA] - order[catB]
-      return a.name.localeCompare(b.name, 'pl')
+    const sortBy = sort?.value ?? 'name-asc'
+    list.sort((a, b) => {
+      switch (sortBy) {
+        case 'name-desc':
+          return b.name.localeCompare(a.name, 'pl')
+        case 'created-desc':
+          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        case 'created-asc':
+          return new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+        case 'name-asc':
+        default:
+          return a.name.localeCompare(b.name, 'pl')
+      }
     })
+
+    return list
   })
 
   const expiringSoon = computed(() =>

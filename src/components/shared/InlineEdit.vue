@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, nextTick, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 
 const props = withDefaults(defineProps<{
   modelValue: string | number
@@ -18,11 +19,11 @@ const props = withDefaults(defineProps<{
   disabled: false,
   emphasis: false,
   variant: 'default',
-  placeholder: '(brak)',
   allowEmpty: false,
 })
 
 const emit = defineEmits<{ (e: 'update', value: string | number): void }>()
+const {n, t} = useI18n()
 
 const editing = ref(false)
 const draft = ref<string | number>(props.modelValue)
@@ -34,9 +35,10 @@ const isEmpty = computed(() => {
 })
 
 const displayText = computed(() => {
-  if (isEmpty.value) return props.placeholder
+  if (isEmpty.value) return props.placeholder ?? t('common.emptyValue')
   const v = props.modelValue
-  return props.suffix ? `${v} ${props.suffix}` : String(v)
+  const rendered = props.type === 'number' && typeof v === 'number' ? n(v) : String(v)
+  return props.suffix ? `${rendered} ${props.suffix}` : rendered
 })
 
 async function startEdit() {
@@ -54,9 +56,9 @@ function commit() {
 
   let next: string | number
   if (props.type === 'number') {
-    const n = Number(draft.value)
-    if (!Number.isFinite(n) || n <= 0) return
-    next = n
+    const parsed = Number(draft.value)
+    if (!Number.isFinite(parsed) || parsed <= 0) return
+    next = parsed
   } else {
     const s = String(draft.value).trim()
     if (!s) {
@@ -102,7 +104,7 @@ function cancel() {
         'editable--disabled': disabled,
         'is-placeholder': isEmpty && !!placeholder,
       }"
-      :title="disabled ? undefined : 'Kliknij, aby edytować'"
+      :title="disabled ? undefined : t('common.clickToEdit')"
       @click="startEdit"
     >
       {{ displayText }}

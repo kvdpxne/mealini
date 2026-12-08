@@ -1,23 +1,25 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {Home} from 'lucide-vue-next'
 import {RouterLink} from 'vue-router'
+import AccountAvatarSection from '@/components/account/AccountAvatarSection.vue'
 import AccountProfileSection from '@/components/account/AccountProfileSection.vue'
 import AccountPreferencesSection from '@/components/account/AccountPreferencesSection.vue'
 import AccountPasswordSection from '@/components/account/AccountPasswordSection.vue'
 import AccountEmailSection from '@/components/account/AccountEmailSection.vue'
 import AccountExportSection from '@/components/account/AccountExportSection.vue'
-import AccountDangerSection from '@/components/account/AccountDangerSection.vue'
 import AccountSessionsSection from '@/components/account/AccountSessionsSection.vue'
-import AccountAvatarSection from '@/components/account/AccountAvatarSection.vue'
+import AccountDangerSection from '@/components/account/AccountDangerSection.vue'
+
+const {t} = useI18n()
 </script>
 
 <template>
   <div class="settings-view">
-    <h1>Ustawienia konta</h1>
-
+    <h1>{{ t('account.title') }}</h1>
     <RouterLink to="/household" class="household-link">
       <Home :size="16"/>
-      <span>Przejdź do ustawień gospodarstwa</span>
+      <span>{{ t('account.linkToHousehold') }}</span>
     </RouterLink>
 
     <AccountAvatarSection/>

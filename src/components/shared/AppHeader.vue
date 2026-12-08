@@ -3,9 +3,11 @@ import {LogOut, Refrigerator} from 'lucide-vue-next'
 import {RouterLink, useRouter} from 'vue-router'
 import {useAuthStore} from '@/stores/auth.store'
 import {useProfileStore} from '@/stores/profile.store'
-import {displayName} from '@/utils/displayName'
 import Avatar from '@/components/shared/Avatar.vue'
+import LanguageSwitcher from '@/components/shared/LanguageSwitcher.vue'
+import {useDisplayName} from '@/composables/useDisplayName'
 
+const displayName = useDisplayName()
 const authStore = useAuthStore()
 const profileStore = useProfileStore()
 const router = useRouter()
@@ -25,12 +27,14 @@ async function handleLogout() {
       </RouterLink>
 
       <nav class="nav">
-        <RouterLink to="/" active-class="active">Lodówka</RouterLink>
-        <RouterLink to="/recipes" active-class="active">Przepisy</RouterLink>
-        <RouterLink to="/shopping" active-class="active">Zakupy</RouterLink>
-        <RouterLink to="/household" active-class="active">Dom</RouterLink>
-        <RouterLink to="/account" active-class="active">Konto</RouterLink>
+        <RouterLink to="/" active-class="active">{{ $t('nav.fridge') }}</RouterLink>
+        <RouterLink to="/shopping" active-class="active">{{ $t('nav.shopping') }}</RouterLink>
+        <RouterLink to="/recipes" active-class="active">{{ $t('nav.recipes') }}</RouterLink>
+        <RouterLink to="/household" active-class="active">{{ $t('nav.household') }}</RouterLink>
+        <RouterLink to="/account" active-class="active">{{ $t('nav.account') }}</RouterLink>
       </nav>
+
+      <LanguageSwitcher/>
 
       <div class="user">
         <Avatar
@@ -41,7 +45,7 @@ async function handleLogout() {
         <span class="name" :title="authStore.user?.email ?? undefined">
           {{ displayName(profileStore.profile ?? authStore.user) }}
         </span>
-        <button class="logout" title="Wyloguj" @click="handleLogout">
+        <button class="logout" :title="$t('nav.logout')" @click="handleLogout">
           <LogOut :size="16"/>
         </button>
       </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {Plus, Trash2} from 'lucide-vue-next'
 import {UNITS} from '@/lib/units'
 import type {IngredientRow} from '@/composables/useRecipeForm'
@@ -10,53 +11,34 @@ const emit = defineEmits<{
   (e: 'remove', key: number): void
   (e: 'update', key: number, field: 'name' | 'quantity' | 'unit', value: string | number): void
 }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <div class="ingredients">
     <div class="head">
-      <span>Składnik</span>
-      <span>Ilość</span>
-      <span>Jednostka</span>
+      <span>{{ t('recipes.ingredientsEditor.columnName') }}</span>
+      <span>{{ t('recipes.ingredientsEditor.columnQty') }}</span>
+      <span>{{ t('recipes.ingredientsEditor.columnUnit') }}</span>
       <span></span>
     </div>
     <div v-for="row in rows" :key="row.key" class="row">
-      <input
-        :value="row.name"
-        type="text"
-        placeholder="np. mleko"
-        maxlength="80"
-        :disabled="disabled"
-        @input="emit('update', row.key, 'name', ($event.target as HTMLInputElement).value)"
-      />
-      <input
-        :value="row.quantity"
-        type="number"
-        min="0.01"
-        step="0.01"
-        :disabled="disabled"
-        @input="emit('update', row.key, 'quantity', Number(($event.target as HTMLInputElement).value))"
-      />
-      <select
-        :value="row.unit"
-        :disabled="disabled"
-        @change="emit('update', row.key, 'unit', ($event.target as HTMLSelectElement).value)"
-      >
+      <input :value="row.name" type="text" :placeholder="t('recipes.ingredientsEditor.namePlaceholder')" maxlength="80"
+             :disabled="disabled" @input="emit('update', row.key, 'name', ($event.target as HTMLInputElement).value)"/>
+      <input :value="row.quantity" type="number" min="0.01" step="0.01" :disabled="disabled"
+             @input="emit('update', row.key, 'quantity', Number(($event.target as HTMLInputElement).value))"/>
+      <select :value="row.unit" :disabled="disabled"
+              @change="emit('update', row.key, 'unit', ($event.target as HTMLSelectElement).value)">
         <option v-for="u in UNITS" :key="u" :value="u">{{ u }}</option>
       </select>
-      <button
-        type="button"
-        class="icon-btn"
-        title="Usuń"
-        :disabled="disabled || rows.length === 1"
-        @click="emit('remove', row.key)"
-      >
+      <button type="button" class="icon-btn" :title="t('recipes.ingredientsEditor.remove')"
+              :disabled="disabled || rows.length === 1" @click="emit('remove', row.key)">
         <Trash2 :size="16"/>
       </button>
     </div>
     <button type="button" class="add" :disabled="disabled" @click="emit('add')">
       <Plus :size="14"/>
-      <span>Dodaj składnik</span>
+      <span>{{ t('recipes.ingredientsEditor.add') }}</span>
     </button>
   </div>
 </template>

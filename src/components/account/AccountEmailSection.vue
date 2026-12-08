@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useAuthStore} from '@/stores/auth.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 
+const {t} = useI18n()
 const authStore = useAuthStore()
 const {run} = useAsyncAction()
-
 const newEmail = ref('')
 
 async function handleSubmit() {
@@ -13,31 +14,24 @@ async function handleSubmit() {
   const result = await run(async () => {
     await authStore.updateEmail(newEmail.value.trim())
     return true as const
-  }, {
-    success: 'Wysłaliśmy linki potwierdzające na stary i nowy adres e-mail',
-  })
+  }, {success: t('account.email.success')})
   if (result) newEmail.value = ''
 }
 </script>
 
 <template>
   <section class="card">
-    <h2>Zmiana adresu e-mail</h2>
-    <p class="current">
-      Obecny adres: <strong>{{ authStore.user?.email }}</strong>
-    </p>
+    <h2>{{ t('account.email.heading') }}</h2>
+    <p class="current">{{ t('account.email.current') }} <strong>{{ authStore.user?.email }}</strong></p>
     <form @submit.prevent="handleSubmit">
       <label>
-        Nowy adres e-mail
+        {{ t('account.email.newLabel') }}
         <input v-model="newEmail" type="email" required autocomplete="email"/>
       </label>
       <button type="submit" :disabled="authStore.loading">
-        {{ authStore.loading ? 'Wysyłanie...' : 'Zmień e-mail' }}
+        {{ authStore.loading ? t('account.email.submitting') : t('account.email.submit') }}
       </button>
-      <p class="hint">
-        Ze względów bezpieczeństwa zmiana wymaga potwierdzenia poprzez kliknięcie linków
-        wysłanych na <strong>stary i nowy</strong> adres e-mail.
-      </p>
+      <p class="hint">{{ t('account.email.hint') }}</p>
     </form>
   </section>
 </template>

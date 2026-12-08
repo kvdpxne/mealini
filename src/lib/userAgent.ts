@@ -1,28 +1,30 @@
+type TFunc = (key: string) => string
+const defaultT: TFunc = (k) => k
+
 export interface ParsedUserAgent {
   browser: string
   os: string
   isMobile: boolean
 }
 
-export function parseUserAgent(ua: string | null): ParsedUserAgent {
-  if (!ua) return {browser: 'Nieznana przeglądarka', os: 'Nieznany system', isMobile: false}
-
+export function parseUserAgent(ua: string | null, t: TFunc = defaultT): ParsedUserAgent {
+  if (!ua) return {browser: t('userAgent.unknownBrowser'), os: t('userAgent.unknownOs'), isMobile: false}
   const isMobile = /Mobile|Android|iPhone|iPad/i.test(ua)
 
-  let browser = 'Nieznana przeglądarka'
-  if (/Edg\//.test(ua)) browser = 'Edge'
-  else if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) browser = 'Chrome'
-  else if (/Firefox\//.test(ua)) browser = 'Firefox'
-  else if (/Safari\//.test(ua) && !/Chrome/.test(ua)) browser = 'Safari'
-  else if (/OPR\//.test(ua) || /Opera/.test(ua)) browser = 'Opera'
+  let browserKey = 'userAgent.unknownBrowser'
+  if (/Edg\//.test(ua)) browserKey = 'userAgent.browsers.edge'
+  else if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) browserKey = 'userAgent.browsers.chrome'
+  else if (/Firefox\//.test(ua)) browserKey = 'userAgent.browsers.firefox'
+  else if (/Safari\//.test(ua) && !/Chrome/.test(ua)) browserKey = 'userAgent.browsers.safari'
+  else if (/OPR\//.test(ua) || /Opera/.test(ua)) browserKey = 'userAgent.browsers.opera'
 
-  let os = 'Nieznany system'
-  if (/Windows NT 10/.test(ua)) os = 'Windows 10/11'
-  else if (/Windows NT/.test(ua)) os = 'Windows'
-  else if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) os = 'macOS'
-  else if (/Android/.test(ua)) os = 'Android'
-  else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS'
-  else if (/Linux/.test(ua)) os = 'Linux'
+  let osKey = 'userAgent.unknownOs'
+  if (/Windows NT 10/.test(ua)) osKey = 'userAgent.systems.windows10'
+  else if (/Windows NT/.test(ua)) osKey = 'userAgent.systems.windows'
+  else if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) osKey = 'userAgent.systems.macos'
+  else if (/Android/.test(ua)) osKey = 'userAgent.systems.android'
+  else if (/iPhone|iPad|iPod/.test(ua)) osKey = 'userAgent.systems.ios'
+  else if (/Linux/.test(ua)) osKey = 'userAgent.systems.linux'
 
-  return {browser, os, isMobile}
+  return {browser: t(browserKey), os: t(osKey), isMobile}
 }

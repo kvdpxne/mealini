@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import {computed, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {User} from 'lucide-vue-next'
 import {useAuthStore} from '@/stores/auth.store'
 import {useProfileStore} from '@/stores/profile.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
-import {displayName} from '@/utils/displayName'
 import {LIMITS} from '@/lib/validation'
+import {useDisplayName} from '@/composables/useDisplayName'
 
+const displayName = useDisplayName()
+const {t} = useI18n()
 const authStore = useAuthStore()
 const profileStore = useProfileStore()
 const {run} = useAsyncAction()
@@ -16,32 +19,25 @@ const lastName = ref('')
 const nickname = ref('')
 const saving = ref(false)
 
-watch(
-  () => profileStore.profile,
-  (p) => {
-    if (!p) return
-    firstName.value = p.first_name ?? ''
-    lastName.value = p.last_name ?? ''
-    nickname.value = p.nickname ?? ''
-  },
-  {immediate: true},
-)
+watch(() => profileStore.profile, (p) => {
+  if (!p) return
+  firstName.value = p.first_name ?? ''
+  lastName.value = p.last_name ?? ''
+  nickname.value = p.nickname ?? ''
+}, {immediate: true})
 
-const previewName = computed(() =>
-  displayName({nickname: nickname.value, email: authStore.user?.email}),
-)
+const previewName = computed(() => displayName({nickname: nickname.value, email: authStore.user?.email}))
 
 async function handleSave() {
   saving.value = true
-  const result = await run(
-    () =>
-      profileStore.update({
-        first_name: firstName.value,
-        last_name: lastName.value,
-        nickname: nickname.value,
-      }),
-    {success: 'Profil zaktualizowany'},
-  )
+  const result = await run(async () => {
+    await profileStore.update({
+      first_name: firstName.value,
+      last_name: lastName.value,
+      nickname: nickname.value,
+    })
+    return true as const
+  }, {success: t('account.profile.success')})
   saving.value = false
   if (!result) {
     // Rollback przy błędzie – przywracamy stan z serwera
@@ -57,45 +53,28 @@ async function handleSave() {
 
 <template>
   <section class="card">
-    <h2>Profil</h2>
-    <p class="hint">
-      Nickname jest widoczny dla innych członków gospodarstwa. Imię i nazwisko
-      będą używane wyłącznie w korespondencji e-mail.
-    </p>
+    <h2>{{ t('account.profile.heading') }}</h2>
+    <p class="hint">{{ t('account.profile.hint') }}</p>
     <form @submit.prevent="handleSave">
       <label>
-        Imię
-        <input
-          v-model="firstName"
-          type="text"
-          :maxlength="LIMITS.profileFirstName"
-          autocomplete="given-name"
-        />
+        {{ t('account.profile.firstName') }}
+        <input v-model="firstName" type="text" :maxlength="LIMITS.profileFirstName" autocomplete="given-name"/>
       </label>
       <label>
-        Nazwisko
-        <input
-          v-model="lastName"
-          type="text"
-          :maxlength="LIMITS.profileLastName"
-          autocomplete="family-name"
-        />
+        {{ t('account.profile.lastName') }}
+        <input v-model="lastName" type="text" :maxlength="LIMITS.profileLastName" autocomplete="family-name"/>
       </label>
       <label>
-        Nickname
-        <input
-          v-model="nickname"
-          type="text"
-          :maxlength="LIMITS.profileNickname"
-          placeholder="np. anka"
-        />
+        {{ t('account.profile.nickname') }}
+        <input v-model="nickname" type="text" :maxlength="LIMITS.profileNickname"
+               :placeholder="t('account.profile.nicknamePlaceholder')"/>
       </label>
       <p class="preview">
         <User :size="14"/>
-        <span>Tak widzą Cię inni: <strong>{{ previewName }}</strong></span>
+        <span>{{ t('account.profile.preview') }} <strong>{{ previewName }}</strong></span>
       </p>
       <button type="submit" :disabled="saving">
-        {{ saving ? 'Zapisywanie...' : 'Zapisz profil' }}
+        {{ saving ? t('account.profile.saving') : t('account.profile.save') }}
       </button>
     </form>
   </section>

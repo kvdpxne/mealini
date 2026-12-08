@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useAuthStore } from '@/stores/auth.store'
-import { useAsyncAction } from '@/composables/useAsyncAction'
+import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
+import {useAuthStore} from '@/stores/auth.store'
+import {useAsyncAction} from '@/composables/useAsyncAction'
 
+const {t} = useI18n()
 const authStore = useAuthStore()
-const { run } = useAsyncAction()
+const {run} = useAsyncAction()
 
 const currentPassword = ref('')
 const newPassword = ref('')
@@ -37,19 +39,19 @@ async function handleSubmit() {
   error.value = null
 
   if (newPassword.value.length < 6) {
-    error.value = 'Nowe hasło musi mieć co najmniej 6 znaków.'
+    error.value = t('account.password.minLengthError', {min: 6});
     return
   }
   if (newPassword.value !== confirmPassword.value) {
-    error.value = 'Nowe hasła nie są identyczne.'
+    error.value = t('account.password.mismatchError');
     return
   }
   if (needsReauth.value && !otp.value.trim()) {
-    error.value = 'Wpisz kod z e-maila.'
+    error.value = t('account.password.otpRequiredError');
     return
   }
   if (needsCurrentPassword.value && !currentPassword.value) {
-    error.value = 'Wpisz obecne hasło.'
+    error.value = t('account.password.currentRequiredError');
     return
   }
 
@@ -64,7 +66,7 @@ async function handleSubmit() {
         currentPassword: needsCurrentPassword.value ? currentPassword.value : undefined,
       })
       return true as const
-    }, { success: 'Hasło zostało zmienione' })
+    }, {success: t('account.password.success')})
     reset()
   } catch (e) {
     const kind = classifyError(e)
@@ -75,9 +77,9 @@ async function handleSubmit() {
       otp.value = ''
       try {
         await authStore.reauthenticate()
-        error.value = 'Wysłaliśmy kod na Twój e-mail. Wpisz go poniżej, aby dokończyć zmianę hasła.'
+        error.value = t('account.password.reauthSent')
       } catch (reauthErr) {
-        error.value = reauthErr instanceof Error ? reauthErr.message : 'Nie udało się wysłać kodu.'
+        error.value = reauthErr instanceof Error ? reauthErr.message : t('account.password.reauthFailed')
         needsReauth.value = false
       }
       return
@@ -86,50 +88,46 @@ async function handleSubmit() {
     if (kind === 'current_password' && !needsCurrentPassword.value) {
       needsCurrentPassword.value = true
       needsReauth.value = false
-      error.value = 'Ze względów bezpieczeństwa potwierdź zmianę obecnym hasłem.'
+      error.value = t('account.password.currentPasswordHint')
       return
     }
-
-    error.value = e instanceof Error ? e.message : 'Nie udało się zmienić hasła'
+    error.value = e instanceof Error ? e.message : t('account.password.failed')
   }
 }
 </script>
 
 <template>
   <section class="card">
-    <h2>Zmiana hasła</h2>
+    <h2>{{ t('account.password.heading') }}</h2>
     <form @submit.prevent="handleSubmit">
       <label v-if="!needsReauth || needsCurrentPassword">
-        Obecne hasło
-        <input
-          v-model="currentPassword"
-          type="password"
-          :required="!needsReauth || needsCurrentPassword"
-          autocomplete="current-password"
-        />
+        {{ t('account.password.currentLabel') }}
+        <input v-model="currentPassword" type="password" :required="!needsReauth || needsCurrentPassword"
+               autocomplete="current-password"/>
       </label>
       <label>
-        Nowe hasło
-        <input v-model="newPassword" type="password" required minlength="6" autocomplete="new-password" />
+        {{ t('account.password.newLabel') }}
+        <input v-model="newPassword" type="password" required minlength="6" autocomplete="new-password"/>
       </label>
       <label>
-        Potwierdź nowe hasło
-        <input v-model="confirmPassword" type="password" required minlength="6" autocomplete="new-password" />
+        {{ t('account.password.confirmLabel') }}
+        <input v-model="confirmPassword" type="password" required minlength="6" autocomplete="new-password"/>
       </label>
 
       <template v-if="needsReauth">
-        <p class="hint">
-          Ze względów bezpieczeństwa musisz potwierdzić zmianę kodem wysłanym na e-mail.
-        </p>
+        <p class="hint">{{ t('account.password.otpHint') }}</p>
         <label>
-          Kod z e-maila
-          <input v-model="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Wpisz kod" />
+          {{ t('account.password.otpLabel') }}
+          <input v-model="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                 :placeholder="t('account.password.otpPlaceholder')"/>
         </label>
       </template>
 
       <p v-if="error" class="error">{{ error }}</p>
       <button type="submit" :disabled="authStore.loading">
-        {{ authStore.loading ? 'Przetwarzanie...' : needsReauth ? 'Potwierdź zmianę' : 'Zmień hasło' }}
+        {{
+          authStore.loading ? t('account.password.submitting') : needsReauth ? t('account.password.confirmReauth') : t('account.password.submit')
+        }}
       </button>
     </form>
   </section>

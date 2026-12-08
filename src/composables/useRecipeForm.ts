@@ -1,4 +1,5 @@
 import {computed, onMounted, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
 import {storeToRefs} from 'pinia'
 import {useAuthStore} from '@/stores/auth.store'
@@ -20,6 +21,7 @@ function newIngredient(): IngredientRow {
 }
 
 export function useRecipeForm() {
+  const {t} = useI18n()
   const route = useRoute()
   const router = useRouter()
   const authStore = useAuthStore()
@@ -84,7 +86,7 @@ export function useRecipeForm() {
         return recipeId.value
       }
       return await recipesStore.create(authStore.householdId!, input)
-    }, {success: isEdit.value ? 'Przepis zapisany' : 'Przepis dodany'})
+    }, {success: isEdit.value ? t('recipes.form.successEdit') : t('recipes.form.successCreate')})
     saving.value = false
 
     if (result) {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {Check, Copy, RefreshCw} from 'lucide-vue-next'
 import {useHouseholdStore} from '@/stores/household.store'
@@ -7,6 +8,7 @@ import {useAuthStore} from '@/stores/auth.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 
+const {t} = useI18n()
 const householdStore = useHouseholdStore()
 const authStore = useAuthStore()
 const confirm = useConfirmStore()
@@ -25,41 +27,38 @@ async function handleCopy() {
       copied.value = false
     }, 2000)
   } catch {
-    // Fallback dla przeglądarek bez Clipboard API lub bez HTTPS
-    alert(`Kod: ${details.value.invite_code}`)
+    alert(t('household.invite.copyAlert', {code: details.value.invite_code}))
   }
 }
 
 async function handleRegenerate() {
   if (!authStore.householdId) return
-  const ok = await confirm.ask(
-    'Stary kod przestanie działać. Kontynuować?',
-    'Nowy kod zaproszenia',
-  )
+  const ok = await confirm.ask(t('household.invite.confirmRegenerateMessage'), t('household.invite.confirmRegenerateTitle'))
   if (!ok) return
   regenerating.value = true
   await run(async () => {
     await householdStore.regenerateCode(authStore.householdId!)
     return true as const
-  }, {success: 'Wygenerowano nowy kod'})
+  }, {success: t('household.invite.success')})
   regenerating.value = false
 }
 </script>
 
 <template>
   <section v-if="details" class="card">
-    <h2>Kod zaproszenia</h2>
-    <p class="hint">Przekaż ten kod partnerce, aby dołączyła do gospodarstwa.</p>
+    <h2>{{ t('household.invite.heading') }}</h2>
+    <p class="hint">{{ t('household.invite.hint') }}</p>
     <div class="invite-row">
       <code class="invite-code">{{ details.invite_code }}</code>
-      <button class="icon-text" :title="copied ? 'Skopiowano' : 'Kopiuj'" @click="handleCopy">
+      <button class="icon-text" :title="copied ? t('household.invite.copied') : t('household.invite.copy')"
+              @click="handleCopy">
         <Check v-if="copied" :size="16"/>
         <Copy v-else :size="16"/>
-        <span>{{ copied ? 'Skopiowano' : 'Kopiuj' }}</span>
+        <span>{{ copied ? t('household.invite.copied') : t('household.invite.copy') }}</span>
       </button>
       <button class="icon-text" :disabled="regenerating" @click="handleRegenerate">
         <RefreshCw :size="16"/>
-        <span>Nowy kod</span>
+        <span>{{ t('household.invite.newCode') }}</span>
       </button>
     </div>
   </section>

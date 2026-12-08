@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Plus} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
 import {useShoppingSetsStore} from '@/stores/shoppingSets.store'
@@ -14,6 +15,7 @@ import SkeletonList from '@/components/shared/SkeletonList.vue'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 import type {ShoppingSet} from '@/types/database.types'
 
+const {t} = useI18n()
 const setsStore = useShoppingSetsStore()
 const authStore = useAuthStore()
 const {sets, loading, error} = storeToRefs(setsStore)
@@ -44,8 +46,8 @@ async function handleCreate(name: string) {
   if (!authStore.householdId) return
   submitting.value = true
   const newId = await run(async () => {
-    return await setsStore.createEmpty(authStore.householdId!, name)
-  }, {success: 'Zestaw utworzony'})
+    return await setsStore.createEmpty(authStore.householdId!, name);
+  }, {success: t('sets.toasts.created')})
   submitting.value = false
   if (!newId) return
 
@@ -59,9 +61,10 @@ async function handleRename(name: string) {
   if (!renamingSet.value) return
   submitting.value = true
   const result = await run(async () => {
-    await setsStore.rename(renamingSet.value!.id, name)
-    return true as const
-  }, {success: 'Nazwa zmieniona'})
+      await setsStore.rename(renamingSet.value!.id, name);
+      return true as const
+    },
+    {success: t('sets.toasts.renamed')})
   submitting.value = false
   if (result) renamingSet.value = null
 }
@@ -71,17 +74,17 @@ async function handleRename(name: string) {
   <div class="sets-view">
     <header class="page-head">
       <div>
-        <h1>Zestawy zakupów</h1>
-        <p class="sub">Zapisz typową listę jako zestaw i dodawaj ją jednym kliknięciem.</p>
+        <h1>{{ t('sets.title') }}</h1>
+        <p class="sub">{{ t('sets.subtitle') }}</p>
       </div>
       <div class="head-actions">
         <button class="secondary" :disabled="currentListCount === 0" @click="showSave = true">
           <Plus :size="16"/>
-          <span>Zapisz obecną listę</span>
+          <span>{{ t('sets.saveCurrent') }}</span>
         </button>
         <button class="primary" @click="showCreate = true">
           <Plus :size="16"/>
-          <span>Nowy pusty zestaw</span>
+          <span>{{ t('sets.newEmpty') }}</span>
         </button>
       </div>
     </header>
@@ -90,13 +93,9 @@ async function handleRename(name: string) {
 
     <SkeletonList v-if="loading" :count="3"/>
     <p v-else-if="sets.length === 0" class="empty">
-      Nie masz jeszcze żadnych zestawów.
-      <template v-if="currentListCount > 0">
-        Masz {{ currentListCount }} pozycji na liście „do kupienia" – zapisz je jako pierwszy zestaw.
-      </template>
-      <template v-else>
-        Utwórz pierwszy zestaw lub dodaj produkty do listy zakupów.
-      </template>
+      {{ t('sets.empty') }}
+      <template v-if="currentListCount > 0">{{ t('sets.emptyWithItems', {n: currentListCount}) }}</template>
+      <template v-else>{{ t('sets.emptyNoItems') }}</template>
     </p>
     <ul v-else class="sets-list">
       <ShoppingSetCard
@@ -115,7 +114,7 @@ async function handleRename(name: string) {
 
     <SetNameModal
       :visible="showCreate"
-      title="Nowy zestaw"
+      :title="t('sets.nameModal.createTitle')"
       :submitting="submitting"
       @save="handleCreate"
       @close="showCreate = false"
@@ -123,18 +122,13 @@ async function handleRename(name: string) {
 
     <SetNameModal
       :visible="!!renamingSet"
-      title="Zmień nazwę zestawu"
+      :title="t('sets.nameModal.renameTitle')"
       :initial-name="renamingSet?.name"
       :submitting="submitting"
       @save="handleRename"
       @close="renamingSet = null"
     />
-
-    <EditSetItemsModal
-      :visible="!!editingSet"
-      :set="editingSet"
-      @close="editingSet = null"
-    />
+    <EditSetItemsModal :visible="!!editingSet" :set="editingSet" @close="editingSet = null"/>
   </div>
 </template>
 

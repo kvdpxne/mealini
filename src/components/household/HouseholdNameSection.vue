@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import {ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {useHouseholdStore} from '@/stores/household.store'
 import {useAuthStore} from '@/stores/auth.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {LIMITS} from '@/lib/validation'
 
+const {t} = useI18n()
 const householdStore = useHouseholdStore()
 const authStore = useAuthStore()
 const {details} = storeToRefs(householdStore)
@@ -14,13 +16,9 @@ const {run} = useAsyncAction()
 const nameDraft = ref('')
 const saving = ref(false)
 
-watch(
-  details,
-  (d) => {
-    if (d) nameDraft.value = d.name
-  },
-  {immediate: true},
-)
+watch(details, (d) => {
+  if (d) nameDraft.value = d.name
+}, {immediate: true})
 
 async function handleSave() {
   if (!authStore.householdId || !nameDraft.value.trim()) return
@@ -28,7 +26,7 @@ async function handleSave() {
   const result = await run(async () => {
     await householdStore.rename(authStore.householdId!, nameDraft.value)
     return true as const
-  }, {success: 'Nazwa zmieniona'})
+  }, {success: t('household.name.success')})
   saving.value = false
   if (!result && details.value) {
     nameDraft.value = details.value.name
@@ -38,17 +36,12 @@ async function handleSave() {
 
 <template>
   <section class="card">
-    <h2>Nazwa</h2>
+    <h2>{{ t('household.name.heading') }}</h2>
     <form class="inline-form" @submit.prevent="handleSave">
-      <input
-        v-model="nameDraft"
-        type="text"
-        :maxlength="LIMITS.householdName"
-        placeholder="Nazwa gospodarstwa"
-        required
-      />
+      <input v-model="nameDraft" type="text" :maxlength="LIMITS.householdName"
+             :placeholder="t('household.name.placeholder')" required/>
       <button type="submit" :disabled="saving">
-        {{ saving ? 'Zapisywanie...' : 'Zapisz' }}
+        {{ saving ? t('household.name.saving') : t('household.name.save') }}
       </button>
     </form>
   </section>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {nextTick, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {X} from 'lucide-vue-next'
 import {LIMITS} from '@/lib/validation'
 
@@ -9,7 +10,7 @@ const props = defineProps<{
   title: string
   submitting?: boolean
 }>()
-
+const {t} = useI18n();
 const emit = defineEmits<{
   (e: 'save', name: string): void
   (e: 'close'): void
@@ -41,18 +42,18 @@ function submit() {
       <form class="dialog" @submit.prevent="submit">
         <header class="dialog-head">
           <h3>{{ title }}</h3>
-          <button type="button" class="icon-btn" @click="emit('close')">
+          <button type="button" class="icon-btn" :title="t('stores.form.close')" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
         <label>
-          Nazwa sklepu
+          {{ t('stores.form.nameLabel') }}
           <input ref="inputEl" v-model="name" type="text" :maxlength="LIMITS.storeName" required/>
         </label>
         <div class="actions">
-          <button type="button" class="secondary" @click="emit('close')">Anuluj</button>
+          <button type="button" class="secondary" @click="emit('close')">{{ t('common.cancel') }}</button>
           <button type="submit" class="primary" :disabled="submitting">
-            {{ submitting ? 'Zapisywanie...' : 'Zapisz' }}
+            {{ submitting ? t('common.saving') : t('common.save') }}
           </button>
         </div>
       </form>

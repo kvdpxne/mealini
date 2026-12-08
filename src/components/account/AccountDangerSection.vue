@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Trash2} from 'lucide-vue-next'
 import DeleteAccountModal from './DeleteAccountModal.vue'
 
+const {t} = useI18n()
 const showModal = ref(false)
 </script>
 
 <template>
   <section class="card danger">
-    <h2>Strefa niebezpieczna</h2>
-    <p class="hint">
-      Usunięcie konta jest nieodwracalne. Usuniemy Twój profil, dane logowania
-      i członkostwa we wszystkich gospodarstwach. Jeśli jesteś ostatnim członkiem
-      gospodarstwa, usuniemy je razem z całą zawartością.
-    </p>
+    <h2>{{ t('account.danger.heading') }}</h2>
+    <p class="hint">{{ t('account.danger.hint') }}</p>
     <button class="danger-btn" @click="showModal = true">
       <Trash2 :size="16"/>
-      <span>Usuń konto</span>
+      <span>{{ t('account.danger.button') }}</span>
     </button>
     <DeleteAccountModal :visible="showModal" @close="showModal = false"/>
   </section>

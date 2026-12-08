@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 import {ChefHat, Clock, Plus, Users} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
@@ -9,11 +10,11 @@ import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 
+const {t} = useI18n()
 const router = useRouter()
 const authStore = useAuthStore()
 const recipesStore = useCustomRecipesStore()
 const {recipes, loading, error} = storeToRefs(recipesStore)
-
 const search = ref('')
 
 const filtered = computed(() => {
@@ -33,10 +34,10 @@ useRealtimeSubscription('recipes', refresh)
 <template>
   <div class="my-recipes">
     <div class="toolbar">
-      <input v-model="search" type="search" placeholder="Szukaj przepisu…"/>
+      <input v-model="search" type="search" :placeholder="t('recipes.my.search')"/>
       <button class="primary" @click="router.push('/recipes/new')">
         <Plus :size="16"/>
-        <span>Nowy przepis</span>
+        <span>{{ t('recipes.my.new') }}</span>
       </button>
     </div>
 
@@ -46,11 +47,8 @@ useRealtimeSubscription('recipes', refresh)
 
     <div v-else-if="filtered.length === 0" class="empty">
       <ChefHat :size="40"/>
-      <p v-if="search">Brak przepisów pasujących do „{{ search }}".</p>
-      <p v-else>
-        Nie masz jeszcze żadnych własnych przepisów. Dodaj pierwszy – ręcznie lub
-        z inspiracji z zakładki „Z lodówki".
-      </p>
+      <p v-if="search">{{ t('recipes.my.emptySearch', {query: search}) }}</p>
+      <p v-else>{{ t('recipes.my.empty') }}</p>
     </div>
 
     <ul v-else class="grid">

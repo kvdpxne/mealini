@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 import {AlertTriangle, X} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
@@ -9,35 +10,31 @@ import {useAsyncAction} from '@/composables/useAsyncAction'
 
 const props = defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
-
+const {t} = useI18n()
 const authStore = useAuthStore()
 const householdStore = useHouseholdStore()
 const router = useRouter()
 const {run} = useAsyncAction()
-
 const {members} = storeToRefs(householdStore)
 
 const confirmText = ref('')
 const error = ref<string | null>(null)
 const submitting = ref(false)
 
+const requiredPhrase = computed(() => t('account.danger.modal.confirmPhrase'))
 const isLastMember = computed(() => members.value.length <= 1)
-const REQUIRED_PHRASE = 'USUŃ'
 
-watch(
-  () => props.visible,
-  (v) => {
-    if (v) {
-      confirmText.value = ''
-      error.value = null
-    }
-  },
-)
+watch(() => props.visible, (v) => {
+  if (v) {
+    confirmText.value = '';
+    error.value = null
+  }
+})
 
 async function handleDelete() {
   error.value = null
-  if (confirmText.value !== REQUIRED_PHRASE) {
-    error.value = `Wpisz dokładnie „${REQUIRED_PHRASE}”, aby potwierdzić.`
+  if (confirmText.value !== requiredPhrase.value) {
+    error.value = t('account.danger.modal.mismatchError', {phrase: requiredPhrase.value})
     return
   }
 
@@ -51,7 +48,7 @@ async function handleDelete() {
     await router.push('/login')
     emit('close')
   } else {
-    error.value = 'Nie udało się usunąć konta. Spróbuj ponownie lub skontaktuj się z pomocą techniczną.'
+    error.value = t('account.danger.modal.failed')
   }
   submitting.value = false
 }
@@ -63,51 +60,37 @@ async function handleDelete() {
       <div class="dialog" role="dialog" aria-modal="true">
         <header class="dialog-head">
           <AlertTriangle :size="22" class="icon-danger"/>
-          <h3>Usunąć konto?</h3>
-          <button type="button" class="icon-btn" title="Zamknij" @click="emit('close')">
+          <h3>{{ t('account.danger.modal.title') }}</h3>
+          <button type="button" class="icon-btn" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
 
         <div class="warning">
-          <p><strong>Ta operacja jest nieodwracalna.</strong> Usuniemy:</p>
+          <p><strong>{{ t('account.danger.modal.warningTitle') }}</strong></p>
           <ul>
-            <li>Twój profil (imię, nazwisko, nickname)</li>
-            <li>Twój adres e-mail i dane logowania</li>
-            <li>Twoje członkostwo we wszystkich gospodarstwach</li>
-            <li v-if="isLastMember">
-              <strong>Całe gospodarstwo</strong> wraz z lodówką, listą zakupów,
-              historią, sklepami i strefami – jesteś jego ostatnim członkiem.
-            </li>
-            <li v-else>
-              Produkty dodane przez Ciebie w gospodarstwie <strong>pozostaną</strong>
-              (bez informacji o autorze).
-            </li>
+            <li>{{ t('account.danger.modal.itemProfile') }}</li>
+            <li>{{ t('account.danger.modal.itemEmail') }}</li>
+            <li>{{ t('account.danger.modal.itemMemberships') }}</li>
+            <li v-if="isLastMember">{{ t('account.danger.modal.itemLastMember') }}</li>
+            <li v-else>{{ t('account.danger.modal.itemOtherMembers') }}</li>
           </ul>
         </div>
 
         <label>
-          Wpisz <code>{{ REQUIRED_PHRASE }}</code>, aby potwierdzić
-          <input
-            v-model="confirmText"
-            type="text"
-            autocomplete="off"
-            :placeholder="REQUIRED_PHRASE"
-            @keyup.enter="handleDelete"
-          />
+          {{ t('account.danger.modal.confirmLabel', {phrase: requiredPhrase}) }}
+          <input v-model="confirmText" type="text" autocomplete="off"
+                 :placeholder="t('account.danger.modal.confirmPlaceholder', { phrase: requiredPhrase })"
+                 @keyup.enter="handleDelete"/>
         </label>
 
         <p v-if="error" class="error">{{ error }}</p>
 
         <div class="actions">
-          <button type="button" class="secondary" @click="emit('close')">Anuluj</button>
-          <button
-            type="button"
-            class="danger"
-            :disabled="confirmText !== REQUIRED_PHRASE || submitting"
-            @click="handleDelete"
-          >
-            {{ submitting ? 'Usuwanie...' : 'Usuń konto na zawsze' }}
+          <button type="button" class="secondary" @click="emit('close')">{{ t('account.danger.modal.cancel') }}</button>
+          <button type="button" class="danger" :disabled="confirmText !== requiredPhrase || submitting"
+                  @click="handleDelete">
+            {{ submitting ? t('account.danger.modal.submitting') : t('account.danger.modal.submit') }}
           </button>
         </div>
       </div>

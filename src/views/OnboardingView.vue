@@ -1,20 +1,21 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
+import {Info} from 'lucide-vue-next'
 import {HOUSEHOLD_MEMBERSHIP_LIMIT} from '@/lib/limits'
 import CreateHouseholdForm from '@/components/onboarding/CreateHouseholdForm.vue'
 import JoinHouseholdForm from '@/components/onboarding/JoinHouseholdForm.vue'
-import {Info} from 'lucide-vue-next'
+
+const {t} = useI18n()
 </script>
 
 <template>
   <div class="onboarding">
     <header>
-      <h1>Witaj w Lodówce</h1>
-      <p>Skonfigurujmy Twoje gospodarstwo domowe. Utwórz nowe lub dołącz do istniejącego kodem od partnerki.</p>
+      <h1>{{ t('onboarding.title') }}</h1>
+      <p>{{ t('onboarding.subtitle') }}</p>
       <p class="limit-note">
         <Info :size="14"/>
-        <span>Możesz należeć do maksymalnie <strong>{{
-            HOUSEHOLD_MEMBERSHIP_LIMIT
-          }}</strong> gospodarstw domowych.</span>
+        <span>{{ t('onboarding.limitNote', {limit: HOUSEHOLD_MEMBERSHIP_LIMIT}) }}</span>
       </p>
     </header>
     <div class="grid">

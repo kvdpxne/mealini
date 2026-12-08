@@ -1,5 +1,6 @@
 import {computed, onMounted} from 'vue'
 import {storeToRefs} from 'pinia'
+import {useI18n} from 'vue-i18n'
 import {useShoppingSetsStore} from '@/stores/shoppingSets.store'
 import {useAuthStore} from '@/stores/auth.store'
 import {useShoppingStore} from '@/stores/shopping.store'
@@ -9,6 +10,7 @@ import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
 
 export function useShoppingSetsView() {
+  const {t} = useI18n()
   const setsStore = useShoppingSetsStore()
   const authStore = useAuthStore()
   const shoppingStore = useShoppingStore()
@@ -31,12 +33,16 @@ export function useShoppingSetsView() {
   }
 
   async function handleDelete(setId: string, name: string) {
-    const ok = await confirm.ask(`Usunąć zestaw „${name}"?`, 'Usuń zestaw')
+    const ok = await confirm.ask(
+      t('sets.confirm.deleteMessage', {name}),
+      t('sets.confirm.deleteTitle'),
+    )
     if (!ok) return
     await run(async () => {
-      await setsStore.deleteSet(setId)
-      return true as const
-    }, {success: 'Zestaw usunięty'})
+        await setsStore.deleteSet(setId);
+        return true as const
+      },
+      {success: t('sets.toasts.deleted')})
   }
 
   async function handleApply(setId: string, name: string) {
@@ -51,12 +57,12 @@ export function useShoppingSetsView() {
     }
 
     const parts: string[] = []
-    if (result.added > 0) parts.push(`dodano ${result.added}`)
-    if (result.merged > 0) parts.push(`zsumowano ${result.merged}`)
-    if (result.skipped.length > 0) parts.push(`pominięto ${result.skipped.length}`)
+    if (result.added > 0) parts.push(t('sets.toasts.addedCount', {n: result.added}))
+    if (result.merged > 0) parts.push(t('sets.toasts.mergedCount', {n: result.merged}))
+    if (result.skipped.length > 0) parts.push(t('sets.toasts.skippedCount', {n: result.skipped.length}))
 
     toast.show(
-      `Zestaw „${name}": ${parts.join(', ')}`,
+      t('sets.toasts.applied', {name, parts: parts.join(', ')}),
       result.skipped.length > 0 ? 'info' : 'success',
       result.skipped.length > 0 ? 7000 : 4000,
     )
@@ -65,7 +71,7 @@ export function useShoppingSetsView() {
       const details = result.skipped
         .map(s => `${s.name} (${s.reason})`)
         .join('; ')
-      toast.show(`Pominięto: ${details}`, 'info', 8000)
+      toast.show(t('sets.toasts.skippedDetail', {details}), 'info', 8000)
     }
   }
 
@@ -73,9 +79,14 @@ export function useShoppingSetsView() {
   useRealtimeSubscription('shopping_sets', refresh)
 
   return {
-    sets, loading, error,
+    sets,
+    loading,
+    error,
     currentListCount,
-    refresh, handleRename, handleDelete, handleApply,
-    clearError: setsStore.clearError,
+    refresh,
+    handleRename,
+    handleDelete,
+    handleApply,
+    clearError: setsStore.clearError
   }
 }

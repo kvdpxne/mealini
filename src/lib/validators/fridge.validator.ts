@@ -1,6 +1,7 @@
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
 import {isValidProductCategory} from '@/lib/productCategories'
 import {assertName, assertOptionalName, assertQuantity, assertUnit} from './common'
+import {AppError} from '@/lib/errors'
 
 export interface FridgeItemInput {
   name: string
@@ -11,32 +12,27 @@ export interface FridgeItemInput {
   note: string | null
 }
 
-export interface ValidatedFridgeItemInput extends FridgeItemInput {
-}
-
-export function validateFridgeItemInput(input: FridgeItemInput): ValidatedFridgeItemInput {
-  const name = assertName(input.name, NAME_MAX_LENGTH, 'Nazwa produktu')
+export function validateFridgeItemInput(input: FridgeItemInput): FridgeItemInput {
+  const name = assertName(input.name, NAME_MAX_LENGTH, 'labels.fridgeName')
   const unit = assertUnit(input.unit)
   const quantity = assertQuantity(input.quantity)
 
   if (input.category !== null && !isValidProductCategory(input.category)) {
-    throw new Error('Nieprawidłowa kategoria produktu.')
+    throw new AppError('ERR_INVALID_CATEGORY')
   }
 
   return {
-    name,
-    quantity,
-    unit,
+    name, quantity, unit,
     expiry_date: input.expiry_date,
     category: input.category,
-    note: assertOptionalName(input.note, LIMITS.note, 'Notatka'),
+    note: assertOptionalName(input.note, LIMITS.note, 'labels.note'),
   }
 }
 
 /** Walidacja samej kategorii – dla updateItem, gdzie name może się nie zmieniać. */
 export function assertCategory(value: string | null): void {
   if (value !== null && !isValidProductCategory(value)) {
-    throw new Error('Nieprawidłowa kategoria produktu.')
+    throw new AppError('ERR_INVALID_CATEGORY')
   }
 }
 
@@ -45,7 +41,7 @@ export function assertCategory(value: string | null): void {
  * bo potrzebuje Supabase). Zwraca przyciętą nazwę.
  */
 export function validateFridgeItemName(name: string): string {
-  return assertName(name, NAME_MAX_LENGTH, 'Nazwa produktu')
+  return assertName(name, NAME_MAX_LENGTH, 'labels.fridgeName')
 }
 
 /** Walidacja jednostki – eksport dla updateItem. */
@@ -57,6 +53,3 @@ export function validateFridgeItemUnit(unit: string): string {
 export function validateFridgeItemQuantity(quantity: number): number {
   return assertQuantity(quantity)
 }
-
-// Re-eksport dla wygody importów z serwisu
-export {LIMITS}

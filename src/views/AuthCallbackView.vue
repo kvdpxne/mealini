@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
 import {useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {Loader2} from 'lucide-vue-next'
 import {useAuthStore} from '@/stores/auth.store'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const {t} = useI18n()
 const error = ref<string | null>(null)
 
 onMounted(async () => {
@@ -22,7 +24,7 @@ onMounted(async () => {
   }
 
   if (!authStore.session) {
-    error.value = 'Nie udało się dokończyć logowania. Spróbuj ponownie.'
+    error.value = t('auth.callback.error')
     setTimeout(() => router.push('/login'), 3000)
     return
   }
@@ -36,7 +38,7 @@ onMounted(async () => {
   <div class="callback-view">
     <Loader2 v-if="!error" :size="32" class="spin"/>
     <p v-if="error" class="error">{{ error }}</p>
-    <p v-else class="hint">Kończymy logowanie…</p>
+    <p v-else class="hint">{{ t('auth.callback.completing') }}</p>
   </div>
 </template>
 

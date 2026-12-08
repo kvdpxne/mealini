@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
 import {useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {LogOut, Mail, RefreshCw} from 'lucide-vue-next'
 import {useAuthStore} from '@/stores/auth.store'
 import {authService} from '@/services/auth.service'
@@ -8,6 +9,7 @@ import {useAsyncAction} from '@/composables/useAsyncAction'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const {t} = useI18n()
 const {run} = useAsyncAction()
 
 const email = ref(authStore.user?.email ?? '')
@@ -21,7 +23,7 @@ async function handleResend() {
     await authService.resendVerification(email.value)
     sent.value = true
     return true as const
-  }, {success: 'Link weryfikacyjny wysłany ponownie'})
+  })
   resending.value = false
 }
 
@@ -31,7 +33,6 @@ async function handleLogout() {
 }
 
 onMounted(() => {
-  // Sprawdzamy co 5 s, czy e-mail został potwierdzony w innej karcie
   const interval = setInterval(() => {
     if (authStore.user?.email_confirmed_at) {
       clearInterval(interval)
@@ -46,27 +47,20 @@ onMounted(() => {
   <div class="verify-view">
     <div class="card">
       <Mail :size="40" class="icon"/>
-      <h1>Potwierdź swój adres e-mail</h1>
-      <p class="hint">
-        Wysłaliśmy link weryfikacyjny na <strong>{{ email }}</strong>.
-        Kliknij w niego, aby aktywować konto. Jeśli nie widzisz wiadomości,
-        sprawdź folder spam.
-      </p>
-      <p v-if="sent" class="success">Link został wysłany ponownie.</p>
+      <h1>{{ t('auth.verifyEmail.title') }}</h1>
+      <p class="hint">{{ t('auth.verifyEmail.hint', {email}) }}</p>
+      <p v-if="sent" class="success">{{ t('auth.verifyEmail.sentAgain') }}</p>
       <div class="actions">
         <button class="primary" :disabled="resending" @click="handleResend">
           <RefreshCw :size="16"/>
-          <span>{{ resending ? 'Wysyłanie...' : 'Wyślij ponownie' }}</span>
+          <span>{{ resending ? t('auth.verifyEmail.resending') : t('auth.verifyEmail.resend') }}</span>
         </button>
         <button class="secondary" @click="handleLogout">
           <LogOut :size="16"/>
-          <span>Wyloguj</span>
+          <span>{{ t('auth.verifyEmail.logout') }}</span>
         </button>
       </div>
-      <p class="note">
-        Zmiana adresu e-mail jest możliwa po zalogowaniu w ustawieniach konta,
-        ale dopiero po potwierdzeniu obecnego adresu.
-      </p>
+      <p class="note">{{ t('auth.verifyEmail.note') }}</p>
     </div>
   </div>
 </template>

@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import {toRef} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Pencil, ShoppingCart, Trash2} from 'lucide-vue-next'
 import type {FridgeItem} from '@/types/database.types'
 import InlineEdit from '@/components/shared/InlineEdit.vue'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 import CategoryBadge from './CategoryBadge.vue'
-import ItemPhoto from '@/components/shared/ItemPhoto.vue'
-import {formatRelativeExpiry} from '@/utils/date'
+import {useFormatters} from '@/lib/formatters'
 import {useFridgeItems} from '@/composables/useFridgeItems'
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
-import {formatQuantityParts} from '@/lib/quantity'
 import {displayStepForUnit} from '@/lib/units'
 
 const props = defineProps<{ items: FridgeItem[]; loading: boolean; disabled?: boolean }>()
@@ -23,6 +22,8 @@ const emit = defineEmits<{
   (e: 'edit', item: FridgeItem): void
 }>()
 
+const {t} = useI18n()
+const {formatRelativeExpiry, formatQuantityParts} = useFormatters()
 const {categorize} = useFridgeItems(toRef(props, 'items'))
 
 function badgeClass(item: FridgeItem) {
@@ -39,15 +40,14 @@ function handleQtyUpdate(item: FridgeItem, newValue: number) {
 }
 
 function handleNoteUpdate(id: string, newValue: string) {
-  const note = newValue.trim() || null
-  emit('update-note', id, note)
+  emit('update-note', id, newValue.trim() || null)
 }
 </script>
 
 <template>
   <SkeletonList v-if="loading" :count="3"/>
   <div v-else-if="items.length === 0" class="state">
-    Brak produktów spełniających kryteria.
+    {{ t('fridge.item.emptyState') }}
   </div>
   <ul v-else class="list">
     <li v-for="item in items" :key="item.id" :class="badgeClass(item)">
@@ -90,21 +90,21 @@ function handleNoteUpdate(id: string, newValue: string) {
             :maxlength="LIMITS.note"
             :disabled="disabled"
             variant="note"
-            placeholder="Dodaj notatkę"
+            :placeholder="t('fridge.item.addNote')"
             allow-empty
             @update="handleNoteUpdate(item.id, $event as string)"
           />
         </div>
       </div>
       <div class="actions">
-        <button title="Edytuj" :disabled="disabled" @click="emit('edit', item)">
+        <button :title="t('fridge.item.edit')" :disabled="disabled" @click="emit('edit', item)">
           <Pencil :size="18"/>
         </button>
-        <button title="Skończyło się – dodaj do zakupów" :disabled="disabled"
+        <button :title="t('fridge.item.moveToShopping')" :disabled="disabled"
                 @click="emit('move-to-shopping', item.id)">
           <ShoppingCart :size="18"/>
         </button>
-        <button title="Usuń" :disabled="disabled" @click="emit('delete', item.id)">
+        <button :title="t('fridge.item.delete')" :disabled="disabled" @click="emit('delete', item.id)">
           <Trash2 :size="18"/>
         </button>
       </div>

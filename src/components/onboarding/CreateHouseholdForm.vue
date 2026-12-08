@@ -1,32 +1,34 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {useHouseholdStore} from '@/stores/household.store'
 
 const householdStore = useHouseholdStore()
 const router = useRouter()
+const {t} = useI18n()
 const name = ref('')
 
 async function handleSubmit() {
   try {
-    await householdStore.create(name.value.trim() || 'Moje gospodarstwo')
+    await householdStore.create(name.value.trim() || t('onboarding.create.defaultName'))
     await router.push('/')
   } catch {
-    // błąd jest w store
+    // błąd w store
   }
 }
 </script>
 
 <template>
   <form class="card" @submit.prevent="handleSubmit">
-    <h3>Utwórz nowe gospodarstwo</h3>
+    <h3>{{ t('onboarding.create.title') }}</h3>
     <label>
-      Nazwa gospodarstwa
-      <input v-model="name" type="text" placeholder="np. Dom"/>
+      {{ t('onboarding.create.label') }}
+      <input v-model="name" type="text" :placeholder="t('onboarding.create.placeholder')"/>
     </label>
     <p v-if="householdStore.error" class="error">{{ householdStore.error }}</p>
     <button type="submit" :disabled="householdStore.loading">
-      {{ householdStore.loading ? 'Tworzenie...' : 'Utwórz' }}
+      {{ householdStore.loading ? t('onboarding.create.submitting') : t('onboarding.create.submit') }}
     </button>
   </form>
 </template>

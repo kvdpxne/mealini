@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {nextTick, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {X} from 'lucide-vue-next'
 
 const props = defineProps<{
@@ -13,7 +14,7 @@ const emit = defineEmits<{
   (e: 'save', name: string): void
   (e: 'close'): void
 }>()
-
+const {t} = useI18n()
 const name = ref('')
 const inputEl = ref<HTMLInputElement | null>(null)
 
@@ -41,25 +42,19 @@ function submit() {
       <form class="dialog" @submit.prevent="submit">
         <header class="dialog-head">
           <h3>{{ title }}</h3>
-          <button type="button" class="icon-btn" title="Zamknij" @click="emit('close')">
+          <button type="button" class="icon-btn" :title="t('sets.nameModal.close')" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
         <label>
-          Nazwa zestawu
-          <input
-            ref="inputEl"
-            v-model="name"
-            type="text"
-            maxlength="60"
-            required
-            placeholder="np. Zakupy tygodniowe"
-          />
+          {{ t('sets.nameModal.label') }}
+          <input ref="inputEl" v-model="name" type="text" maxlength="60" required
+                 :placeholder="t('sets.nameModal.placeholder')"/>
         </label>
         <div class="actions">
-          <button type="button" class="secondary" @click="emit('close')">Anuluj</button>
+          <button type="button" class="secondary" @click="emit('close')">{{ t('common.cancel') }}</button>
           <button type="submit" class="primary" :disabled="submitting || !name.trim()">
-            {{ submitting ? 'Zapisywanie...' : 'Zapisz' }}
+            {{ submitting ? t('common.saving') : t('common.save') }}
           </button>
         </div>
       </form>

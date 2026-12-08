@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import {RouterLink} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {useAuthStore} from '@/stores/auth.store'
 
 const authStore = useAuthStore()
+const {t} = useI18n()
 const email = ref('')
 const sent = ref(false)
 const error = ref<string | null>(null)
@@ -14,7 +16,7 @@ async function handleSubmit() {
     await authStore.resetPassword(email.value)
     sent.value = true
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Błąd wysyłania'
+    error.value = e instanceof Error ? e.message : t('errors.generic')
   }
 }
 </script>
@@ -22,26 +24,23 @@ async function handleSubmit() {
 <template>
   <div class="auth-page">
     <form v-if="!sent" class="auth-form" @submit.prevent="handleSubmit">
-      <h2>Resetowanie hasła</h2>
-      <p class="hint">Podaj adres e-mail powiązany z kontem. Wyślemy link do ustawienia nowego hasła.</p>
+      <h2>{{ t('auth.forgotPassword.title') }}</h2>
+      <p class="hint">{{ t('auth.forgotPassword.hint') }}</p>
       <label>
-        E-mail
+        {{ t('auth.forgotPassword.emailLabel') }}
         <input v-model="email" type="email" required autocomplete="email" autofocus/>
       </label>
       <p v-if="error" class="error">{{ error }}</p>
       <button type="submit" :disabled="authStore.loading">
-        {{ authStore.loading ? 'Wysyłanie...' : 'Wyślij link' }}
+        {{ authStore.loading ? t('auth.forgotPassword.submitting') : t('auth.forgotPassword.submit') }}
       </button>
-      <RouterLink to="/login" class="back">← Wróć do logowania</RouterLink>
+      <RouterLink to="/login" class="back">{{ t('auth.forgotPassword.backToLogin') }}</RouterLink>
     </form>
 
     <div v-else class="auth-form">
-      <h2>Sprawdź skrzynkę</h2>
-      <p class="hint">
-        Jeśli konto z adresem <strong>{{ email }}</strong> istnieje, wysłaliśmy na nie link do zresetowania hasła.
-        Kliknij w niego, aby ustawić nowe hasło.
-      </p>
-      <RouterLink to="/login" class="back">← Wróć do logowania</RouterLink>
+      <h2>{{ t('auth.forgotPassword.checkInbox') }}</h2>
+      <p class="hint">{{ t('auth.forgotPassword.checkInboxHint', {email}) }}</p>
+      <RouterLink to="/login" class="back">{{ t('auth.forgotPassword.backToLogin') }}</RouterLink>
     </div>
   </div>
 </template>

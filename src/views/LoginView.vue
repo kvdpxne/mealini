@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import LoginForm from '@/components/auth/LoginForm.vue'
 import RegisterForm from '@/components/auth/RegisterForm.vue'
 
+const {t} = useI18n()
 const mode = ref<'login' | 'register'>('login')
 </script>
 
@@ -12,31 +14,13 @@ const mode = ref<'login' | 'register'>('login')
     <RegisterForm v-else/>
     <p class="switch">
       <template v-if="mode === 'login'">
-        Nie masz konta?
-        <a href="#" @click.prevent="mode = 'register'">Zarejestruj się</a>
+        {{ t('auth.login.noAccount') }}
+        <a href="#" @click.prevent="mode = 'register'">{{ t('auth.login.registerLink') }}</a>
       </template>
       <template v-else>
-        Masz już konto?
-        <a href="#" @click.prevent="mode = 'login'">Zaloguj się</a>
+        {{ t('auth.register.hasAccount') }}
+        <a href="#" @click.prevent="mode = 'login'">{{ t('auth.register.loginLink') }}</a>
       </template>
     </p>
   </div>
 </template>
-
-<style scoped>
-.login-view {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  padding: 3rem 1rem;
-}
-
-.switch {
-  font-size: 0.9rem;
-}
-
-.switch a {
-  color: #0a7;
-}
-</style>

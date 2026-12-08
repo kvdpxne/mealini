@@ -1,22 +1,21 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {ArrowLeft} from 'lucide-vue-next'
 
 defineProps<{ storeName?: string }>()
-const emit = defineEmits<{
-  (e: 'back'): void
-  (e: 'rename'): void
-}>()
+const emit = defineEmits<{ (e: 'back'): void; (e: 'rename'): void }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <div class="detail-header">
     <button class="back" @click="emit('back')">
       <ArrowLeft :size="16"/>
-      <span>Wróć do sklepów</span>
+      <span>{{ t('stores.detail.back') }}</span>
     </button>
     <div class="title-row">
       <h1>{{ storeName }}</h1>
-      <button class="secondary" @click="emit('rename')">Zmień nazwę</button>
+      <button class="secondary" @click="emit('rename')">{{ t('stores.detail.rename') }}</button>
     </div>
   </div>
 </template>

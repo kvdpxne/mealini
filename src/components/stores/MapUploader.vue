@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Image as ImageIcon, Trash2, Upload} from 'lucide-vue-next'
 
 const props = defineProps<{ mapUrl: string | null; disabled?: boolean }>()
-const emit = defineEmits<{
-  (e: 'upload', file: File): void
-  (e: 'remove'): void
-}>()
-
+const emit = defineEmits<{ (e: 'upload', file: File): void; (e: 'remove'): void }>()
+const {t} = useI18n()
 const fileInput = ref<HTMLInputElement | null>(null)
 
 function handlePick() {
@@ -18,11 +16,11 @@ function handleFile(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (!file) return
   if (file.size > 5 * 1024 * 1024) {
-    alert('Plik jest za duży (max 5 MB).')
+    alert(t('stores.mapUploader.tooLarge'));
     return
   }
   if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type)) {
-    alert('Dozwolone formaty: PNG, JPEG, WebP, SVG.')
+    alert(t('stores.mapUploader.badType'));
     return
   }
   emit('upload', file)
@@ -33,22 +31,22 @@ function handleFile(e: Event) {
 <template>
   <div class="map-uploader">
     <div v-if="mapUrl" class="map-preview">
-      <img :src="mapUrl" alt="Mapa sklepu"/>
+      <img :src="mapUrl" alt=""/>
       <div class="map-actions">
         <button class="secondary" :disabled="disabled" @click="handlePick">
           <Upload :size="14"/>
-          <span>Zmień</span>
+          <span>{{ t('stores.mapUploader.change') }}</span>
         </button>
         <button class="danger" :disabled="disabled" @click="emit('remove')">
           <Trash2 :size="14"/>
-          <span>Usuń</span>
+          <span>{{ t('stores.mapUploader.remove') }}</span>
         </button>
       </div>
     </div>
     <button v-else class="upload-zone" :disabled="disabled" @click="handlePick">
       <ImageIcon :size="32"/>
-      <span>Dodaj mapę sklepu</span>
-      <small>PNG, JPEG, WebP lub SVG, max 5 MB</small>
+      <span>{{ t('stores.mapUploader.add') }}</span>
+      <small>{{ t('stores.mapUploader.hint') }}</small>
     </button>
     <input ref="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden
            @change="handleFile"/>

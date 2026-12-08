@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {ChevronLeft, ChevronRight} from 'lucide-vue-next'
 
 const props = withDefaults(defineProps<{
@@ -17,8 +18,10 @@ const emit = defineEmits<{
   (e: 'update:pageSize', v: number): void
 }>()
 
+const {t} = useI18n()
 const minPageSize = computed(() => Math.min(...props.pageSizeOptions))
 const visible = computed(() => props.total > minPageSize.value)
+const countLabel = computed(() => t('pagination.countLabel', { n: props.total }))
 
 const pageNumbers = computed<(number | '...')[]>(() => {
   const total = props.totalPages
@@ -45,16 +48,11 @@ function handleSize(e: Event) {
 </script>
 
 <template>
-  <nav v-if="visible" class="pagination" aria-label="Nawigacja stronicowania">
-    <span class="count">{{ total }} {{ total === 1 ? 'pozycja' : 'pozycji' }}</span>
-
+  <nav v-if="visible" class="pagination" :aria-label="t('pagination.ariaLabel')">
+    <span class="count">{{ countLabel }}</span>
     <div v-if="totalPages > 1" class="pager">
-      <button
-        class="nav-btn"
-        :disabled="page === 1"
-        aria-label="Poprzednia strona"
-        @click="emit('update:page', page - 1)"
-      >
+      <button class="nav-btn" :disabled="page === 1" :aria-label="t('pagination.prev')"
+              @click="emit('update:page', page - 1)">
         <ChevronLeft :size="16"/>
       </button>
       <button
@@ -64,21 +62,16 @@ function handleSize(e: Event) {
         :disabled="p === '...'"
         :aria-current="p === page ? 'page' : undefined"
         @click="goTo(p)"
-      >
-        {{ p }}
+      >{{ p }}
       </button>
-      <button
-        class="nav-btn"
-        :disabled="page === totalPages"
-        aria-label="Następna strona"
-        @click="emit('update:page', page + 1)"
-      >
+      <button class="nav-btn" :disabled="page === totalPages" :aria-label="t('pagination.next')"
+              @click="emit('update:page', page + 1)">
         <ChevronRight :size="16"/>
       </button>
     </div>
 
     <label class="size">
-      <span class="size-label">Na stronie:</span>
+      <span class="size-label">{{ t('pagination.perPage') }}</span>
       <select :value="pageSize" @change="handleSize">
         <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
       </select>

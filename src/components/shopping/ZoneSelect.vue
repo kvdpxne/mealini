@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import type {StoreZone} from '@/types/database.types'
 
 defineProps<{ zones: StoreZone[]; value: string | null; disabled?: boolean }>()
 const emit = defineEmits<{ (e: 'change', zoneId: string | null): void }>()
+const {t} = useI18n()
 
 function onChange(e: Event) {
   const v = (e.target as HTMLSelectElement).value
@@ -18,7 +20,7 @@ function onChange(e: Event) {
     :disabled="disabled"
     @change="onChange"
   >
-    <option value="">— strefa —</option>
+    <option value="">{{ t('shopping.zoneSelect.placeholder') }}</option>
     <option v-for="z in zones" :key="z.id" :value="z.id">{{ z.name }}</option>
   </select>
 </template>

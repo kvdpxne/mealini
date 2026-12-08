@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {UNITS} from '@/lib/units'
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
 
@@ -17,6 +18,7 @@ const emit = defineEmits<{
   (e: 'update:note', v: string): void
   (e: 'submit'): void
 }>()
+const {t} = useI18n()
 </script>
 
 <template>
@@ -24,37 +26,34 @@ const emit = defineEmits<{
     <input
       :value="name"
       type="text"
-      placeholder="Co dokupić?"
+      :placeholder="t('shopping.form.namePlaceholder')"
       required
       :maxlength="NAME_MAX_LENGTH"
       class="add-form__name"
-      @input="emit('update:name', ($event.target as HTMLInputElement).value)"
-    />
+      @input="emit('update:name', ($event.target as HTMLInputElement).value)"/>
     <input
       :value="quantity"
       type="number"
       min="0.01"
       step="0.01"
-      placeholder="Ilość"
+      :placeholder="t('shopping.form.quantityPlaceholder')"
       class="add-form__qty"
-      @input="emit('update:quantity', Number(($event.target as HTMLInputElement).value))"
-    />
+      @input="emit('update:quantity', Number(($event.target as HTMLInputElement).value))"/>
     <select
       :value="unit"
       class="add-form__unit"
-      @change="emit('update:unit', ($event.target as HTMLSelectElement).value)"
-    >
+      @change="emit('update:unit', ($event.target as HTMLSelectElement).value)">
       <option v-for="u in UNITS" :key="u" :value="u">{{ u }}</option>
     </select>
     <input
       :value="note"
       type="text"
       :maxlength="LIMITS.note"
-      placeholder="Notatka (opcjonalnie)"
+      :placeholder="t('shopping.form.notePlaceholder')"
       class="add-form__note"
       @input="emit('update:note', ($event.target as HTMLInputElement).value)"
     />
-    <button type="submit" :disabled="disabled">Dodaj</button>
+    <button type="submit" :disabled="disabled">{{ t('shopping.form.submit') }}</button>
   </form>
 </template>
 

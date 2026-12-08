@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {Settings2, Store as StoreIcon} from 'lucide-vue-next'
+import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
 import type {Store} from '@/types/database.types'
 
@@ -9,6 +10,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{ (e: 'select', id: string | null): void }>()
+const {t} = useI18n()
 </script>
 
 <template>
@@ -17,14 +19,13 @@ const emit = defineEmits<{ (e: 'select', id: string | null): void }>()
     <select
       class="store-select"
       :value="selectedStoreId ?? ''"
-      @change="emit('select', ($event.target as HTMLSelectElement).value || null)"
-    >
-      <option value="">— bez sklepu —</option>
+      @change="emit('select', ($event.target as HTMLSelectElement).value || null)">
+      <option value="">{{ t('shopping.storeBar.noStore') }}</option>
       <option v-for="s in stores" :key="s.id" :value="s.id">{{ s.name }}</option>
     </select>
-    <RouterLink to="/stores" class="manage-link" title="Zarządzaj sklepami i strefami">
+    <RouterLink to="/stores" class="manage-link" :title="t('shopping.storeBar.manageTitle')">
       <Settings2 :size="14"/>
-      <span class="manage-text">Zarządzaj</span>
+      <span class="manage-text">{{ t('shopping.storeBar.manage') }}</span>
     </RouterLink>
   </div>
 </template>

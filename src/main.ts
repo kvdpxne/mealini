@@ -1,4 +1,5 @@
 import {createApp} from 'vue'
+import {i18n} from './i18n'
 import {createPinia} from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import App from './App.vue'
@@ -16,6 +17,7 @@ async function bootstrap() {
   pinia.use(piniaPluginPersistedstate)
   app.use(pinia)
   app.use(router)
+  app.use(i18n)
 
   app.config.errorHandler = (err, _instance, info) => {
     console.error('[Global error]', {err, info})

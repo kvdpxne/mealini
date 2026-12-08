@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue'
-import {Check, Copy, Info, Share2, Smartphone} from 'lucide-vue-next'
+import {useI18n} from 'vue-i18n'
+import {Check, Copy, Info, Share2, Smartphone, X} from 'lucide-vue-next'
 import {useShareShoppingList} from '@/composables/useShareShoppingList'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useToastStore} from '@/stores/toast.store'
@@ -8,6 +9,7 @@ import {useToastStore} from '@/stores/toast.store'
 defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
 
+const {t} = useI18n()
 const toast = useToastStore()
 const {run} = useAsyncAction()
 const {previewText, shareMethod, shareText} = useShareShoppingList()
@@ -18,7 +20,7 @@ const sharing = ref(false)
 async function handleShare() {
   sharing.value = true
   const result = await run(async () => {
-    return await shareText(previewText.value, 'Lista zakupów — Mealini')
+    return await shareText(previewText.value, t('listFormatter.header'))
   })
   sharing.value = false
 
@@ -26,9 +28,9 @@ async function handleShare() {
   if (result.cancelled) return // użytkownik anulował – cicho
 
   if (result.method === 'clipboard') {
-    toast.show('Skopiowano do schowka – wklej w Google Keep', 'success')
+    toast.show(t('shareAsText.toasts.clipboard'), 'success')
   } else {
-    toast.show('Udostępniono', 'success')
+    toast.show(t('shareAsText.toasts.shared'), 'success')
     emit('close')
   }
 }
@@ -41,7 +43,7 @@ async function handleCopy() {
       copied.value = false
     }, 2000)
   } catch {
-    toast.show('Nie udało się skopiować – zaznacz tekst ręcznie', 'error')
+    toast.show(t('shareAsText.toasts.copyFailed'), 'error')
   }
 }
 
@@ -57,49 +59,40 @@ function openKeep() {
       <div class="dialog">
         <header class="head">
           <Share2 :size="20"/>
-          <h3>Udostępnij listę</h3>
-          <button class="icon-btn" @click="emit('close')">✕</button>
+          <h3>{{ t('shareAsText.title') }}</h3>
+          <button class="icon-btn" @click="emit('close')">
+            <X :size="18"/>
+          </button>
         </header>
 
         <p class="hint">
           <Info :size="14"/>
-          <span>
-            Google Keep nie udostępnia API dla kont osobistych. Udostępnij tekst
-            przez systemowy panel lub skopiuj go i wklej w Keep.
-          </span>
+          <span>{{ t('shareAsText.hint') }}</span>
         </p>
 
         <pre class="preview">{{ previewText }}</pre>
 
         <div class="actions">
-          <button
-            v-if="shareMethod === 'web-share'"
-            class="primary"
-            :disabled="sharing"
-            @click="handleShare"
-          >
+          <button v-if="shareMethod === 'web-share'" class="primary" :disabled="sharing" @click="handleShare">
             <Share2 :size="16"/>
-            <span>{{ sharing ? 'Udostępnianie...' : 'Udostępnij...' }}</span>
+            <span>{{ sharing ? t('shareAsText.sharing') : t('shareAsText.share') }}</span>
           </button>
           <button v-else class="primary" :disabled="!previewText" @click="handleCopy">
             <Check v-if="copied" :size="16"/>
             <Copy v-else :size="16"/>
-            <span>{{ copied ? 'Skopiowano!' : 'Kopiuj tekst' }}</span>
+            <span>{{ copied ? t('shareAsText.copied') : t('shareAsText.copy') }}</span>
           </button>
           <button class="secondary" @click="handleCopy">
             <Copy :size="14"/>
-            <span>Kopiuj</span>
+            <span>{{ t('shareAsText.copy') }}</span>
           </button>
           <button class="secondary" @click="openKeep">
             <Smartphone :size="14"/>
-            <span>Otwórz Keep</span>
+            <span>{{ t('shareAsText.openKeep') }}</span>
           </button>
         </div>
 
-        <p class="note">
-          Na Androidzie wybierz „Keep” w panelu udostępniania – tekst trafi do
-          nowej notatki. Na komputerze skopiuj i wklej ręcznie.
-        </p>
+        <p class="note">{{ t('shareAsText.note') }}</p>
       </div>
     </div>
   </Teleport>

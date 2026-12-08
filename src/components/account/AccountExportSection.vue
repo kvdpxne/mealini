@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Download, Shield} from 'lucide-vue-next'
 import {exportService} from '@/services/export.service'
 import {downloadJson} from '@/lib/download'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 
+const {t} = useI18n()
 const {run} = useAsyncAction()
 const downloading = ref(false)
 
@@ -16,7 +18,7 @@ async function handleDownload() {
       const date = new Date().toISOString().slice(0, 10)
       downloadJson(payload, `mealini-export-${date}.json`)
       return true as const
-    }, {success: 'Eksport gotowy – sprawdź folder pobranych'})
+    }, {success: t('account.export.success')})
   } finally {
     downloading.value = false
   }
@@ -25,20 +27,15 @@ async function handleDownload() {
 
 <template>
   <section class="card">
-    <h2>Eksport danych</h2>
-    <p class="hint">
-      Pobierz kopię swoich danych w formacie JSON. Eksport zawiera Twój profil,
-      adres e-mail i metadane konta oraz pełną zawartość gospodarstw domowych,
-      do których należysz (lodówka, lista zakupów, historia, sklepy ze strefami
-      i przypisaniami). Zgodne z prawem do przenoszenia danych (RODO, art. 20).
-    </p>
+    <h2>{{ t('account.export.heading') }}</h2>
+    <p class="hint">{{ t('account.export.hint') }}</p>
     <button class="download-btn" :disabled="downloading" @click="handleDownload">
       <Download :size="16"/>
-      <span>{{ downloading ? 'Przygotowywanie...' : 'Pobierz dane (.json)' }}</span>
+      <span>{{ downloading ? t('account.export.downloading') : t('account.export.button') }}</span>
     </button>
     <p class="meta">
       <Shield :size="12"/>
-      <span>Plik zapisuje się lokalnie – dane nie są nigdzie wysyłane.</span>
+      <span>{{ t('account.export.meta') }}</span>
     </p>
   </section>
 </template>

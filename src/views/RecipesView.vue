@@ -1,48 +1,38 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {BookOpen, Sparkles, Utensils} from 'lucide-vue-next'
 import MyRecipesTab from '@/components/recipes/MyRecipesTab.vue'
 import SpoonacularTab from '@/components/recipes/SpoonacularTab.vue'
 import AiChefTab from '@/components/recipes/AiChefTab.vue'
 
 type Tab = 'my' | 'spoonacular' | 'ai'
+const {t} = useI18n()
 const activeTab = ref<Tab>('my')
 </script>
 
 <template>
   <div class="recipes-view">
     <header>
-      <h1>Przepisy</h1>
-      <p class="sub">Twoje przepisy, inspiracje z lodówki i pomoc asystenta AI.</p>
+      <h1>{{ t('recipes.title') }}</h1>
+      <p class="sub">{{ t('recipes.subtitle') }}</p>
     </header>
 
     <div class="tabs" role="tablist">
-      <button
-        role="tab"
-        :aria-selected="activeTab === 'my'"
-        :class="['tab', { active: activeTab === 'my' }]"
-        @click="activeTab = 'my'"
-      >
+      <button role="tab" :aria-selected="activeTab === 'my'" :class="['tab', { active: activeTab === 'my' }]"
+              @click="activeTab = 'my'">
         <BookOpen :size="16"/>
-        <span>Moje przepisy</span>
+        <span>{{ t('recipes.tabs.my') }}</span>
       </button>
-      <button
-        role="tab"
-        :aria-selected="activeTab === 'spoonacular'"
-        :class="['tab', { active: activeTab === 'spoonacular' }]"
-        @click="activeTab = 'spoonacular'"
-      >
+      <button role="tab" :aria-selected="activeTab === 'spoonacular'"
+              :class="['tab', { active: activeTab === 'spoonacular' }]" @click="activeTab = 'spoonacular'">
         <Utensils :size="16"/>
-        <span>Z lodówki</span>
+        <span>{{ t('recipes.tabs.spoonacular') }}</span>
       </button>
-      <button
-        role="tab"
-        :aria-selected="activeTab === 'ai'"
-        :class="['tab', { active: activeTab === 'ai' }]"
-        @click="activeTab = 'ai'"
-      >
+      <button role="tab" :aria-selected="activeTab === 'ai'" :class="['tab', { active: activeTab === 'ai' }]"
+              @click="activeTab = 'ai'">
         <Sparkles :size="16"/>
-        <span>Asystent AI</span>
+        <span>{{ t('recipes.tabs.ai') }}</span>
       </button>
     </div>
 

@@ -1,0 +1,783 @@
+{
+  "common": {
+    "save": "Zapisz",
+    "saving": "Zapisywanie...",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "deleting": "Usuwanie...",
+    "close": "Zamknij",
+    "edit": "Edytuj",
+    "back": "Wróć",
+    "retry": "Spróbuj ponownie",
+    "loading": "Ładowanie...",
+    "yes": "Tak",
+    "no": "Nie",
+    "confirm": "Potwierdź",
+    "search": "Szukaj",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "add": "Dodaj",
+    "adding": "Dodawanie...",
+    "dismiss": "Zamknij",
+    "unknownError": "Nieznany błąd",
+    "somethingWentWrong": "Coś poszło nie tak",
+    "optional": "(opcjonalnie)",
+    "all": "Wszystkie",
+    "none": "Brak",
+    "name": "Nazwa",
+    "quantity": "Ilość",
+    "unit": "Jednostka",
+    "category": "Kategoria",
+    "note": "Notatka",
+    "expiryDate": "Data ważności",
+    "productName": "Nazwa produktu",
+    "uncategorized": "Bez kategorii",
+    "noCategory": "Bez kategorii",
+    "noDate": "Bez daty",
+    "clickToEdit": "Kliknij, aby edytować",
+    "emptyValue": "(brak)",
+    "undo": "Cofnij",
+    "user": "Użytkownik",
+    "partner": "Twój partner"
+  },
+  "expiry": {
+    "all": "Wszystkie",
+    "expired": "Przeterminowane",
+    "expiring": "Wkrótce",
+    "fresh": "Świeże",
+    "noDate": "Bez daty"
+  },
+  "sort": {
+    "nameAsc": "A–Z",
+    "nameDesc": "Z–A",
+    "createdDesc": "Od najnowszych",
+    "createdAsc": "Od najstarszych"
+  },
+  "categories": {
+    "dairy": "Nabiał",
+    "meat": "Mięso",
+    "vegetables": "Warzywa",
+    "fruits": "Owoce",
+    "frozen": "Mrożonki",
+    "bread": "Pieczywo",
+    "drinks": "Napoje",
+    "other": "Inne",
+    "uncategorized": "Bez kategorii"
+  },
+  "fridge": {
+    "title": "Moja lodówka",
+    "subtitle": "Twoje produkty w jednym miejscu. Śledź terminy ważności, filtruj po kategorii i szybko dodawaj nowe.",
+    "addProduct": "Dodaj produkt",
+    "filters": {
+      "heading": "Znajdź i filtruj",
+      "search": "Szukaj produktu…",
+      "filtersButton": "Filtry",
+      "activeCount": "{n}",
+      "categoryLabel": "Kategoria:",
+      "expiryLabel": "Ważność:",
+      "clear": "Wyczyść filtry"
+    },
+    "item": {
+      "moveToShopping": "Skończyło się – dodaj do zakupów",
+      "delete": "Usuń",
+      "edit": "Edytuj",
+      "emptyState": "Brak produktów spełniających kryteria.",
+      "categorize": "Bez kategorii",
+      "addNote": "Dodaj notatkę"
+    },
+    "form": {
+      "namePlaceholder": "Nazwa produktu",
+      "quantityPlaceholder": "Ilość",
+      "notePlaceholder": "Notatka (opcjonalnie)",
+      "expiryTitle": "Data ważności (opcjonalnie)",
+      "submit": "Dodaj do lodówki",
+      "submitting": "Dodawanie...",
+      "error": "Błąd dodawania"
+    },
+    "editModal": {
+      "title": "Edytuj produkt",
+      "notePlaceholder": "np. kup bez laktozy",
+      "close": "Zamknij"
+    }
+  },
+  "pagination": {
+    "countLabel": "{n} pozycji",
+    "perPage": "Na stronie:",
+    "prev": "Poprzednia strona",
+    "next": "Następna strona",
+    "ariaLabel": "Nawigacja stronicowania"
+  },
+  "collapsible": {
+    "close": "Zamknij"
+  },
+  "shopping": {
+    "title": "Lista zakupów",
+    "subtitle": "Wspólna lista z partnerem. Grupuj produkty po strefach sklepu, udostępniaj linkiem lub wysyłaj do Google Keep.",
+    "addItem": "Dodaj pozycję",
+    "quickAdd": "Szybkie dodanie",
+    "quickAddLabel": "Często kupujesz:",
+    "storeBar": {
+      "noStore": "— bez sklepu —",
+      "manage": "Zarządzaj",
+      "manageTitle": "Zarządzaj sklepami i strefami",
+      "addStore": "Dodaj sklep"
+    },
+    "routeToggle": {
+      "label": "Sortuj po trasie sklepu",
+      "addZones": "Dodaj strefy →"
+    },
+    "mapPanel": "Mapa: {name}",
+    "form": {
+      "namePlaceholder": "Co dokupić?",
+      "quantityPlaceholder": "Ilość",
+      "notePlaceholder": "Notatka (opcjonalnie)",
+      "submit": "Dodaj"
+    },
+    "filters": {
+      "heading": "Znajdź i sortuj",
+      "search": "Szukaj na liście…"
+    },
+    "item": {
+      "moveToFridge": "Przenieś do lodówki",
+      "delete": "Usuń",
+      "addNote": "Dodaj notatkę",
+      "emptyFlat": "Nic do kupienia.",
+      "emptySearch": "Brak wyników.",
+      "emptySearchBuy": "Brak wyników w liście do kupienia."
+    },
+    "sections": {
+      "toBuy": "Do kupienia",
+      "bought": "Kupione"
+    },
+    "menu": {
+      "sets": "Zestawy zakupów",
+      "share": "Udostępnij listę",
+      "saveAsSet": "Zapisz jako zestaw",
+      "addFromSet": "Dodaj z zestawu",
+      "manageSets": "Zarządzaj zestawami",
+      "shareLink": "Udostępnij link",
+      "shareKeep": "Wyślij do Keep"
+    },
+    "bought": {
+      "moveToFridge": "Przenieś do lodówki",
+      "moving": "Przenoszenie...",
+      "clear": "Wyczyść"
+    },
+    "grouped": {
+      "unassigned": "Bez przypisania"
+    },
+    "zoneSelect": {
+      "placeholder": "— strefa —"
+    },
+    "toasts": {
+      "added": "Dodano do listy",
+      "addedQuick": "Dodano: {name}",
+      "movedToFridge": "Przeniesiono do lodówki",
+      "movedBulk": "Przeniesiono {n} do lodówki",
+      "clearedBought": "Wyczyszczono kupione",
+      "restored": "Przywrócono pozycję",
+      "partnerAdded": "{actor} dodał(a): {name}",
+      "partnerAddedFridge": "{actor} dodał(a) do lodówki: {name}"
+    }
+  },
+  "confirm": {
+    "deleteProduct": {
+      "title": "Usuń produkt",
+      "message": "Usunąć ten produkt z lodówki?"
+    },
+    "deleteShoppingItem": {
+      "title": "Usuń pozycję",
+      "message": "Usunąć tę pozycję?"
+    },
+    "clearBought": {
+      "title": "Wyczyść listę",
+      "message": "Usunąć wszystkie kupione pozycje?"
+    }
+  },
+  "nav": {
+    "fridge": "Lodówka",
+    "shopping": "Zakupy",
+    "recipes": "Przepisy",
+    "household": "Dom",
+    "account": "Konto",
+    "logout": "Wyloguj"
+  },
+  "lang": {
+    "label": "Język",
+    "pl": "Polski",
+    "en": "English"
+  },
+  "auth": {
+    "login": {
+      "title": "Zaloguj się",
+      "submit": "Zaloguj",
+      "submitting": "Logowanie...",
+      "forgotPassword": "Nie pamiętam hasła",
+      "noAccount": "Nie masz konta?",
+      "registerLink": "Zarejestruj się",
+      "email": "Email",
+      "password": "Hasło"
+    },
+    "register": {
+      "title": "Utwórz konto",
+      "submit": "Zarejestruj się",
+      "submitting": "Tworzenie...",
+      "hasAccount": "Masz już konto?",
+      "loginLink": "Zaloguj się",
+      "email": "Email",
+      "password": "Hasło (min. 6 znaków)",
+      "checkEmail": "Sprawdź skrzynkę email, aby potwierdzić konto."
+    },
+    "oauth": {
+      "continueWithGoogle": "Kontynuuj z Google",
+      "or": "lub"
+    },
+    "forgotPassword": {
+      "title": "Resetowanie hasła",
+      "hint": "Podaj adres e-mail powiązany z kontem. Wyślemy link do ustawienia nowego hasła.",
+      "emailLabel": "E-mail",
+      "submitting": "Wysyłanie...",
+      "submit": "Wyślij link",
+      "checkInbox": "Sprawdź skrzynkę",
+      "checkInboxHint": "Jeśli konto z adresem {email} istnieje, wysłaliśmy na nie link do zresetowania hasła. Kliknij w niego, aby ustawić nowe hasło.",
+      "backToLogin": "← Wróć do logowania"
+    },
+    "resetPassword": {
+      "title": "Ustaw nowe hasło",
+      "newPasswordLabel": "Nowe hasło",
+      "confirmPasswordLabel": "Potwierdź hasło",
+      "submitting": "Zapisywanie...",
+      "submit": "Zapisz nowe hasło",
+      "minLengthError": "Hasło musi mieć co najmniej {min} znaków.",
+      "mismatchError": "Hasła nie są identyczne.",
+      "success": "Hasło zostało zmienione. Możesz się zalogować."
+    },
+    "verifyEmail": {
+      "title": "Potwierdź swój adres e-mail",
+      "hint": "Wysłaliśmy link weryfikacyjny na {email}. Kliknij w niego, aby aktywować konto. Jeśli nie widzisz wiadomości, sprawdź folder spam.",
+      "sentAgain": "Link został wysłany ponownie.",
+      "resending": "Wysyłanie...",
+      "resend": "Wyślij ponownie",
+      "logout": "Wyloguj",
+      "note": "Zmiana adresu e-mail jest możliwa po zalogowaniu w ustawieniach konta, ale dopiero po potwierdzeniu obecnego adresu."
+    },
+    "callback": {
+      "completing": "Kończymy logowanie…",
+      "error": "Nie udało się dokończyć logowania. Spróbuj ponownie."
+    }
+  },
+  "onboarding": {
+    "title": "Witaj w Lodówce 👋",
+    "subtitle": "Skonfigurujmy Twoje gospodarstwo domowe. Utwórz nowe lub dołącz do istniejącego kodem od partnerki.",
+    "limitNote": "Możesz należeć do maksymalnie {limit} gospodarstw domowych.",
+    "create": {
+      "title": "Utwórz nowe gospodarstwo",
+      "label": "Nazwa gospodarstwa",
+      "placeholder": "np. Dom",
+      "defaultName": "Moje gospodarstwo",
+      "submitting": "Tworzenie...",
+      "submit": "Utwórz"
+    },
+    "join": {
+      "title": "Dołącz do istniejącego",
+      "label": "Kod zaproszenia",
+      "placeholder": "np. a1b2c3d4",
+      "submitting": "Dołączanie...",
+      "submit": "Dołącz"
+    }
+  },
+  "validation": {
+    "required": "To pole jest wymagane",
+    "passwordMinLength": "Hasło musi mieć co najmniej {min} znaków",
+    "passwordsMismatch": "Hasła nie są identyczne"
+  },
+  "errors": {
+    "network": "Błąd sieci – sprawdź połączenie",
+    "unauthorized": "Brak uprawnień",
+    "generic": "Coś poszło nie tak"
+  },
+  "relativeExpiry": {
+    "today": "ważne dziś",
+    "tomorrow": "ważne jutro",
+    "inDays": "ważne za {n} dni",
+    "overdueDays": "przeterminowane {n} dni",
+    "untilDate": "ważne do {date}",
+    "noExpiry": "bez terminu",
+    "invalidDate": "nieprawidłowa data"
+  },
+  "sets": {
+    "title": "Zestawy zakupów",
+    "subtitle": "Zapisz typową listę jako zestaw i dodawaj ją jednym kliknięciem.",
+    "saveCurrent": "Zapisz obecną listę",
+    "newEmpty": "Nowy pusty zestaw",
+    "empty": "Nie masz jeszcze żadnych zestawów.",
+    "emptyWithItems": "Masz {n} pozycji na liście „do kupienia\" – zapisz je jako pierwszy zestaw.",
+    "emptyNoItems": "Utwórz pierwszy zestaw lub dodaj produkty do listy zakupów.",
+    "card": {
+      "items": "{n} pozycji",
+      "apply": "Dodaj do listy",
+      "rename": "Zmień nazwę",
+      "edit": "Zarządzaj pozycjami",
+      "delete": "Usuń"
+    },
+    "nameModal": {
+      "createTitle": "Nowy zestaw",
+      "renameTitle": "Zmień nazwę zestawu",
+      "label": "Nazwa zestawu",
+      "placeholder": "np. Zakupy tygodniowe",
+      "close": "Zamknij"
+    },
+    "saveModal": {
+      "title": "Zapisz obecną listę jako zestaw",
+      "hint": "Zostanie zapisanych {n} pozycji z sekcji „Do kupienia\".",
+      "label": "Nazwa zestawu",
+      "placeholder": "np. Zakupy tygodniowe",
+      "submit": "Zapisz zestaw"
+    },
+    "editModal": {
+      "empty": "Zestaw jest pusty. Dodaj pierwszą pozycję poniżej.",
+      "add": "Dodaj",
+      "close": "Zamknij"
+    },
+    "addFromSet": {
+      "title": "Dodaj z zestawu",
+      "empty": "Nie masz jeszcze żadnych zestawów.",
+      "createFirst": "Utwórz pierwszy zestaw →",
+      "manage": "Zarządzaj zestawami →",
+      "add": "Dodaj"
+    },
+    "toasts": {
+      "created": "Zestaw utworzony",
+      "saved": "Zestaw zapisany",
+      "renamed": "Nazwa zmieniona",
+      "deleted": "Zestaw usunięty",
+      "applied": "Zestaw „{name}\" {parts}",
+      "skippedDetail": "Pominięto: {details}",
+      "addedCount": "dodano {n}",
+      "mergedCount": "zsumowano {n}",
+      "skippedCount": "pominięto {n}"
+    },
+    "confirm": {
+      "deleteTitle": "Usuń zestaw",
+      "deleteMessage": "Usunąć zestaw „{name}\"?"
+    }
+  },
+  "shareList": {
+    "title": "Udostępnij listę zakupów",
+    "hint": "Wygeneruj jednorazowy link. Odbiorca nie musi mieć konta – wystarczy, że otworzy go w przeglądarce. Będzie mógł przeglądać i odhaczać pozycje.",
+    "validFor": "Ważny przez",
+    "ttl": {
+      "1h": "1 godzinę",
+      "6h": "6 godzin",
+      "24h": "24 godziny",
+      "3d": "3 dni",
+      "7d": "7 dni"
+    },
+    "generate": "Wygeneruj link",
+    "generating": "Generowanie...",
+    "ready": "Link gotowy – skopiuj go teraz, nie pokażemy go ponownie.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "regenerate": "Wygeneruj kolejny link",
+    "activeTitle": "Aktywne linki",
+    "expiresAt": "do {date}",
+    "revoke": "Unieważnij",
+    "note": "Link jest jednorazowy w tym sensie, że po zakończeniu zakupów przez odbiorcę (lub po upływie czasu) przestaje działać. Możesz go unieważnić w każdej chwili.",
+    "toasts": {
+      "created": "Link utworzony",
+      "revoked": "Link unieważniony",
+      "copyFailed": "Nie udało się skopiować – zaznacz link ręcznie"
+    },
+    "confirm": {
+      "revokeTitle": "Unieważnij link",
+      "revokeMessage": "Unieważnić link {prefix}…? Odbiorca nie będzie mógł już z niego skorzystać."
+    }
+  },
+  "shareAsText": {
+    "title": "Udostępnij listę",
+    "hint": "Google Keep nie udostępnia API dla kont osobistych. Udostępnij tekst przez systemowy panel lub skopiuj go i wklej w Keep.",
+    "share": "Udostępnij...",
+    "sharing": "Udostępnianie...",
+    "copy": "Kopiuj tekst",
+    "copied": "Skopiowano!",
+    "openKeep": "Otwórz Keep",
+    "note": "Na Androidzie wybierz „Keep\" w panelu udostępniania – tekst trafi do nowej notatki. Na komputerze skopiuj i wklej ręcznie.",
+    "toasts": {
+      "clipboard": "Skopiowano do schowka – wklej w Google Keep",
+      "shared": "Udostępniono",
+      "copyFailed": "Nie udało się skopiować – zaznacz tekst ręcznie"
+    }
+  },
+  "listFormatter": {
+    "header": "🛒 Lista zakupów — Mealini",
+    "store": "Sklep: {name}",
+    "date": "Data: {date}",
+    "empty": "(lista jest pusta)",
+    "toBuy": "Do kupienia ({n}):",
+    "bought": "Kupione ({n}):",
+    "unassigned": "Bez przypisania",
+    "footer": "Wygenerowano w Mealini"
+  },
+  "household": {
+    "title": "Gospodarstwo domowe",
+    "subtitle": "Zarządzaj nazwą, kodem zaproszenia i członkami.",
+    "name": {
+      "heading": "Nazwa",
+      "label": "Nazwa gospodarstwa",
+      "placeholder": "Nazwa gospodarstwa",
+      "saving": "Zapisywanie...",
+      "save": "Zapisz",
+      "success": "Nazwa zmieniona"
+    },
+    "invite": {
+      "heading": "Kod zaproszenia",
+      "hint": "Przekaż ten kod partnerce, aby dołączyła do gospodarstwa.",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano",
+      "newCode": "Nowy kod",
+      "regenerating": "Generowanie...",
+      "success": "Wygenerowano nowy kod",
+      "confirmRegenerateTitle": "Nowy kod zaproszenia",
+      "confirmRegenerateMessage": "Stary kod przestanie działać. Kontynuować?",
+      "copyAlert": "Kod: {code}"
+    },
+    "members": {
+      "heading": "Członkowie",
+      "you": "Ty",
+      "joined": "dołączył(a) {date}"
+    },
+    "danger": {
+      "heading": "Strefa niebezpieczna",
+      "lastMember": "Jesteś ostatnim członkiem. Opuszczenie usunie gospodarstwo wraz z całą zawartością.",
+      "otherMembers": "Po opuszczeniu utracisz dostęp do lodówki i listy zakupów tego gospodarstwa.",
+      "limitHint": "Limit: {limit} gospodarstw domowych na konto. Opuszczenie zwalnia miejsce dla nowego.",
+      "leaveButton": "Opuść gospodarstwo",
+      "leaveLastTitle": "Opuść gospodarstwo",
+      "leaveLastMessage": "Opuszczasz ostatnie gospodarstwo – zostanie ono usunięte wraz z zawartością. Kontynuować?",
+      "leaveOtherTitle": "Opuść gospodarstwo",
+      "leaveOtherMessage": "Na pewno chcesz opuścić gospodarstwo? Utracisz dostęp do jego lodówki i listy zakupów.",
+      "leaveSuccess": "Opuszczono gospodarstwo"
+    }
+  },
+  "account": {
+    "title": "Ustawienia konta",
+    "linkToHousehold": "Przejdź do ustawień gospodarstwa",
+    "avatar": {
+      "heading": "Avatar",
+      "hint": "Wybierz jeden z dostępnych avatarów. Bez avatara wyświetlimy pierwszą literę Twojego nickname'u.",
+      "noAvatars": "Brak dostępnych avatarów. Dodaj pliki do {path}.",
+      "changed": "Avatar zmieniony",
+      "removed": "Avatar usunięty",
+      "noAvatar": "Bez avatara"
+    },
+    "profile": {
+      "heading": "Profil",
+      "hint": "Nickname jest widoczny dla innych członków gospodarstwa. Imię i nazwisko będą używane wyłącznie w korespondencji e-mail.",
+      "firstName": "Imię",
+      "lastName": "Nazwisko",
+      "nickname": "Nickname",
+      "nicknamePlaceholder": "np. anka",
+      "preview": "Tak widzą Cię inni:",
+      "save": "Zapisz profil",
+      "saving": "Zapisywanie...",
+      "success": "Profil zaktualizowany"
+    },
+    "preferences": {
+      "heading": "Preferencje",
+      "clearInputLabel": "Czyść pole po dodaniu",
+      "clearInputHint": "Po dodaniu produktu do lodówki lub listy zakupów pole formularza zostanie automatycznie wyczyszczone, żeby ułatwić szybkie dodawanie kolejnych pozycji. Wyłącz, jeśli chcesz zachować wpisaną treść.",
+      "on": "Włączone",
+      "off": "Wyłączone"
+    },
+    "password": {
+      "heading": "Zmiana hasła",
+      "currentLabel": "Obecne hasło",
+      "newLabel": "Nowe hasło",
+      "confirmLabel": "Potwierdź nowe hasło",
+      "submit": "Zmień hasło",
+      "submitting": "Przetwarzanie...",
+      "confirmReauth": "Potwierdź zmianę",
+      "minLengthError": "Nowe hasło musi mieć co najmniej {min} znaków.",
+      "mismatchError": "Nowe hasła nie są identyczne.",
+      "currentRequiredError": "Wpisz obecne hasło.",
+      "otpRequiredError": "Wpisz kod z e-maila.",
+      "otpHint": "Ze względów bezpieczeństwa musisz potwierdzić zmianę kodem wysłanym na e-mail.",
+      "otpLabel": "Kod z e-maila",
+      "otpPlaceholder": "Wpisz kod",
+      "currentPasswordHint": "Ze względów bezpieczeństwa potwierdź zmianę obecnym hasłem.",
+      "success": "Hasło zostało zmienione",
+      "reauthSent": "Wysłaliśmy kod na Twój e-mail. Wpisz go poniżej, aby dokończyć zmianę hasła.",
+      "reauthFailed": "Nie udało się wysłać kodu.",
+      "failed": "Nie udało się zmienić hasła"
+    },
+    "email": {
+      "heading": "Zmiana adresu e-mail",
+      "current": "Obecny adres:",
+      "newLabel": "Nowy adres e-mail",
+      "submit": "Zmień e-mail",
+      "submitting": "Wysyłanie...",
+      "success": "Wysłaliśmy linki potwierdzające na stary i nowy adres e-mail",
+      "hint": "Ze względów bezpieczeństwa zmiana wymaga potwierdzenia poprzez kliknięcie linków wysłanych na stary i nowy adres e-mail."
+    },
+    "export": {
+      "heading": "Eksport danych",
+      "hint": "Pobierz kopię swoich danych w formacie JSON. Eksport zawiera Twój profil, adres e-mail i metadane konta oraz pełną zawartość gospodarstw domowych, do których należysz (lodówka, lista zakupów, historia, sklepy ze strefami i przypisaniami). Zgodne z prawem do przenoszenia danych (RODO, art. 20).",
+      "button": "Pobierz dane (.json)",
+      "downloading": "Przygotowywanie...",
+      "meta": "Plik zapisuje się lokalnie – dane nie są nigdzie wysyłane.",
+      "success": "Eksport gotowy – sprawdź folder pobranych"
+    },
+    "sessions": {
+      "heading": "Aktywne sesje",
+      "signOutOthers": "Wyloguj inne urządzenia",
+      "hint": "To urządzenia i przeglądarki, na których jesteś zalogowany(a). Jeśli nie rozpoznajesz którejś sesji, wyloguj ją i zmień hasło.",
+      "current": "Ta sesja",
+      "ipLabel": "IP: {ip}",
+      "lastActive": "Ostatnia aktywność: {date}",
+      "revokeTitle": "Wyloguj urządzenie",
+      "revokeMessage": "Unieważnić tę sesję? Urządzenie zostanie wylogowane przy następnym odświeżeniu tokena.",
+      "revoked": "Sesja unieważniona",
+      "signOutOthersTitle": "Wyloguj inne urządzenia",
+      "signOutOthersMessage": "Wylogować wszystkie inne urządzenia? Bieżąca sesja pozostanie aktywna.",
+      "signedOutOthers": "Wylogowano inne urządzenia"
+    },
+    "danger": {
+      "heading": "Strefa niebezpieczna",
+      "hint": "Usunięcie konta jest nieodwracalne. Usuniemy Twój profil, dane logowania i członkostwa we wszystkich gospodarstwach. Jeśli jesteś ostatnim członkiem gospodarstwa, usuniemy je razem z całą zawartością.",
+      "button": "Usuń konto",
+      "modal": {
+        "title": "Usunąć konto?",
+        "warningTitle": "Ta operacja jest nieodwracalna. Usuniemy:",
+        "itemProfile": "Twój profil (imię, nazwisko, nickname)",
+        "itemEmail": "Twój adres e-mail i dane logowania",
+        "itemMemberships": "Twoje członkostwo we wszystkich gospodarstwach",
+        "itemLastMember": "Całe gospodarstwo wraz z lodówką, listą zakupów, historią, sklepami i strefami – jesteś jego ostatnim członkiem.",
+        "itemOtherMembers": "Produkty dodane przez Ciebie w gospodarstwie pozostaną (bez informacji o autorze).",
+        "confirmLabel": "Wpisz {phrase}, aby potwierdzić",
+        "confirmPlaceholder": "{phrase}",
+        "mismatchError": "Wpisz dokładnie „{phrase}\", aby potwierdzić.",
+        "cancel": "Anuluj",
+        "submit": "Usuń konto na zawsze",
+        "submitting": "Usuwanie...",
+        "failed": "Nie udało się usunąć konta. Spróbuj ponownie lub skontaktuj się z pomocą techniczną.",
+        "confirmPhrase": "USUŃ"
+      }
+    }
+  },
+  "stores": {
+    "title": "Sklepy",
+    "subtitle": "Mapy sklepów i przypisania produktów do stref.",
+    "add": "Nowy sklep",
+    "empty": "Nie masz jeszcze żadnych sklepów. Dodaj pierwszy, żeby móc przypisywać produkty do stref.",
+    "card": {
+      "delete": "Usuń"
+    },
+    "form": {
+      "createTitle": "Nowy sklep",
+      "renameTitle": "Zmień nazwę sklepu",
+      "nameLabel": "Nazwa sklepu",
+      "close": "Zamknij"
+    },
+    "detail": {
+      "back": "Wróć do sklepów",
+      "rename": "Zmień nazwę",
+      "mapHeading": "Mapa sklepu",
+      "zonesHeading": "Strefy",
+      "zonesHint": "Kolejność stref odpowiada kolejności przejścia przez sklep."
+    },
+    "mapUploader": {
+      "change": "Zmień",
+      "remove": "Usuń",
+      "add": "Dodaj mapę sklepu",
+      "hint": "PNG, JPEG, WebP lub SVG, max 5 MB",
+      "tooLarge": "Plik jest za duży (max 5 MB).",
+      "badType": "Dozwolone formaty: PNG, JPEG, WebP, SVG."
+    },
+    "zoneEditor": {
+      "empty": "Brak stref. Dodaj pierwszą poniżej.",
+      "addPlaceholder": "np. Pieczywo",
+      "addButton": "Dodaj strefę",
+      "renameTitle": "Zmień nazwę",
+      "moveUp": "W górę",
+      "moveDown": "W dół",
+      "save": "Zapisz",
+      "cancel": "Anuluj"
+    },
+    "toasts": {
+      "created": "Sklep dodany",
+      "deleted": "Sklep usunięty",
+      "renamed": "Nazwa zmieniona",
+      "mapUploaded": "Mapa zaktualizowana",
+      "mapRemoved": "Mapa usunięta",
+      "zoneAdded": "Strefa dodana",
+      "zoneDeleted": "Strefa usunięta"
+    },
+    "confirm": {
+      "deleteStoreTitle": "Usuń sklep",
+      "deleteStoreMessage": "Usunąć sklep „{name}” wraz ze strefami i przypisaniami?",
+      "removeMapTitle": "Usuń mapę",
+      "removeMapMessage": "Usunąć mapę sklepu?",
+      "deleteZoneTitle": "Usuń strefę",
+      "deleteZoneMessage": "Usunąć strefę? Produkty przypisane do niej wrócą do „Bez przypisania”."
+    }
+  },
+  "recipes": {
+    "title": "Przepisy",
+    "subtitle": "Twoje przepisy, inspiracje z lodówki i pomoc asystenta AI.",
+    "tabs": {
+      "my": "Moje przepisy",
+      "spoonacular": "Z lodówki",
+      "ai": "Asystent AI"
+    },
+    "my": {
+      "search": "Szukaj przepisu…",
+      "new": "Nowy przepis",
+      "empty": "Nie masz jeszcze żadnych własnych przepisów. Dodaj pierwszy – ręcznie lub z inspiracji z zakładki „Z lodówki”.",
+      "emptySearch": "Brak przepisów pasujących do „{query}”.",
+      "noDescription": "Brak opisu."
+    },
+    "spoonacular": {
+      "search": "Szukaj przepisów…",
+      "refresh": "Odśwież",
+      "searching": "Szukanie...",
+      "empty": "Brak przepisów. Dodaj więcej produktów do lodówki lub spróbuj ponownie później.",
+      "noFridge": "Lodówka jest pusta – dodaj produkty, żeby szukać przepisów.",
+      "usedCount": "Wykorzystasz {n} składników z lodówki",
+      "missing": "Brakuje: {list}"
+    },
+    "form": {
+      "createTitle": "Nowy przepis",
+      "editTitle": "Edytuj przepis",
+      "back": "Wróć",
+      "sectionBasic": "Podstawowe",
+      "sectionIngredients": "Składniki",
+      "sectionInstructions": "Instrukcje",
+      "nameLabel": "Nazwa",
+      "descriptionLabel": "Opis",
+      "descriptionPlaceholder": "Krótki opis, np. „Szybkie danie na kolację”",
+      "servingsLabel": "Porcje",
+      "servingsPlaceholder": "np. 4",
+      "prepTimeLabel": "Czas przygotowania (min)",
+      "prepTimePlaceholder": "np. 30",
+      "instructionsLabel": "Krok po kroku",
+      "instructionsPlaceholder": "1. Zagotuj wodę...\n2. Wrzuć makaron...\n3. ...",
+      "submitCreate": "Utwórz przepis",
+      "submitEdit": "Zapisz zmiany",
+      "cancel": "Anuluj",
+      "saving": "Zapisywanie...",
+      "successCreate": "Przepis dodany",
+      "successEdit": "Przepis zapisany"
+    },
+    "detail": {
+      "back": "Wróć do przepisów",
+      "edit": "Edytuj",
+      "delete": "Usuń",
+      "notFound": "Przepis nie istnieje.",
+      "loading": "Ładowanie...",
+      "servings": "{n} porcja | {n} porcji",
+      "prepTime": "{n} min",
+      "ingredientsHeading": "Składniki",
+      "availableCount": "({available}/{total} w lodówce)",
+      "instructionsHeading": "Przygotowanie"
+    },
+    "ingredientsEditor": {
+      "columnName": "Składnik",
+      "columnQty": "Ilość",
+      "columnUnit": "Jednostka",
+      "namePlaceholder": "np. mleko",
+      "remove": "Usuń",
+      "add": "Dodaj składnik"
+    },
+    "toasts": {
+      "deleted": "Przepis usunięty"
+    },
+    "confirm": {
+      "deleteTitle": "Usuń przepis",
+      "deleteMessage": "Usunąć przepis „{name}”?"
+    }
+  },
+  "ai": {
+    "promptHeading": "Prompt manualny",
+    "promptHint": "Skopiuj prompt i wklej go do ChatGPT, Claude lub innego asystenta. Działa bez klucza API – nic nie jest wysyłane z tej aplikacji.",
+    "copyPrompt": "Kopiuj prompt",
+    "copied": "Skopiowano!",
+    "copyFailed": "Nie udało się skopiować – zaznacz prompt ręcznie.",
+    "askHeading": "Zapytaj AI bezpośrednio",
+    "askHint": "Wysyła prompt do modelu przez bezpieczny proxy. Wymaga skonfigurowanego klucza OpenAI po stronie serwera.",
+    "ask": "Zapytaj AI",
+    "asking": "Generowanie...",
+    "askFailed": "Nie udało się uzyskać odpowiedzi AI.",
+    "promptTemplate": "Jestem w kuchni i mam następujące produkty w lodówce:\n\n{fridge}\n\nNa liście zakupów (do kupienia):\n{shopping}\n\nZaproponuj 3 proste przepisy, które mogę przygotować głównie z tego, co mam.\nDla każdego przepisu podaj:\n1. Nazwę\n2. Listę składników (z ilościami)\n3. Krótki opis przygotowania (max 5 kroków)\n\nOdpowiedz po polsku, w formacie zwięzłym i czytelnym.",
+    "promptEmptyFridge": "(lodówka pusta)",
+    "promptEmptyShopping": "(brak)"
+  },
+  "labels": {
+    "name": "Nazwa",
+    "fridgeName": "Nazwa produktu",
+    "shoppingName": "Nazwa pozycji",
+    "storeName": "Nazwa sklepu",
+    "zoneName": "Nazwa strefy",
+    "householdName": "Nazwa gospodarstwa",
+    "setName": "Nazwa zestawu",
+    "recipeName": "Nazwa przepisu",
+    "ingredientName": "Nazwa składnika",
+    "unit": "Jednostka",
+    "note": "Notatka",
+    "firstName": "Imię",
+    "lastName": "Nazwisko",
+    "nickname": "Nickname"
+  },
+  "errors": {
+    "ERR_UNKNOWN": "Coś poszło nie tak",
+    "ERR_NAME_REQUIRED": "{{label}} nie może być puste.",
+    "ERR_NAME_TOO_LONG": "{{label}} może mieć maksymalnie {{max}} znaków.",
+    "ERR_UNIT_REQUIRED": "Jednostka nie może być pusta.",
+    "ERR_UNIT_TOO_LONG": "Jednostka może mieć maksymalnie {{max}} znaków.",
+    "ERR_QTY_POSITIVE": "Ilość musi być większa od zera.",
+    "ERR_INVALID_CATEGORY": "Nieprawidłowa kategoria produktu.",
+    "ERR_DUPLICATE_FRIDGE": "„{{name}}” już jest w lodówce – zwiększ ilość zamiast dodawać nowy.",
+    "ERR_DUPLICATE_SHOPPING": "„{{name}}” już jest na liście zakupów.",
+    "ERR_DUPLICATE_SET": "Zestaw o tej nazwie już istnieje.",
+    "ERR_DUPLICATE_RECIPE": "Przepis o tej nazwie już istnieje.",
+    "ERR_DUPLICATE_STORE": "Sklep o tej nazwie już istnieje.",
+    "ERR_DUPLICATE_ZONE": "Strefa o tej nazwie już istnieje.",
+    "ERR_DUPLICATE": "Element o tej nazwie już istnieje.",
+    "ERR_MAP_TOO_LARGE": "Plik mapy jest za duży (max 5 MB).",
+    "ERR_MAP_BAD_TYPE": "Dozwolone formaty mapy: PNG, JPEG, WebP, SVG.",
+    "ERR_SERVINGS_RANGE": "Liczba porcji musi być w zakresie 1-50.",
+    "ERR_PREP_TIME_RANGE": "Czas przygotowania musi być w zakresie 1-1440 minut.",
+    "ERR_SHARE_INVALID": "Link jest nieprawidłowy lub wygasł.",
+    "ERR_RATE_LIMITED": "Zbyt wiele nieudanych prób. Spróbuj ponownie później.",
+    "ERR_NOT_AUTHENTICATED": "Brak zalogowanego użytkownika.",
+    "ERR_PERMISSION_DENIED": "Brak uprawnień.",
+    "ERR_NOT_FOUND": "Nie znaleziono.",
+    "ERR_INVALID_REFERENCE": "Dane są niespójne. Odśwież stronę i spróbuj ponownie.",
+    "ERR_INVALID_DATA": "Nieprawidłowe dane.",
+    "ERR_HOUSEHOLD_LIMIT": "Możesz należeć do maksymalnie {{limit}} gospodarstw domowych. Opuść jedno z istniejących, aby dołączyć do nowego.",
+    "ERR_SESSION_EXPIRED": "Sesja wygasła – zaloguj się ponownie.",
+    "ERR_EXPORT_FAILED": "Nie udało się wyeksportować danych.",
+    "ERR_BACKUP_FAILED": "Nie udało się utworzyć kopii zapasowej.",
+    "ERR_STORAGE_FAILED": "Nie udało się zapisać pliku.",
+    "ERR_AI_FAILED": "AI nie odpowiedziało.",
+    "ERR_SPOONACULAR_FAILED": "Nie udało się pobrać przepisów."
+  },
+  "userAgent": {
+    "unknownBrowser": "Nieznana przeglądarka",
+    "unknownOs": "Nieznany system",
+    "browsers": {
+      "edge": "Edge",
+      "chrome": "Chrome",
+      "firefox": "Firefox",
+      "safari": "Safari",
+      "opera": "Opera"
+    },
+    "systems": {
+      "windows10": "Windows 10/11",
+      "windows": "Windows",
+      "macos": "macOS",
+      "android": "Android",
+      "ios": "iOS",
+      "linux": "Linux"
+    }
+  }
+}

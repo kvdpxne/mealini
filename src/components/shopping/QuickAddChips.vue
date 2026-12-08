@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {Plus} from 'lucide-vue-next'
 import type {ShoppingSuggestion} from '@/services/shopping-history.service'
 
@@ -6,14 +7,15 @@ withDefaults(defineProps<{
   suggestions: ShoppingSuggestion[]
   disabled?: boolean
   showLabel?: boolean
-}>(), { showLabel: true })
+}>(), {showLabel: true})
 
 const emit = defineEmits<{ (e: 'add', name: string): void }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <div v-if="suggestions.length > 0" class="quick-add">
-    <span v-if="showLabel" class="quick-add__label">Często kupujesz:</span>
+    <span v-if="showLabel" class="quick-add__label">{{ t('shopping.quickAddLabel') }}</span>
     <div class="quick-add__chips">
       <button
         v-for="s in suggestions"
@@ -21,7 +23,7 @@ const emit = defineEmits<{ (e: 'add', name: string): void }>()
         type="button"
         class="chip"
         :disabled="disabled"
-        :title="disabled ? 'Niedostępne offline' : `Dodaj „${s.name}”`"
+        :title="`+ ${s.name}`"
         @click="emit('add', s.name)"
       >
         <Plus :size="12"/>

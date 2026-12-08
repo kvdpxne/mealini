@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Copy, Loader2, Sparkles} from 'lucide-vue-next'
 import {useAiPrompt} from '@/composables/useAiPrompt'
 import {aiService} from '@/services/ai.service'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 
+const {t} = useI18n()
 const {prompt} = useAiPrompt()
 const {run} = useAsyncAction()
 
@@ -21,20 +23,17 @@ async function handleCopy() {
       copied.value = false
     }, 2000)
   } catch {
-    alert('Nie udało się skopiować – zaznacz prompt ręcznie.')
+    alert(t('ai.copyFailed'))
   }
 }
 
 async function handleAskAi() {
   aiLoading.value = true
   aiError.value = null
-  const result = await run(async () => {
-    const text = await aiService.ask(prompt.value)
-    return text
-  })
+  const result = await run(async () => aiService.ask(prompt.value))
   aiLoading.value = false
   if (result) aiResult.value = result
-  else aiError.value = 'Nie udało się uzyskać odpowiedzi AI.'
+  else aiError.value = t('ai.askFailed')
 }
 </script>
 
@@ -43,33 +42,27 @@ async function handleAskAi() {
     <section class="card">
       <h2>
         <Copy :size="18"/>
-        Prompt manualny
+        {{ t('ai.promptHeading') }}
       </h2>
-      <p class="hint">
-        Skopiuj prompt i wklej go do ChatGPT, Claude lub innego asystenta.
-        Działa bez klucza API – nic nie jest wysyłane z tej aplikacji.
-      </p>
+      <p class="hint">{{ t('ai.promptHint') }}</p>
       <pre class="prompt-box">{{ prompt }}</pre>
       <button class="primary" @click="handleCopy">
         <Copy :size="16"/>
-        <span>{{ copied ? 'Skopiowano!' : 'Kopiuj prompt' }}</span>
+        <span>{{ copied ? t('ai.copied') : t('ai.copyPrompt') }}</span>
       </button>
     </section>
 
     <section class="card">
       <h2>
         <Sparkles :size="18"/>
-        Zapytaj AI bezpośrednio
+        {{ t('ai.askHeading') }}
       </h2>
-      <p class="hint">
-        Wysyła prompt do modelu przez bezpieczny proxy. Wymaga skonfigurowanego
-        klucza OpenAI po stronie serwera.
-      </p>
+      <p class="hint">{{ t('ai.askHint') }}</p>
       <p v-if="aiError" class="error">{{ aiError }}</p>
       <button class="primary" :disabled="aiLoading" @click="handleAskAi">
         <Loader2 v-if="aiLoading" :size="16" class="spin"/>
         <Sparkles v-else :size="16"/>
-        <span>{{ aiLoading ? 'Generowanie...' : 'Zapytaj AI' }}</span>
+        <span>{{ aiLoading ? t('ai.asking') : t('ai.ask') }}</span>
       </button>
       <pre v-if="aiResult" class="ai-result">{{ aiResult }}</pre>
     </section>

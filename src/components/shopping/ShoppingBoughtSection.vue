@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {toRef} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {PackagePlus} from 'lucide-vue-next'
 import ShoppingItemList from './ShoppingItemList.vue'
 import Pagination from '@/components/shared/Pagination.vue'
@@ -25,6 +26,7 @@ const emit = defineEmits<{
   (e: 'update-image', id: string, path: string | null): void
 }>()
 
+const {t} = useI18n()
 const pagination = usePagination(toRef(props, 'bought'), {initialPageSize: 20})
 const {
   paginated: paginatedBought,
@@ -40,13 +42,13 @@ const {
 <template>
   <section>
     <div class="section-head">
-      <h2>Kupione <span v-if="bought.length" class="count">({{ bought.length }})</span></h2>
+      <h2>{{ t('shopping.sections.bought') }} <span v-if="bought.length" class="count">({{ bought.length }})</span></h2>
       <div v-if="bought.length > 0" class="bulk-actions">
         <button class="secondary" :disabled="!isOnline || movingAll" @click="emit('move-all-bought')">
           <PackagePlus :size="16"/>
-          <span>{{ movingAll ? 'Przenoszenie...' : 'Przenieś do lodówki' }}</span>
+          <span>{{ movingAll ? t('shopping.bought.moving') : t('shopping.bought.moveToFridge') }}</span>
         </button>
-        <button class="secondary" :disabled="!isOnline" @click="emit('clear')">Wyczyść</button>
+        <button class="secondary" :disabled="!isOnline" @click="emit('clear')">{{ t('shopping.bought.clear') }}</button>
       </div>
     </div>
     <ShoppingItemList

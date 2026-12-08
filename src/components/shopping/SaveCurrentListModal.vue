@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {X} from 'lucide-vue-next'
 import {useShoppingSetsStore} from '@/stores/shoppingSets.store'
 import {useAuthStore} from '@/stores/auth.store'
@@ -9,12 +10,11 @@ import {LIMITS} from '@/lib/validation'
 
 const props = defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
-
+const {t} = useI18n()
 const setsStore = useShoppingSetsStore()
 const authStore = useAuthStore()
 const shoppingStore = useShoppingStore()
 const {run} = useAsyncAction()
-
 const name = ref('')
 const submitting = ref(false)
 
@@ -28,7 +28,7 @@ async function handleSave() {
   const result = await run(async () => {
     await setsStore.saveCurrentList(authStore.householdId!, name.value)
     return true as const
-  }, {success: 'Zestaw zapisany'})
+  }, {success: t('sets.toasts.saved')})
   submitting.value = false
   if (result) emit('close')
 }
@@ -39,30 +39,21 @@ async function handleSave() {
     <div v-if="visible" class="overlay" @click.self="emit('close')">
       <form class="dialog" @submit.prevent="handleSave">
         <header class="dialog-head">
-          <h3>Zapisz obecną listę jako zestaw</h3>
+          <h3>{{ t('sets.saveModal.title') }}</h3>
           <button type="button" class="icon-btn" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
-        <p class="hint">
-          Zostanie zapisanych <strong>{{ shoppingStore.toBuy.length }}</strong>
-          pozycji z sekcji „Do kupienia".
-        </p>
+        <p class="hint">{{ t('sets.saveModal.hint', {n: shoppingStore.toBuy.length}) }}</p>
         <label>
-          Nazwa zestawu
-          <input
-            v-model="name"
-            type="text"
-            :maxlength="LIMITS.householdName"
-            required
-            autofocus
-            placeholder="np. Zakupy tygodniowe"
-          />
+          {{ t('sets.saveModal.label') }}
+          <input v-model="name" type="text" :maxlength="LIMITS.householdName" required autofocus
+                 :placeholder="t('sets.saveModal.placeholder')"/>
         </label>
         <div class="actions">
-          <button type="button" class="secondary" @click="emit('close')">Anuluj</button>
+          <button type="button" class="secondary" @click="emit('close')">{{ t('common.cancel') }}</button>
           <button type="submit" class="primary" :disabled="submitting || !name.trim()">
-            {{ submitting ? 'Zapisywanie...' : 'Zapisz zestaw' }}
+            {{ submitting ? t('common.saving') : t('sets.saveModal.submit') }}
           </button>
         </div>
       </form>

@@ -1,4 +1,5 @@
 import {computed, onMounted, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
 import {storeToRefs} from 'pinia'
 import {useStoresStore} from '@/stores/stores.store'
@@ -10,6 +11,7 @@ import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
 
 export function useStoreDetail() {
+  const {t} = useI18n()
   const route = useRoute()
   const router = useRouter()
   const storesStore = useStoresStore()
@@ -37,48 +39,46 @@ export function useStoreDetail() {
 
   async function handleRename(name: string) {
     const result = await run(async () => {
-      await storesStore.rename(storeId.value, name)
-      return true as const
-    }, {success: 'Nazwa zmieniona'})
+        await storesStore.rename(storeId.value, name);
+        return true as const
+      },
+      {success: t('stores.toasts.renamed')})
     if (result) showRename.value = false
   }
 
   async function handleUploadMap(file: File) {
     if (!authStore.householdId) return
     await run(async () => {
-      await storesStore.uploadMap(authStore.householdId!, storeId.value, file)
+      await storesStore.uploadMap(authStore.householdId!, storeId.value, file);
       return true as const
-    }, {success: 'Mapa zaktualizowana'})
+    }, {success: t('stores.toasts.mapUploaded')})
   }
 
   async function handleRemoveMap() {
-    const ok = await confirm.ask('Usunąć mapę sklepu?', 'Usuń mapę')
+    const ok = await confirm.ask(t('stores.confirm.removeMapMessage'), t('stores.confirm.removeMapTitle'))
     if (!ok) return
     await run(async () => {
-      await storesStore.removeMap(storeId.value)
+      await storesStore.removeMap(storeId.value);
       return true as const
-    }, {success: 'Mapa usunięta'})
+    }, {success: t('stores.toasts.mapRemoved')})
   }
 
   async function handleAddZone(name: string) {
     await run(async () => {
-      await zonesStore.addZone(storeId.value, name)
+      await zonesStore.addZone(storeId.value, name);
       return true as const
-    }, {success: 'Strefa dodana'})
+    }, {success: t('stores.toasts.zoneAdded')})
   }
 
   async function handleRenameZone(id: string, name: string) {
     await run(async () => {
-      await zonesStore.renameZone(id, name)
+      await zonesStore.renameZone(id, name);
       return true as const
     })
   }
 
   async function handleDeleteZone(id: string) {
-    const ok = await confirm.ask(
-      'Usunąć strefę? Produkty przypisane do niej wrócą do „Bez przypisania”.',
-      'Usuń strefę',
-    )
+    const ok = await confirm.ask(t('stores.confirm.deleteZoneMessage'), t('stores.confirm.deleteZoneTitle'))
     if (!ok) return
     await run(async () => {
       await zonesStore.deleteZone(id)
@@ -86,12 +86,12 @@ export function useStoreDetail() {
       // żeby lista zakupów nie pokazywała starych powiązań
       locationsStore.removeLocationsForZone(id)
       return true as const
-    }, {success: 'Strefa usunięta'})
+    }, {success: t('stores.toasts.zoneDeleted')})
   }
 
   async function handleMoveZone(id: string, direction: -1 | 1) {
     await run(async () => {
-      await zonesStore.moveZone(id, direction)
+      await zonesStore.moveZone(id, direction);
       return true as const
     })
   }

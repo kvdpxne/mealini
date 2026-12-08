@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {onMounted, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {RouterLink} from 'vue-router'
 import {Plus, Store as StoreIcon, Trash2} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
@@ -12,6 +13,7 @@ import StoreFormModal from '@/components/stores/StoreFormModal.vue'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 
+const {t} = useI18n()
 const storesStore = useStoresStore()
 const authStore = useAuthStore()
 const confirm = useConfirmStore()
@@ -28,18 +30,25 @@ async function refresh() {
 async function handleCreate(name: string) {
   if (!authStore.householdId) return
   creating.value = true
-  const result = await run(
-    () => storesStore.create(authStore.householdId!, name),
-    {success: 'Sklep dodany'},
-  )
+  const result = await run(async () => {
+    await storesStore.create(authStore.householdId!, name)
+    return true as const
+  }, {success: t('stores.toasts.created')})
   creating.value = false
   if (result) showCreate.value = false
 }
 
 async function handleDelete(id: string, name: string) {
-  const ok = await confirm.ask(`Usunąć sklep „${name}” wraz ze strefami i przypisaniami?`, 'Usuń sklep')
+  const ok = await confirm.ask(
+    t('stores.confirm.deleteStoreMessage', {name}),
+    t('stores.confirm.deleteStoreTitle'),
+  )
   if (!ok) return
-  await run(() => storesStore.deleteStore(id), {success: 'Sklep usunięty'})
+  await run(async () => {
+      await storesStore.deleteStore(id);
+      return true as const
+    },
+    {success: t('stores.toasts.deleted')})
 }
 
 onMounted(refresh)
@@ -50,21 +59,19 @@ useRealtimeSubscription('stores', refresh)
   <div class="stores-view">
     <header class="page-head">
       <div>
-        <h1>Sklepy</h1>
-        <p class="sub">Mapy sklepów i przypisania produktów do stref.</p>
+        <h1>{{ t('stores.title') }}</h1>
+        <p class="sub">{{ t('stores.subtitle') }}</p>
       </div>
       <button class="primary" @click="showCreate = true">
         <Plus :size="16"/>
-        <span>Nowy sklep</span>
+        <span>{{ t('stores.add') }}</span>
       </button>
     </header>
-
-    <ErrorBanner v-if="error" :message="error" @dismiss="storesStore.error = null"/>
-
+    <ErrorBanner v-if="error" :message="error" @dismiss="storesStore.clearError"/>
     <SkeletonList v-if="loading" :count="3"/>
     <div v-else-if="stores.length === 0" class="empty">
       <StoreIcon :size="32"/>
-      <p>Nie masz jeszcze żadnych sklepów. Dodaj pierwszy, żeby móc przypisywać produkty do stref.</p>
+      <p>{{ t('stores.empty') }}</p>
     </div>
     <ul v-else class="store-list">
       <li v-for="s in stores" :key="s.id">
@@ -72,7 +79,7 @@ useRealtimeSubscription('stores', refresh)
           <StoreIcon :size="18"/>
           <span>{{ s.name }}</span>
         </RouterLink>
-        <button class="icon-btn" title="Usuń" @click="handleDelete(s.id, s.name)">
+        <button class="icon-btn" :title="t('stores.card.delete')" @click="handleDelete(s.id, s.name)">
           <Trash2 :size="16"/>
         </button>
       </li>
@@ -80,7 +87,7 @@ useRealtimeSubscription('stores', refresh)
 
     <StoreFormModal
       :visible="showCreate"
-      title="Nowy sklep"
+      :title="t('stores.form.createTitle')"
       :submitting="creating"
       @save="handleCreate"
       @close="showCreate = false"

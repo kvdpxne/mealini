@@ -1,8 +1,9 @@
+import {useI18n} from 'vue-i18n'
 import {useToastStore} from '@/stores/toast.store'
 import {useAuthStore} from '@/stores/auth.store'
 import {useHouseholdStore} from '@/stores/household.store'
 import {useRealtimeSubscription} from './useRealtimeSubscription'
-import {displayName} from '@/utils/displayName'
+import {useDisplayName} from '@/composables/useDisplayName'
 
 interface RealtimeItem {
   name: string
@@ -14,6 +15,8 @@ export function useRealtimePartnerToast<T extends RealtimeItem>(
   buildMessage: (actor: string, itemName: string) => string,
   opts: { onChange?: () => void | Promise<void> } = {},
 ) {
+  const {t} = useI18n()
+  const displayName = useDisplayName()
   const toast = useToastStore()
   const authStore = useAuthStore()
   const householdStore = useHouseholdStore()
@@ -34,7 +37,7 @@ export function useRealtimePartnerToast<T extends RealtimeItem>(
       }
 
       const actor = householdStore.members.find(m => m.user_id === item.created_by)
-      const actorName = actor ? displayName(actor) : 'Twój partner'
+      const actorName = actor ? displayName(actor) : t('common.partner')
       toast.show(buildMessage(actorName, item.name), 'info', 4500)
     },
   })

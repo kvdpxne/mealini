@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRouter} from 'vue-router'
 import {storeToRefs} from 'pinia'
 import {LogOut} from 'lucide-vue-next'
@@ -9,6 +10,7 @@ import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {HOUSEHOLD_MEMBERSHIP_LIMIT} from '@/lib/limits'
 
+const {t} = useI18n()
 const householdStore = useHouseholdStore()
 const authStore = useAuthStore()
 const confirm = useConfirmStore()
@@ -20,36 +22,29 @@ const isLastMember = computed(() => members.value.length <= 1)
 
 async function handleLeave() {
   if (!authStore.householdId) return
-  const message = isLastMember.value
-    ? 'Opuszczasz ostatnie gospodarstwo – zostanie ono usunięte wraz z zawartością. Kontynuować?'
-    : 'Na pewno chcesz opuścić gospodarstwo? Utracisz dostęp do jego lodówki i listy zakupów.'
-  const ok = await confirm.ask(message, 'Opuść gospodarstwo')
+  const ok = await confirm.ask(
+    isLastMember.value ? t('household.danger.leaveLastMessage') : t('household.danger.leaveOtherMessage'),
+    isLastMember.value ? t('household.danger.leaveLastTitle') : t('household.danger.leaveOtherTitle'),
+  )
   if (!ok) return
   const result = await run(async () => {
     await householdStore.leave(authStore.householdId!)
     return true as const
-  }, {success: 'Opuszczono gospodarstwo'})
+  }, {success: t('household.danger.leaveSuccess')})
   if (result) await router.push('/onboarding')
 }
 </script>
 
 <template>
   <section class="card danger">
-    <h2>Strefa niebezpieczna</h2>
+    <h2>{{ t('household.danger.heading') }}</h2>
     <p class="hint">
-      {{
-        isLastMember
-          ? 'Jesteś ostatnim członkiem. Opuszczenie usunie gospodarstwo wraz z całą zawartością.'
-          : 'Po opuszczeniu utracisz dostęp do lodówki i listy zakupów tego gospodarstwa.'
-      }}
+      {{ isLastMember ? t('household.danger.lastMember') : t('household.danger.otherMembers') }}
     </p>
-    <p class="hint limit-hint">
-      Limit: <strong>{{ HOUSEHOLD_MEMBERSHIP_LIMIT }}</strong> gospodarstw domowych na konto.
-      Opuszczenie zwalnia miejsce dla nowego.
-    </p>
+    <p class="hint limit-hint">{{ t('household.danger.limitHint', {limit: HOUSEHOLD_MEMBERSHIP_LIMIT}) }}</p>
     <button class="danger-btn" @click="handleLeave">
       <LogOut :size="16"/>
-      <span>Opuść gospodarstwo</span>
+      <span>{{ t('household.danger.leaveButton') }}</span>
     </button>
   </section>
 </template>

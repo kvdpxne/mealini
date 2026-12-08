@@ -1,21 +1,31 @@
 <script setup lang="ts">
-import {ref, watch} from 'vue'
+import {computed, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Check, Clock, Copy, Link2, Trash2, X} from 'lucide-vue-next'
 import {useShareListModal} from '@/composables/useShareListModal'
+import {useToastStore} from '@/stores/toast.store'
 
 const props = defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
+const {t, d} = useI18n()
+const toast = useToastStore()
 
-const {ttlHours, generatedUrl, activeShares, generating, loadActive, generate, revoke, reset} =
-  useShareListModal()
-
+const {ttlHours, generatedUrl, activeShares, generating, loadActive, generate, revoke, reset} = useShareListModal()
 const copied = ref(false)
+
+const ttlOptions = computed(() => [
+  {value: 1, label: t('shareList.ttl.1h')},
+  {value: 6, label: t('shareList.ttl.6h')},
+  {value: 24, label: t('shareList.ttl.24h')},
+  {value: 72, label: t('shareList.ttl.3d')},
+  {value: 168, label: t('shareList.ttl.7d')},
+])
 
 watch(
   () => props.visible,
   async (v) => {
     if (v) {
-      reset()
+      reset();
       await loadActive()
     }
   },
@@ -31,14 +41,12 @@ async function handleCopy() {
       copied.value = false
     }, 2000)
   } catch {
-    alert(`Link:\n${generatedUrl.value}`)
+    toast.show(t('shareList.toasts.copyFailed'), 'error')
   }
 }
 
 function formatExpiry(iso: string): string {
-  return new Date(iso).toLocaleString('pl-PL', {
-    day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
-  })
+  return d(new Date(iso), 'short')
 }
 </script>
 
@@ -48,64 +56,54 @@ function formatExpiry(iso: string): string {
       <div class="dialog">
         <header class="dialog-head">
           <Link2 :size="20"/>
-          <h3>Udostępnij listę zakupów</h3>
+          <h3>{{ t('shareList.title') }}</h3>
           <button class="icon-btn" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
 
-        <p class="hint">
-          Wygeneruj jednorazowy link. Odbiorca nie musi mieć konta – wystarczy, że otworzy go
-          w przeglądarce. Będzie mógł przeglądać i odhaczać pozycje.
-        </p>
+        <p class="hint">{{ t('shareList.hint') }}</p>
 
         <div v-if="!generatedUrl" class="generate-section">
           <label>
             <Clock :size="14"/>
-            Ważny przez
+            {{ t('shareList.validFor') }}
             <select v-model.number="ttlHours">
-              <option :value="1">1 godzinę</option>
-              <option :value="6">6 godzin</option>
-              <option :value="24">24 godziny</option>
-              <option :value="72">3 dni</option>
-              <option :value="168">7 dni</option>
+              <option v-for="o in ttlOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
             </select>
           </label>
           <button class="primary" :disabled="generating" @click="generate">
-            {{ generating ? 'Generowanie...' : 'Wygeneruj link' }}
+            {{ generating ? t('shareList.generating') : t('shareList.generate') }}
           </button>
         </div>
 
         <div v-else class="result-section">
-          <p class="success">Link gotowy – skopiuj go teraz, nie pokażemy go ponownie.</p>
+          <p class="success">{{ t('shareList.ready') }}</p>
           <div class="link-row">
             <input :value="generatedUrl" readonly/>
             <button class="icon-text" @click="handleCopy">
               <Check v-if="copied" :size="16"/>
               <Copy v-else :size="16"/>
-              <span>{{ copied ? 'Skopiowano' : 'Kopiuj' }}</span>
+              <span>{{ copied ? t('shareList.copied') : t('shareList.copy') }}</span>
             </button>
           </div>
-          <button class="secondary" @click="reset">Wygeneruj kolejny link</button>
+          <button class="secondary" @click="reset">{{ t('shareList.regenerate') }}</button>
         </div>
 
         <section v-if="activeShares.length > 0" class="active-shares">
-          <h4>Aktywne linki</h4>
+          <h4>{{ t('shareList.activeTitle') }}</h4>
           <ul>
             <li v-for="s in activeShares" :key="s.id">
               <code>{{ s.token_prefix }}…</code>
-              <span class="expiry">do {{ formatExpiry(s.expires_at) }}</span>
-              <button class="icon-btn danger" title="Unieważnij" @click="revoke(s.id, s.token_prefix)">
+              <span class="expiry">{{ t('shareList.expiresAt', {date: formatExpiry(s.expires_at)}) }}</span>
+              <button class="icon-btn danger" :title="t('shareList.revoke')" @click="revoke(s.id, s.token_prefix)">
                 <Trash2 :size="14"/>
               </button>
             </li>
           </ul>
         </section>
 
-        <p class="note">
-          Link jest jednorazowy w tym sensie, że po zakończeniu zakupów przez odbiorcę
-          (lub po upływie czasu) przestaje działać. Możesz go unieważnić w każdej chwili.
-        </p>
+        <p class="note">{{ t('shareList.note') }}</p>
       </div>
     </div>
   </Teleport>

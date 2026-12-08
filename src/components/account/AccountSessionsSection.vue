@@ -1,61 +1,54 @@
 <script setup lang="ts">
 import {onMounted} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {LogOut, Monitor, ShieldAlert, Smartphone} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
 import {useSessionsStore} from '@/stores/sessions.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
-import {parseUserAgent} from '@/lib/userAgent'
+import {useFormatters} from '@/lib/formatters'
+import {useParseUserAgent} from '@/composables/useParseUserAgent'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 
+const {t} = useI18n()
+const {formatDateTime} = useFormatters()
 const sessionsStore = useSessionsStore()
 const confirm = useConfirmStore()
-const {sessions, loading, error, currentSessionId, otherSessions} =
-  storeToRefs(sessionsStore)
+const {sessions, loading, error, currentSessionId, otherSessions} = storeToRefs(sessionsStore)
 const {run} = useAsyncAction()
 
 async function refresh() {
   await run(async () => {
-    await sessionsStore.fetchSessions()
+    await sessionsStore.fetchSessions();
     return true as const
   })
 }
 
 async function handleRevoke(sessionId: string) {
-  const ok = await confirm.ask(
-    'Unieważnić tę sesję? Urządzenie zostanie wylogowane przy następnym odświeżeniu tokena.',
-    'Wyloguj urządzenie',
-  )
+  const ok = await confirm.ask(t('account.sessions.revokeMessage'), t('account.sessions.revokeTitle'))
   if (!ok) return
   await run(async () => {
-    await sessionsStore.revoke(sessionId)
-    return true as const
-  }, {success: 'Sesja unieważniona'})
+      await sessionsStore.revoke(sessionId);
+      return true as const
+    },
+    {success: t('account.sessions.revoked')})
 }
 
 async function handleSignOutOthers() {
-  const ok = await confirm.ask(
-    'Wylogować wszystkie inne urządzenia? Bieżąca sesja pozostanie aktywna.',
-    'Wyloguj inne urządzenia',
-  )
+  const ok = await confirm.ask(t('account.sessions.signOutOthersMessage'), t('account.sessions.signOutOthersTitle'))
   if (!ok) return
   await run(async () => {
-    await sessionsStore.signOutOthers()
-    return true as const
-  }, {success: 'Wylogowano inne urządzenia'})
+      await sessionsStore.signOutOthers();
+      return true as const
+    },
+    {success: t('account.sessions.signedOutOthers')})
 }
 
-function formatDate(iso: string | null): string {
-  if (!iso) return '—'
-  return new Date(iso).toLocaleString('pl-PL', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit',
-  })
-}
+const parseUA = useParseUserAgent()
 
 function sessionLabel(s: { user_agent: string | null }) {
-  return parseUserAgent(s.user_agent)
+  return parseUA(s.user_agent)
 }
 
 onMounted(refresh)
@@ -64,23 +57,13 @@ onMounted(refresh)
 <template>
   <section class="card">
     <header class="head">
-      <h2>Aktywne sesje</h2>
-      <button
-        v-if="otherSessions.length > 0"
-        class="secondary"
-        :disabled="loading"
-        @click="handleSignOutOthers"
-      >
+      <h2>{{ t('account.sessions.heading') }}</h2>
+      <button v-if="otherSessions.length > 0" class="secondary" :disabled="loading" @click="handleSignOutOthers">
         <ShieldAlert :size="14"/>
-        <span>Wyloguj inne urządzenia</span>
+        <span>{{ t('account.sessions.signOutOthers') }}</span>
       </button>
     </header>
-
-    <p class="hint">
-      To urządzenia i przeglądarki, na których jesteś zalogowany(a). Jeśli nie
-      rozpoznajesz którejś sesji, wyloguj ją i zmień hasło.
-    </p>
-
+    <p class="hint">{{ t('account.sessions.hint') }}</p>
     <ErrorBanner v-if="error" :message="error" @dismiss="sessionsStore.clear"/>
 
     <SkeletonList v-if="loading" :count="2"/>
@@ -88,25 +71,22 @@ onMounted(refresh)
     <ul v-else class="sessions">
       <li v-for="s in sessions" :key="s.id" class="session">
         <div class="icon">
-          <component
-            :is="sessionLabel(s).isMobile ? Smartphone : Monitor"
-            :size="20"
-          />
+          <component :is="sessionLabel(s).isMobile ? Smartphone : Monitor" :size="20"/>
         </div>
         <div class="info">
           <div class="line">
             <strong>{{ sessionLabel(s).browser }} · {{ sessionLabel(s).os }}</strong>
-            <span v-if="s.id === currentSessionId" class="badge">Ta sesja</span>
+            <span v-if="s.id === currentSessionId" class="badge">{{ t('account.sessions.current') }}</span>
           </div>
           <div class="meta">
-            <span v-if="s.ip">IP: {{ s.ip }}</span>
-            <span>Ostatnia aktywność: {{ formatDate(s.updated_at) }}</span>
+            <span v-if="s.ip">{{ t('account.sessions.ipLabel', {ip: s.ip}) }}</span>
+            <span>{{ t('account.sessions.lastActive', {date: formatDateTime(s.updated_at)}) }}</span>
           </div>
         </div>
         <button
           v-if="s.id !== currentSessionId"
           class="icon-btn danger"
-          title="Wyloguj tę sesję"
+          :title="t('account.sessions.revokeTitle')"
           :disabled="loading"
           @click="handleRevoke(s.id)"
         >

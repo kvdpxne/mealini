@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {CATEGORY_LABELS, isValidProductCategory, type ProductCategory} from '@/lib/productCategories'
+import {useI18n} from 'vue-i18n'
+import {isValidProductCategory} from '@/lib/productCategories'
 
 const props = defineProps<{ category: string | null }>()
+const {t} = useI18n()
 
 const label = computed(() => {
   if (!isValidProductCategory(props.category)) return null
-  return CATEGORY_LABELS[props.category as ProductCategory]
+  return t(`categories.${props.category}`)
 })
 
-const variant = computed<ProductCategory | 'uncategorized'>(() => {
+const variant = computed(() => {
   if (!isValidProductCategory(props.category)) return 'uncategorized'
-  return props.category as ProductCategory
+  return props.category
 })
 </script>
 
 <template>
   <span v-if="label" class="badge" :data-variant="variant">{{ label }}</span>
-  <span v-else class="badge" data-variant="uncategorized">Bez kategorii</span>
+  <span v-else class="badge" data-variant="uncategorized">{{ t('categories.uncategorized') }}</span>
 </template>
 
 <style scoped>

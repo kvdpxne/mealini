@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {useHouseholdStore} from '@/stores/household.store'
 
 const householdStore = useHouseholdStore()
 const router = useRouter()
+const {t} = useI18n()
 const code = ref('')
 
 async function handleSubmit() {
@@ -12,21 +14,21 @@ async function handleSubmit() {
     await householdStore.join(code.value)
     await router.push('/')
   } catch {
-    // błąd jest w store
+    // błąd w store
   }
 }
 </script>
 
 <template>
   <form class="card" @submit.prevent="handleSubmit">
-    <h3>Dołącz do istniejącego</h3>
+    <h3>{{ t('onboarding.join.title') }}</h3>
     <label>
-      Kod zaproszenia
-      <input v-model="code" type="text" placeholder="np. a1b2c3d4" required/>
+      {{ t('onboarding.join.label') }}
+      <input v-model="code" type="text" :placeholder="t('onboarding.join.placeholder')" required/>
     </label>
     <p v-if="householdStore.error" class="error">{{ householdStore.error }}</p>
     <button type="submit" :disabled="householdStore.loading">
-      {{ householdStore.loading ? 'Dołączanie...' : 'Dołącz' }}
+      {{ householdStore.loading ? t('onboarding.join.submitting') : t('onboarding.join.submit') }}
     </button>
   </form>
 </template>

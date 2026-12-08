@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {MapPin} from 'lucide-vue-next'
 
 defineProps<{ storeName: string; mapUrl: string }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <details class="map-panel">
     <summary>
       <MapPin :size="14"/>
-      <span>Mapa: {{ storeName }}</span>
+      <span>{{ t('shopping.mapPanel', {name: storeName}) }}</span>
     </summary>
     <img :src="mapUrl" alt="Mapa sklepu"/>
   </details>

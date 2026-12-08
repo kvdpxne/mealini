@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {useAuthStore} from '@/stores/auth.store'
 import {useToastStore} from '@/stores/toast.store'
 
 const authStore = useAuthStore()
 const toast = useToastStore()
 const router = useRouter()
+const {t} = useI18n()
 
 const password = ref('')
 const confirm = ref('')
@@ -15,20 +17,20 @@ const error = ref<string | null>(null)
 async function handleSubmit() {
   error.value = null
   if (password.value.length < 6) {
-    error.value = 'Hasło musi mieć co najmniej 6 znaków.'
+    error.value = t('auth.resetPassword.minLengthError', {min: 6})
     return
   }
   if (password.value !== confirm.value) {
-    error.value = 'Hasła nie są identyczne.'
+    error.value = t('auth.resetPassword.mismatchError')
     return
   }
   try {
     await authStore.updatePassword(password.value)
-    toast.show('Hasło zostało zmienione. Możesz się zalogować.', 'success')
-    await authStore.signOut() // czyścimy tymczasową sesję recovery
+    toast.show(t('auth.resetPassword.success'), 'success')
+    await authStore.signOut()
     await router.push('/login')
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Błąd zmiany hasła'
+    error.value = e instanceof Error ? e.message : t('errors.generic')
   }
 }
 </script>
@@ -36,18 +38,18 @@ async function handleSubmit() {
 <template>
   <div class="auth-page">
     <form class="auth-form" @submit.prevent="handleSubmit">
-      <h2>Ustaw nowe hasło</h2>
+      <h2>{{ t('auth.resetPassword.title') }}</h2>
       <label>
-        Nowe hasło
+        {{ t('auth.resetPassword.newPasswordLabel') }}
         <input v-model="password" type="password" required minlength="6" autocomplete="new-password" autofocus/>
       </label>
       <label>
-        Potwierdź hasło
+        {{ t('auth.resetPassword.confirmPasswordLabel') }}
         <input v-model="confirm" type="password" required minlength="6" autocomplete="new-password"/>
       </label>
       <p v-if="error" class="error">{{ error }}</p>
       <button type="submit" :disabled="authStore.loading">
-        {{ authStore.loading ? 'Zapisywanie...' : 'Zapisz nowe hasło' }}
+        {{ authStore.loading ? t('auth.resetPassword.submitting') : t('auth.resetPassword.submit') }}
       </button>
     </form>
   </div>

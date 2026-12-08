@@ -1,46 +1,37 @@
 <script setup lang="ts">
 import {onMounted} from 'vue'
+import {useI18n} from 'vue-i18n'
+import {Search} from 'lucide-vue-next'
 import {useRecipeSuggestions} from '@/composables/useRecipeSuggestions'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
-import {Search} from 'lucide-vue-next'
 
+const {t} = useI18n()
 const {recipes, loading, error, search} = useRecipeSuggestions()
 
 onMounted(search)
 </script>
 
 <template>
-  <div class="recipes-view">
-    <header class="page-head">
-      <div>
-        <h1>Co ugotować?</h1>
-        <p class="sub">Przepisy dopasowane do zawartości Twojej lodówki.</p>
-      </div>
+  <div class="spoonacular-tab">
+    <div class="toolbar">
       <button class="primary" :disabled="loading" @click="search">
         <Search :size="16"/>
-        <span>{{ loading ? 'Szukanie...' : 'Odśwież' }}</span>
+        <span>{{ loading ? t('recipes.spoonacular.searching') : t('recipes.spoonacular.refresh') }}</span>
       </button>
-    </header>
-
+    </div>
     <ErrorBanner v-if="error" :message="error" @dismiss="error = null"/>
 
     <SkeletonList v-if="loading" :count="5"/>
-
-    <div v-else-if="recipes.length === 0" class="empty">
-      Brak przepisów. Dodaj więcej produktów do lodówki lub spróbuj ponownie później.
-    </div>
-
+    <div v-else-if="recipes.length === 0" class="empty">{{ t('recipes.spoonacular.empty') }}</div>
     <ul v-else class="recipe-grid">
       <li v-for="r in recipes" :key="r.id" class="recipe-card">
         <img :src="r.image" :alt="r.title" loading="lazy"/>
         <div class="recipe-body">
           <h3>{{ r.title }}</h3>
-          <p class="meta">
-            Wykorzystasz <strong>{{ r.usedIngredientCount }}</strong> składników z lodówki
-          </p>
+          <p class="meta">{{ t('recipes.spoonacular.usedCount', {n: r.usedIngredientCount}) }}</p>
           <p v-if="r.missedIngredientCount > 0" class="missed">
-            Brakuje: {{ r.missedIngredients.map(i => i.name).join(', ') }}
+            {{ t('recipes.spoonacular.missing', {list: r.missedIngredients.map(i => i.name).join(', ')}) }}
           </p>
         </div>
       </li>

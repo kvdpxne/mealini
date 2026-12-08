@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {Package, X} from 'lucide-vue-next'
 import {RouterLink} from 'vue-router'
@@ -8,7 +9,7 @@ import SkeletonList from '@/components/shared/SkeletonList.vue'
 
 defineProps<{ visible: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
-
+const {t} = useI18n()
 const setsStore = useShoppingSetsStore()
 const {sets, loading} = storeToRefs(setsStore)
 const {handleApply} = useShoppingSetsView()
@@ -24,29 +25,25 @@ async function handleClick(setId: string, name: string) {
     <div v-if="visible" class="overlay" @click.self="emit('close')">
       <div class="dialog">
         <header class="dialog-head">
-          <h3>Dodaj z zestawu</h3>
+          <h3>{{ t('sets.addFromSet.title') }}</h3>
           <button class="icon-btn" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
         <SkeletonList v-if="loading" :count="2"/>
         <div v-else-if="sets.length === 0" class="empty">
-          Nie masz jeszcze żadnych zestawów.
-          <RouterLink to="/sets" class="link" @click="emit('close')">
-            Utwórz pierwszy zestaw →
-          </RouterLink>
+          {{ t('sets.addFromSet.empty') }}
+          <RouterLink to="/sets" class="link" @click="emit('close')">{{ t('sets.addFromSet.createFirst') }}</RouterLink>
         </div>
         <ul v-else class="set-list">
           <li v-for="s in sets" :key="s.id">
             <Package :size="16"/>
             <span class="set-name">{{ s.name }}</span>
-            <button class="primary" @click="handleClick(s.id, s.name)">Dodaj</button>
+            <button class="primary" @click="handleClick(s.id, s.name)">{{ t('sets.addFromSet.add') }}</button>
           </li>
         </ul>
         <footer class="dialog-foot">
-          <RouterLink to="/sets" class="link" @click="emit('close')">
-            Zarządzaj zestawami →
-          </RouterLink>
+          <RouterLink to="/sets" class="link" @click="emit('close')">{{ t('sets.addFromSet.manage') }}</RouterLink>
         </footer>
       </div>
     </div>

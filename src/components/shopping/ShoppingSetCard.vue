@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {List, Package, Pencil, Trash2} from 'lucide-vue-next'
 import type {ShoppingSet} from '@/types/database.types'
 
@@ -9,6 +10,7 @@ const emit = defineEmits<{
   (e: 'edit'): void
   (e: 'delete'): void
 }>()
+const {t} = useI18n()
 </script>
 
 <template>
@@ -17,18 +19,18 @@ const emit = defineEmits<{
       <Package :size="18"/>
       <div>
         <strong>{{ set.name }}</strong>
-        <span class="count">{{ itemCount }} {{ itemCount === 1 ? 'pozycja' : 'pozycji' }}</span>
+        <span class="count">{{ t('sets.card.items', {n: itemCount}) }}</span>
       </div>
     </div>
     <div class="actions">
-      <button class="primary" @click="emit('apply')">Dodaj do listy</button>
-      <button class="icon-btn" title="Zmień nazwę" @click="emit('rename')">
+      <button class="primary" @click="emit('apply')">{{ t('sets.card.apply') }}</button>
+      <button class="icon-btn" :title="t('sets.card.rename')" @click="emit('rename')">
         <Pencil :size="16"/>
       </button>
-      <button class="icon-btn" title="Zarządzaj pozycjami" @click="emit('edit')">
+      <button class="icon-btn" :title="t('sets.card.edit')" @click="emit('edit')">
         <List :size="16"/>
       </button>
-      <button class="icon-btn danger" title="Usuń" @click="emit('delete')">
+      <button class="icon-btn danger" :title="t('sets.card.delete')" @click="emit('delete')">
         <Trash2 :size="16"/>
       </button>
     </div>

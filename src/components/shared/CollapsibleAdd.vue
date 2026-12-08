@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import {Plus, X} from 'lucide-vue-next'
+import {useI18n} from 'vue-i18n'
 
 const props = withDefaults(defineProps<{
   open: boolean
   label: string
   disabled?: boolean
-}>(), {
-  disabled: false,
-})
+}>(), {disabled: false})
 
 const emit = defineEmits<{ (e: 'update:open', v: boolean): void }>()
+const {t} = useI18n()
 
 function expand() {
   if (!props.disabled) emit('update:open', true)
@@ -22,14 +22,7 @@ function collapse() {
 
 <template>
   <Transition name="fade" mode="out-in">
-    <button
-      v-if="!open"
-      key="trigger"
-      type="button"
-      class="trigger"
-      :disabled="disabled"
-      @click="expand"
-    >
+    <button v-if="!open" key="trigger" type="button" class="trigger" :disabled="disabled" @click="expand">
       <Plus :size="16"/>
       <span>{{ label }}</span>
     </button>
@@ -37,12 +30,7 @@ function collapse() {
     <div v-else key="panel" class="panel">
       <div class="panel-head">
         <span class="panel-title">{{ label }}</span>
-        <button
-          type="button"
-          class="close-btn"
-          title="Zamknij"
-          @click="collapse"
-        >
+        <button type="button" class="close-btn" :title="t('collapsible.close')" @click="collapse">
           <X :size="16"/>
         </button>
       </div>

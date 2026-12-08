@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {Link2, ListChecks, Package, Plus, Share2} from 'lucide-vue-next'
 import {useShoppingStore} from '@/stores/shopping.store'
@@ -23,6 +24,7 @@ import DropdownMenuItem from '@/components/shared/DropdownMenuItem.vue'
 import Pagination from '@/components/shared/Pagination.vue'
 import CollapsibleAdd from '@/components/shared/CollapsibleAdd.vue'
 
+const {t} = useI18n()
 const shoppingStore = useShoppingStore()
 const {error} = storeToRefs(shoppingStore)
 
@@ -71,11 +73,8 @@ const {
 <template>
   <div class="shopping-view">
     <header class="page-head">
-      <h1>Lista zakupów</h1>
-      <p class="sub">
-        Wspólna lista z partnerem. Grupuj produkty po strefach sklepu,
-        udostępniaj linkiem lub wysyłaj do Google Keep.
-      </p>
+      <h1>{{ t('shopping.title') }}</h1>
+      <p class="sub">{{ t('shopping.subtitle') }}</p>
     </header>
 
     <ShoppingStoreBar
@@ -98,7 +97,11 @@ const {
       :map-url="currentMapUrl"
     />
 
-    <CollapsibleAdd v-model:open="showAddForm" label="Dodaj pozycję" :disabled="!isOnline">
+    <CollapsibleAdd
+      v-model:open="showAddForm"
+      :label="t('shopping.addItem')"
+      :disabled="!isOnline"
+    >
       <ShoppingAddForm
         v-model:name="newItem"
         v-model:quantity="newQuantity"
@@ -112,34 +115,33 @@ const {
     <CollapsibleAdd
       v-if="suggestions.length > 0"
       v-model:open="showQuickAdd"
-      label="Szybkie dodanie"
+      :label="t('shopping.quickAdd')"
       :disabled="!isOnline"
     >
       <QuickAddChips
-        :show-label="false"
         :suggestions="suggestions"
         :disabled="!isOnline"
+        :show-label="false"
         @add="handleQuickAdd"
       />
     </CollapsibleAdd>
-    <ShoppingFilters v-model:search="search" v-model:sort="sort" />
+
+    <ShoppingFilters v-model:search="search" v-model:sort="sort"/>
 
     <ErrorBanner v-if="error" :message="error" @dismiss="clearError"/>
 
     <section>
       <div class="section-head">
-        <h2>Do kupienia <span v-if="toBuy.length" class="count">({{ toBuy.length }})</span></h2>
-
+        <h2>{{ t('shopping.sections.toBuy') }} <span v-if="toBuy.length" class="count">({{ toBuy.length }})</span></h2>
         <div class="section-actions">
-          <!-- Menu zestawów -->
-          <DropdownMenu label="Zestawy zakupów">
+          <DropdownMenu :label="t('shopping.menu.sets')">
             <DropdownMenuItem
               v-if="hasItemsToSave"
               :icon="Package"
               :disabled="!isOnline"
               @click="showSaveSet = true"
             >
-              Zapisz jako zestaw
+              {{ t('shopping.menu.saveAsSet') }}
             </DropdownMenuItem>
             <DropdownMenuItem
               v-if="hasSetToOffer"
@@ -147,28 +149,16 @@ const {
               :disabled="!isOnline"
               @click="showAddFromSet = true"
             >
-              Dodaj z zestawu
+              {{ t('shopping.menu.addFromSet') }}
             </DropdownMenuItem>
-            <DropdownMenuItem :icon="ListChecks" to="/sets">
-              Zarządzaj zestawami
-            </DropdownMenuItem>
+            <DropdownMenuItem :icon="ListChecks" to="/sets">{{ t('shopping.menu.manageSets') }}</DropdownMenuItem>
           </DropdownMenu>
-
-          <!-- Menu udostępniania -->
-          <DropdownMenu label="Udostępnij listę">
-            <DropdownMenuItem
-              :icon="Link2"
-              :disabled="!isOnline"
-              @click="showShareLink = true"
-            >
-              Udostępnij link
+          <DropdownMenu :label="t('shopping.menu.share')">
+            <DropdownMenuItem :icon="Link2" :disabled="!isOnline" @click="showShareLink = true">
+              {{ t('shopping.menu.shareLink') }}
             </DropdownMenuItem>
-            <DropdownMenuItem
-              :icon="Share2"
-              :disabled="!isOnline"
-              @click="showShareText = true"
-            >
-              Wyślij do Keep
+            <DropdownMenuItem :icon="Share2" :disabled="!isOnline" @click="showShareText = true">
+              {{ t('shopping.menu.shareKeep') }}
             </DropdownMenuItem>
           </DropdownMenu>
         </div>
@@ -194,7 +184,7 @@ const {
         :items="paginatedToBuy"
         :loading="loading"
         :disabled="!isOnline"
-        :empty-text="isSearchActive ? 'Brak wyników.' : 'Nic do kupienia.'"
+        :empty-text="isSearchActive ? t('shopping.item.emptySearchBuy') : t('shopping.item.emptyFlat')"
         @toggle="handleToggle"
         @delete="handleDelete"
         @move-to-fridge="handleMoveToFridge"
@@ -227,13 +217,14 @@ const {
       @update-name="handleUpdateName"
       @update-quantity="handleUpdateQuantity"
       @update-note="handleUpdateNote"
+      @update-image="handleUpdateImage"
     />
 
     <SaveCurrentListModal :visible="showSaveSet" @close="showSaveSet = false"/>
     <AddFromSetModal :visible="showAddFromSet" @close="showAddFromSet = false"/>
+    <ShareShoppingListModal :visible="showShareLink" @close="showShareLink = false"/>
+    <ShareAsTextModal :visible="showShareText" @close="showShareText = false"/>
   </div>
-  <ShareShoppingListModal :visible="showShareLink" @close="showShareLink = false"/>
-  <ShareAsTextModal :visible="showShareText" @close="showShareText = false"/>
 </template>
 
 <style scoped>

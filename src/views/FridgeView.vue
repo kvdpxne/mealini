@@ -1,30 +1,31 @@
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {useFridgeStore} from '@/stores/fridge.store'
 import {useAuthStore} from '@/stores/auth.store'
 import {useConfirmStore} from '@/stores/confirm.store'
+import {useToastStore} from '@/stores/toast.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
+import {useRealtimePartnerToast} from '@/composables/useRealtimePartnerToast'
 import {
-  useFridgeItems,
   type ExpiryFilter,
   type FridgeSort,
   type ProductCategoryFilter,
+  useFridgeItems
 } from '@/composables/useFridgeItems'
+import {usePagination} from '@/composables/usePagination'
+import {useOnlineStatus} from '@/composables/useOnlineStatus'
+import CollapsibleAdd from '@/components/shared/CollapsibleAdd.vue'
 import FridgeFilters from '@/components/fridge/FridgeFilters.vue'
 import FridgeItemList from '@/components/fridge/FridgeItemList.vue'
 import AddFridgeItemForm from '@/components/fridge/AddFridgeItemForm.vue'
 import EditFridgeItemModal from '@/components/fridge/EditFridgeItemModal.vue'
-import ErrorBanner from '@/components/shared/ErrorBanner.vue'
-import {useRealtimePartnerToast} from '@/composables/useRealtimePartnerToast'
-import {useOnlineStatus} from '@/composables/useOnlineStatus'
-import type {FridgeItem} from '@/types/database.types'
-import {useToastStore} from '@/stores/toast.store'
-import {usePagination} from '@/composables/usePagination'
 import Pagination from '@/components/shared/Pagination.vue'
-import CollapsibleAdd from '@/components/shared/CollapsibleAdd.vue'
+import ErrorBanner from '@/components/shared/ErrorBanner.vue'
+import type {FridgeItem} from '@/types/database.types'
 
-
+const {t} = useI18n()
 const fridgeStore = useFridgeStore()
 const authStore = useAuthStore()
 const confirm = useConfirmStore()
@@ -83,7 +84,7 @@ async function handleSave(id: string, updates: Parameters<typeof fridgeStore.upd
 }
 
 async function handleDelete(id: string) {
-  const ok = await confirm.ask('Usunąć ten produkt z lodówki?', 'Usuń produkt')
+  const ok = await confirm.ask(t('confirm.deleteProduct.message'), t('confirm.deleteProduct.title'))
   if (!ok) return
 
   const deleted = await run(async () => {
@@ -110,10 +111,10 @@ async function handleUndoDelete(item: FridgeItem) {
 }
 
 async function handleMoveToShopping(id: string) {
-  await run(
-    () => fridgeStore.moveToShopping(id),
-    {success: 'Przeniesiono na listę zakupów'},
-  )
+  await run(async () => {
+    await fridgeStore.moveToShopping(id);
+    return true as const
+  }, {success: 'Przeniesiono na listę zakupów'})
 }
 
 async function handleUpdateQuantity(id: string, quantity: number, unit: string) {
@@ -124,7 +125,10 @@ async function handleUpdateQuantity(id: string, quantity: number, unit: string) 
 }
 
 async function handleUpdateName(id: string, name: string) {
-  await run(() => fridgeStore.updateName(id, name))
+  await run(async () => {
+    await fridgeStore.updateName(id, name);
+    return true as const
+  })
 }
 
 async function handleUpdateNote(id: string, note: string | null) {
@@ -149,7 +153,7 @@ onMounted(async () => {
 
 useRealtimePartnerToast<FridgeItem>(
   'fridge_items',
-  (actor, name) => `${actor} dodał(a) do lodówki: ${name}`,
+  (actor, name) => t('toasts.partnerAddedFridge', {actor, name}),
   {onChange: realtimeRefresh},
 )
 </script>
@@ -157,14 +161,11 @@ useRealtimePartnerToast<FridgeItem>(
 <template>
   <div class="fridge-view">
     <header class="page-head">
-      <h1>Moja lodówka</h1>
-      <p class="sub">
-        Twoje produkty w jednym miejscu. Śledź terminy ważności, filtruj po
-        kategorii i szybko dodawaj nowe.
-      </p>
+      <h1>{{ t('fridge.title') }}</h1>
+      <p class="sub">{{ t('fridge.subtitle') }}</p>
     </header>
 
-    <CollapsibleAdd v-model:open="showAddForm" label="Dodaj produkt" :disabled="!isOnline">
+    <CollapsibleAdd v-model:open="showAddForm" :label="t('fridge.addProduct')" :disabled="!isOnline">
       <AddFridgeItemForm @added="handleAdded"/>
     </CollapsibleAdd>
 

@@ -1,17 +1,14 @@
 import {LIMITS} from '@/lib/validation'
+import {AppError} from '@/lib/errors'
 
 /**
  * Sprawdza, że string po trimie ma długość w [1, max].
  * Zwraca przyciętą wartość – serwisy nie muszą robić trim() drugi raz.
  */
-export function assertName(value: string, max: number, label = 'Nazwa'): string {
+export function assertName(value: string, max: number, labelKey = 'labels.name'): string {
   const trimmed = value.trim()
-  if (trimmed.length === 0) {
-    throw new Error(`${label} nie może być pusta.`)
-  }
-  if (trimmed.length > max) {
-    throw new Error(`${label} może mieć maksymalnie ${max} znaków.`)
-  }
+  if (trimmed.length === 0) throw new AppError('ERR_NAME_REQUIRED', {labelKey})
+  if (trimmed.length > max) throw new AppError('ERR_NAME_TOO_LONG', {labelKey, max})
   return trimmed
 }
 
@@ -19,10 +16,10 @@ export function assertName(value: string, max: number, label = 'Nazwa'): string 
 export function assertUnit(value: string): string {
   const trimmed = value.trim()
   if (trimmed.length === 0) {
-    throw new Error('Jednostka nie może być pusta.')
+    throw new AppError('ERR_UNIT_REQUIRED')
   }
   if (trimmed.length > LIMITS.fridgeItemUnit) {
-    throw new Error(`Jednostka może mieć maksymalnie ${LIMITS.fridgeItemUnit} znaków.`)
+    throw new AppError('ERR_UNIT_TOO_LONG', {max: LIMITS.fridgeItemUnit})
   }
   return trimmed
 }
@@ -30,7 +27,7 @@ export function assertUnit(value: string): string {
 /** Sprawdza ilość – skończona liczba > 0. */
 export function assertQuantity(value: number): number {
   if (!Number.isFinite(value) || value <= 0) {
-    throw new Error('Ilość musi być większa od zera.')
+    throw new AppError('ERR_QTY_POSITIVE')
   }
   return value
 }
@@ -39,13 +36,13 @@ export function assertQuantity(value: number): number {
 export function assertOptionalName(
   value: string | null | undefined,
   max: number,
-  label = 'Pole',
+  labelKey = 'labels.name',
 ): string | null {
   if (value === null || value === undefined) return null
   const trimmed = value.trim()
   if (trimmed.length === 0) return null
   if (trimmed.length > max) {
-    throw new Error(`${label} może mieć maksymalnie ${max} znaków.`)
+    throw new AppError('ERR_NAME_TOO_LONG', {labelKey, max})
   }
   return trimmed
 }

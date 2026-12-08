@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, onMounted, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
 import {ArrowLeft, Check, Circle, Clock, Pencil, Trash2, Users} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
@@ -9,10 +10,12 @@ import {useFridgeStore} from '@/stores/fridge.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
-import {formatQuantity} from '@/lib/quantity'
+import {useFormatters} from '@/lib/formatters'
 import {normalizeName} from '@/lib/validation'
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 
+const {t} = useI18n()
+const {formatQuantity} = useFormatters()
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
@@ -29,15 +32,9 @@ const fridgeNames = computed(() => new Set(fridgeStore.items.map(i => normalizeN
 
 const ingredientsWithAvailability = computed(() => {
   if (!currentRecipe.value) return []
-  return currentRecipe.value.ingredients.map(i => ({
-    ...i,
-    inFridge: fridgeNames.value.has(normalizeName(i.name)),
-  }))
+  return currentRecipe.value.ingredients.map(i => ({...i, inFridge: fridgeNames.value.has(normalizeName(i.name))}))
 })
-
-const availableCount = computed(() =>
-  ingredientsWithAvailability.value.filter(i => i.inFridge).length,
-)
+const availableCount = computed(() => ingredientsWithAvailability.value.filter(i => i.inFridge).length)
 
 async function load() {
   await recipesStore.fetchRecipe(recipeId.value)
@@ -45,13 +42,17 @@ async function load() {
 
 async function handleDelete() {
   if (!authStore.householdId || !currentRecipe.value) return
-  const ok = await confirm.ask(`Usunąć przepis „${currentRecipe.value.name}"?`, 'Usuń przepis')
+  const ok = await confirm.ask(
+    t('recipes.confirm.deleteMessage', {name: currentRecipe.value.name}),
+    t('recipes.confirm.deleteTitle'),
+  )
   if (!ok) return
   deleting.value = true
   const result = await run(async () => {
-    await recipesStore.deleteRecipe(recipeId.value)
-    return true as const
-  }, {success: 'Przepis usunięty'})
+      await recipesStore.deleteRecipe(recipeId.value);
+      return true as const
+    },
+    {success: t('recipes.toasts.deleted')})
   deleting.value = false
   if (result) router.push('/recipes')
 }
@@ -65,13 +66,11 @@ useRealtimeSubscription('recipes', load)
   <div class="recipe-detail">
     <button class="back" @click="router.push('/recipes')">
       <ArrowLeft :size="16"/>
-      <span>Wróć do przepisów</span>
+      <span>{{ t('recipes.detail.back') }}</span>
     </button>
 
     <ErrorBanner v-if="error" :message="error" @dismiss="recipesStore.clearError"/>
-
-    <div v-if="loading && !currentRecipe" class="state">Ładowanie...</div>
-
+    <div v-if="loading && !currentRecipe" class="state">{{ t('recipes.detail.loading') }}</div>
     <template v-else-if="currentRecipe">
       <header class="header">
         <div class="title-row">
@@ -79,33 +78,32 @@ useRealtimeSubscription('recipes', load)
           <div class="actions">
             <button class="secondary" @click="router.push(`/recipes/${currentRecipe.id}/edit`)">
               <Pencil :size="16"/>
-              <span>Edytuj</span>
+              <span>{{ t('recipes.detail.edit') }}</span>
             </button>
             <button class="secondary danger" :disabled="deleting" @click="handleDelete">
               <Trash2 :size="16"/>
-              <span>Usuń</span>
+              <span>{{ t('recipes.detail.delete') }}</span>
             </button>
           </div>
         </div>
         <p v-if="currentRecipe.description" class="description">{{ currentRecipe.description }}</p>
         <div class="meta">
-          <span v-if="currentRecipe.servings">
-            <Users :size="14"/>
-            {{ currentRecipe.servings }} {{ currentRecipe.servings === 1 ? 'porcja' : 'porcji' }}
-          </span>
-          <span v-if="currentRecipe.prep_time_minutes">
-            <Clock :size="14"/>
-            {{ currentRecipe.prep_time_minutes }} min
-          </span>
+          <span v-if="currentRecipe.servings"><Users
+            :size="14"/> {{ t('recipes.detail.servings', {n: currentRecipe.servings}) }}</span>
+          <span v-if="currentRecipe.prep_time_minutes"><Clock
+            :size="14"/> {{ t('recipes.detail.prepTime', {n: currentRecipe.prep_time_minutes}) }}</span>
         </div>
       </header>
 
       <section class="card">
         <h2>
-          Składniki
-          <span class="available">
-            ({{ availableCount }}/{{ ingredientsWithAvailability.length }} w lodówce)
-          </span>
+          {{ t('recipes.detail.ingredientsHeading') }}
+          <span class="available">{{
+              t('recipes.detail.availableCount', {
+                available: availableCount,
+                total: ingredientsWithAvailability.length
+              })
+            }}</span>
         </h2>
         <ul class="ingredients">
           <li v-for="ing in ingredientsWithAvailability" :key="ing.id">
@@ -120,12 +118,11 @@ useRealtimeSubscription('recipes', load)
       </section>
 
       <section v-if="currentRecipe.instructions" class="card">
-        <h2>Przygotowanie</h2>
+        <h2>{{ t('recipes.detail.instructionsHeading') }}</h2>
         <p class="instructions">{{ currentRecipe.instructions }}</p>
       </section>
     </template>
-
-    <div v-else class="state">Przepis nie istnieje.</div>
+    <div v-else class="state">{{ t('recipes.detail.notFound') }}</div>
   </div>
 </template>
 

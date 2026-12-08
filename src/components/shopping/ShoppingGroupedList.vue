@@ -1,13 +1,14 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {Trash2} from 'lucide-vue-next'
 import ZoneSelect from './ZoneSelect.vue'
 import InlineEdit from '@/components/shared/InlineEdit.vue'
+import ItemPhoto from '@/components/shared/ItemPhoto.vue'
 import type {ShoppingListItem, StoreZone} from '@/types/database.types'
 import type {ZoneGroup} from '@/composables/useShoppingLocationGroups'
-import {formatQuantityParts} from '@/lib/quantity'
+import {useFormatters} from '@/lib/formatters'
 import {displayStepForUnit} from '@/lib/units'
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
-import ItemPhoto from '@/components/shared/ItemPhoto.vue'
 
 defineProps<{
   groups: ZoneGroup[]
@@ -16,7 +17,6 @@ defineProps<{
   isSearchActive: boolean
   zoneIdFor: (item: ShoppingListItem) => string | null
 }>()
-
 const emit = defineEmits<{
   (e: 'toggle', id: string): void
   (e: 'delete', id: string): void
@@ -26,6 +26,9 @@ const emit = defineEmits<{
   (e: 'update-note', id: string, note: string | null): void
   (e: 'update-image', id: string, path: string | null): void
 }>()
+
+const {t} = useI18n()
+const {formatQuantityParts} = useFormatters()
 
 function displayQty(item: ShoppingListItem) {
   return formatQuantityParts(item.quantity, item.unit)
@@ -50,7 +53,7 @@ function handleImageUpdate(id: string, newValue: string | null) {
 <template>
   <div v-for="group in groups" :key="group.zone?.id ?? 'unassigned'" class="zone-group">
     <h3 class="zone-heading">
-      {{ group.zone?.name ?? 'Bez przypisania' }}
+      {{ group.zone?.name ?? t('shopping.grouped.unassigned') }}
       <span class="count">({{ group.items.length }})</span>
     </h3>
     <ul class="zone-items">
@@ -100,7 +103,7 @@ function handleImageUpdate(id: string, newValue: string | null) {
               :maxlength="LIMITS.note"
               :disabled="!isOnline"
               variant="note"
-              placeholder="Dodaj notatkę"
+              :placeholder="t('shopping.item.addNote')"
               allow-empty
               @update="handleNoteUpdate(item.id, $event as string)"
             />
@@ -114,7 +117,11 @@ function handleImageUpdate(id: string, newValue: string | null) {
             :disabled="!isOnline"
             @change="emit('set-zone', item.name, $event)"
           />
-          <button class="icon-btn" title="Usuń" :disabled="!isOnline" @click="emit('delete', item.id)">
+          <button
+            class="icon-btn"
+            :title="t('shopping.item.delete')"
+            :disabled="!isOnline"
+            @click="emit('delete', item.id)">
             <Trash2 :size="16"/>
           </button>
         </div>
@@ -122,7 +129,7 @@ function handleImageUpdate(id: string, newValue: string | null) {
     </ul>
   </div>
   <p v-if="groups.length === 0" class="empty">
-    {{ isSearchActive ? 'Brak wyników.' : 'Nic do kupienia.' }}
+    {{ isSearchActive ? t('shopping.item.emptySearch') : t('shopping.item.emptyFlat') }}
   </p>
 </template>
 

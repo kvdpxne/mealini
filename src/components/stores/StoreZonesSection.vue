@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import ZoneEditor from './ZoneEditor.vue'
 import type {StoreZone} from '@/types/database.types'
 
@@ -9,19 +10,15 @@ const emit = defineEmits<{
   (e: 'delete', id: string): void
   (e: 'move', id: string, direction: -1 | 1): void
 }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <section class="card">
-    <h2>Strefy</h2>
-    <p class="hint">Kolejność stref odpowiada kolejności przejścia przez sklep.</p>
-    <ZoneEditor
-      :zones="zones"
-      @add="emit('add', $event)"
-      @rename="(id, name) => emit('rename', id, name)"
-      @delete="emit('delete', $event)"
-      @move="(id, dir) => emit('move', id, dir)"
-    />
+    <h2>{{ t('stores.detail.zonesHeading') }}</h2>
+    <p class="hint">{{ t('stores.detail.zonesHint') }}</p>
+    <ZoneEditor :zones="zones" @add="emit('add', $event)" @rename="(id, name) => emit('rename', id, name)"
+                @delete="emit('delete', $event)" @move="(id, dir) => emit('move', id, dir)"/>
   </section>
 </template>
 

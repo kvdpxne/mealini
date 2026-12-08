@@ -10,9 +10,9 @@ export interface ShoppingItemInput {
 
 export function validateShoppingItemInput(input: ShoppingItemInput): ShoppingItemInput {
   return {
-    name: assertName(input.name, NAME_MAX_LENGTH, 'Nazwa pozycji'),
+    name: assertName(input.name, NAME_MAX_LENGTH, 'labels.shoppingName'),
     quantity: assertQuantity(input.quantity),
     unit: assertUnit(input.unit),
-    note: assertOptionalName(input.note, LIMITS.note, 'Notatka'),
+    note: assertOptionalName(input.note, LIMITS.note, 'labels.note'),
   }
 }

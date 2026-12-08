@@ -1,41 +1,42 @@
 <script setup lang="ts">
+import {computed} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {ArrowUpDown} from 'lucide-vue-next'
 import type {ShoppingSort} from '@/composables/useShoppingItems'
 
 defineProps<{ search: string; sort: ShoppingSort }>()
 
 const emit = defineEmits<{
-  (e: 'update:search', value: string): void
-  (e: 'update:sort', value: ShoppingSort): void
+  (e: 'update:search', v: string): void
+  (e: 'update:sort', v: ShoppingSort): void
 }>()
+const {t} = useI18n()
 
-const sortOptions: { value: ShoppingSort; label: string }[] = [
-  {value: 'name-asc', label: 'A–Z'},
-  {value: 'name-desc', label: 'Z–A'},
-  {value: 'created-desc', label: 'Od najnowszych'},
-  {value: 'created-asc', label: 'Od najstarszych'},
-]
+const sortOptions = computed<{ value: ShoppingSort; label: string }[]>(() => [
+  { value: 'name-asc', label: t('sort.nameAsc') },
+  { value: 'name-desc', label: t('sort.nameDesc') },
+  { value: 'created-desc', label: t('sort.createdDesc') },
+  { value: 'created-asc', label: t('sort.createdAsc') },
+])
 </script>
 
 <template>
   <div class="shopping-filters">
-    <h3 class="filters-heading">Znajdź i sortuj</h3>
-
+    <h3 class="filters-heading">{{ t('shopping.filters.heading') }}</h3>
     <div class="toolbar">
       <input
         :value="search"
         type="search"
-        placeholder="Szukaj na liście…"
+        :placeholder="t('shopping.filters.search')"
         class="search"
         @input="emit('update:search', ($event.target as HTMLInputElement).value)"
       />
-      <label class="sort-wrap" title="Sortuj">
+      <label class="sort-wrap" :title="t('common.sort')">
         <ArrowUpDown :size="14" class="sort-icon"/>
         <select
           class="sort-select"
           :value="sort"
-          @change="emit('update:sort', ($event.target as HTMLSelectElement).value as ShoppingSort)"
-        >
+          @change="emit('update:sort', ($event.target as HTMLSelectElement).value as ShoppingSort)">
           <option v-for="o in sortOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
         </select>
       </label>

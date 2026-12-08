@@ -1,30 +1,31 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {useHouseholdStore} from '@/stores/household.store'
 import {useAuthStore} from '@/stores/auth.store'
-import {displayName} from '@/utils/displayName'
+import {useFormatters} from '@/lib/formatters'
 import Avatar from '@/components/shared/Avatar.vue'
+import {useDisplayName} from '@/composables/useDisplayName'
 
+const displayName = useDisplayName()
+const {t} = useI18n()
+const {formatDate} = useFormatters()
 const householdStore = useHouseholdStore()
 const authStore = useAuthStore()
 const {members} = storeToRefs(householdStore)
-
-function formatJoinedAt(iso: string): string {
-  return new Date(iso).toLocaleDateString('pl-PL')
-}
 </script>
 
 <template>
   <section class="card">
-    <h2>Członkowie <span class="count">({{ members.length }})</span></h2>
+    <h2>{{ t('household.members.heading') }} <span class="count">({{ members.length }})</span></h2>
     <ul class="members">
       <li v-for="m in members" :key="m.user_id">
         <div class="member-main">
-          <Avatar :avatar-id="m.avatar_id" :name="displayName(m)" size="sm" />
+          <Avatar :avatar-id="m.avatar_id" :name="displayName(m)" size="sm"/>
           <strong>{{ displayName(m) }}</strong>
-          <span v-if="m.user_id === authStore.user?.id" class="badge-you">Ty</span>
+          <span v-if="m.user_id === authStore.user?.id" class="badge-you">{{ t('household.members.you') }}</span>
         </div>
-        <span class="joined">dołączył(a) {{ formatJoinedAt(m.joined_at) }}</span>
+        <span class="joined">{{ t('household.members.joined', {date: formatDate(m.joined_at)}) }}</span>
       </li>
     </ul>
   </section>

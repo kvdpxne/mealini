@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import {nextTick, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {X} from 'lucide-vue-next'
 import {UNITS} from '@/lib/units'
 import {PRODUCT_CATEGORIES} from '@/lib/productCategories'
-import {LIMITS} from '@/lib/validation'
+import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
 import type {FridgeItem} from '@/types/database.types'
 
-type FridgeItemUpdates = Partial<
-  Pick<FridgeItem, 'name' | 'quantity' | 'unit' | 'expiry_date' | 'category' | 'note'>
->
+type FridgeItemUpdates = Partial<Pick<FridgeItem, 'name' | 'quantity' | 'unit' | 'expiry_date' | 'category' | 'note'>>
 
 const props = defineProps<{ item: FridgeItem | null; submitting?: boolean }>()
 const emit = defineEmits<{
@@ -16,13 +15,15 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
+const {t} = useI18n()
+
 const name = ref('')
 const category = ref<string>('')
 const quantity = ref<number>(1)
 const unit = ref<string>('szt')
 const expiryDate = ref('')
-const nameInput = ref<HTMLInputElement | null>(null)
 const note = ref('')
+const nameInput = ref<HTMLInputElement | null>(null)
 
 watch(
   () => props.item,
@@ -33,10 +34,10 @@ watch(
     quantity.value = item.quantity
     unit.value = item.unit
     expiryDate.value = item.expiry_date ?? ''
+    note.value = item.note ?? ''
     await nextTick()
     nameInput.value?.focus()
     nameInput.value?.select()
-    note.value = item.note ?? ''
   },
   {immediate: true},
 )
@@ -52,73 +53,60 @@ function handleSubmit() {
     note: note.value.trim() || null,
   })
 }
-
-function handleKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    emit('close')
-  }
-}
 </script>
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="item"
-      class="overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="edit-fridge-item-title"
-      @click.self="emit('close')"
-      @keydown="handleKeydown"
-    >
+    <div v-if="item" class="overlay" @click.self="emit('close')">
       <form class="dialog" @submit.prevent="handleSubmit">
         <header class="dialog-head">
-          <h3 id="edit-fridge-item-title">Edytuj produkt</h3>
-          <button type="button" class="icon-btn" title="Zamknij" @click="emit('close')">
+          <h3>{{ t('fridge.editModal.title') }}</h3>
+          <button type="button" class="icon-btn" :title="t('fridge.editModal.close')" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
-
         <label>
-          Nazwa
-          <input ref="nameInput" v-model="name" type="text" :maxlength="LIMITS.fridgeItemName" required/>
+          {{ t('common.name') }}
+          <input ref="nameInput" v-model="name" type="text" required :maxlength="NAME_MAX_LENGTH"/>
+        </label>
+        <label>
+          {{ t('common.category') }}
+          <select v-model="category">
+            <option value="">{{ t('common.uncategorized') }}</option>
+            <option v-for="c in PRODUCT_CATEGORIES" :key="c.value" :value="c.value">{{
+                t(`categories.${c.value}`)
+              }}
+            </option>
+          </select>
         </label>
 
         <div class="row">
           <label>
-            Ilość
+            {{ t('common.quantity') }}
             <input v-model.number="quantity" type="number" min="0.01" step="0.01" required/>
           </label>
           <label>
-            Jednostka
+            {{ t('common.unit') }}
             <select v-model="unit">
               <option v-for="u in UNITS" :key="u" :value="u">{{ u }}</option>
             </select>
           </label>
         </div>
-
         <label>
-          Kategoria
-          <select v-model="category">
-            <option value="">Bez kategorii</option>
-            <option v-for="c in PRODUCT_CATEGORIES" :key="c.value" :value="c.value">{{ c.label }}</option>
-          </select>
-        </label>
-
-        <label>
-          Data ważności (opcjonalnie)
+          {{ t('common.expiryDate') }} {{ t('common.optional') }}
           <input v-model="expiryDate" type="date"/>
         </label>
 
         <label>
-          Notatka (opcjonalnie)
-          <input v-model="note" type="text" :maxlength="LIMITS.note" placeholder="np. kup bez laktozy" />
+          {{ t('common.note') }} {{ t('common.optional') }}
+          <input v-model="note" type="text" :maxlength="LIMITS.note"
+                 :placeholder="t('fridge.editModal.notePlaceholder')"/>
         </label>
 
         <div class="actions">
-          <button type="button" class="secondary" @click="emit('close')">Anuluj</button>
+          <button type="button" class="secondary" @click="emit('close')">{{ t('common.cancel') }}</button>
           <button type="submit" class="primary" :disabled="submitting">
-            {{ submitting ? 'Zapisywanie...' : 'Zapisz' }}
+            {{ submitting ? t('common.saving') : t('common.save') }}
           </button>
         </div>
       </form>

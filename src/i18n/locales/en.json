@@ -1,0 +1,783 @@
+{
+  "common": {
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "close": "Close",
+    "edit": "Edit",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading...",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "search": "Search",
+    "copy": "Copy",
+    "copied": "Copied",
+    "add": "Add",
+    "adding": "Adding...",
+    "dismiss": "Dismiss",
+    "unknownError": "Unknown error",
+    "somethingWentWrong": "Something went wrong",
+    "optional": "(optional)",
+    "all": "All",
+    "none": "None",
+    "name": "Name",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "category": "Category",
+    "note": "Note",
+    "expiryDate": "Expiry date",
+    "productName": "Product name",
+    "uncategorized": "Uncategorized",
+    "noCategory": "No category",
+    "noDate": "No date",
+    "clickToEdit": "Click to edit",
+    "emptyValue": "(none)",
+    "undo": "Undo"
+  },
+  "expiry": {
+    "all": "All",
+    "expired": "Expired",
+    "expiring": "Expiring soon",
+    "fresh": "Fresh",
+    "noDate": "No date"
+  },
+  "sort": {
+    "nameAsc": "A–Z",
+    "nameDesc": "Z–A",
+    "createdDesc": "Newest first",
+    "createdAsc": "Oldest first"
+  },
+  "categories": {
+    "dairy": "Dairy",
+    "meat": "Meat",
+    "vegetables": "Vegetables",
+    "fruits": "Fruits",
+    "frozen": "Frozen",
+    "bread": "Bread",
+    "drinks": "Drinks",
+    "other": "Other",
+    "uncategorized": "Uncategorized"
+  },
+  "fridge": {
+    "title": "My fridge",
+    "subtitle": "All your products in one place. Track expiry dates, filter by category and add new items quickly.",
+    "addProduct": "Add product",
+    "filters": {
+      "heading": "Find & filter",
+      "search": "Search products…",
+      "filtersButton": "Filters",
+      "activeCount": "{n}",
+      "categoryLabel": "Category:",
+      "expiryLabel": "Expiry:",
+      "clear": "Clear filters"
+    },
+    "item": {
+      "moveToShopping": "Out of stock – add to shopping",
+      "delete": "Delete",
+      "edit": "Edit",
+      "emptyState": "No products match your filters.",
+      "categorize": "Uncategorized",
+      "addNote": "Add note"
+    },
+    "form": {
+      "namePlaceholder": "Product name",
+      "quantityPlaceholder": "Quantity",
+      "notePlaceholder": "Note (optional)",
+      "expiryTitle": "Expiry date (optional)",
+      "submit": "Add to fridge",
+      "submitting": "Adding...",
+      "error": "Failed to add"
+    },
+    "editModal": {
+      "title": "Edit product",
+      "notePlaceholder": "e.g. lactose-free",
+      "close": "Close"
+    }
+  },
+  "pagination": {
+    "countLabel": "{n} items",
+    "perPage": "Per page:",
+    "prev": "Previous page",
+    "next": "Next page",
+    "ariaLabel": "Pagination navigation"
+  },
+  "collapsible": {
+    "close": "Close"
+  },
+  "shopping": {
+    "title": "Shopping list",
+    "subtitle": "A shared list with your partner. Group products by store aisles, share via link or send to Google Keep.",
+    "addItem": "Add item",
+    "quickAdd": "Quick add",
+    "quickAddLabel": "You often buy:",
+    "storeBar": {
+      "noStore": "— no store —",
+      "manage": "Manage",
+      "manageTitle": "Manage stores and aisles",
+      "addStore": "Add store"
+    },
+    "routeToggle": {
+      "label": "Sort by store path",
+      "addZones": "Add aisles →"
+    },
+    "mapPanel": "Map: {name}",
+    "form": {
+      "namePlaceholder": "What to buy?",
+      "quantityPlaceholder": "Quantity",
+      "notePlaceholder": "Note (optional)",
+      "submit": "Add"
+    },
+    "filters": {
+      "heading": "Find & sort",
+      "search": "Search list…"
+    },
+    "item": {
+      "moveToFridge": "Move to fridge",
+      "delete": "Delete",
+      "addNote": "Add note",
+      "emptyFlat": "Nothing to buy.",
+      "emptySearch": "No results.",
+      "emptySearchBuy": "No results in the to-buy list."
+    },
+    "sections": {
+      "toBuy": "To buy",
+      "bought": "Bought"
+    },
+    "menu": {
+      "sets": "Shopping sets",
+      "share": "Share list",
+      "saveAsSet": "Save as set",
+      "addFromSet": "Add from set",
+      "manageSets": "Manage sets",
+      "shareLink": "Share link",
+      "shareKeep": "Send to Keep"
+    },
+    "bought": {
+      "moveToFridge": "Move to fridge",
+      "moving": "Moving...",
+      "clear": "Clear"
+    },
+    "grouped": {
+      "unassigned": "Unassigned"
+    },
+    "zoneSelect": {
+      "placeholder": "— zone —"
+    },
+    "toasts": {
+      "added": "Added to list",
+      "addedQuick": "Added: {name}",
+      "movedToFridge": "Moved to fridge",
+      "movedBulk": "Moved {n} to fridge",
+      "clearedBought": "Bought items cleared",
+      "restored": "Item restored",
+      "partnerAdded": "{actor} added: {name}",
+      "partnerAddedFridge": "{actor} added to the fridge: {name}"
+    }
+  },
+  "confirm": {
+    "deleteProduct": {
+      "title": "Delete product",
+      "message": "Remove this product from the fridge?"
+    },
+    "deleteShoppingItem": {
+      "title": "Delete item",
+      "message": "Delete this item?"
+    },
+    "clearBought": {
+      "title": "Clear list",
+      "message": "Delete all bought items?"
+    }
+  },
+  "nav": {
+    "fridge": "Fridge",
+    "shopping": "Shopping",
+    "recipes": "Recipes",
+    "household": "Household",
+    "account": "Account",
+    "logout": "Log out"
+  },
+  "lang": {
+    "label": "Language",
+    "pl": "Polski",
+    "en": "English"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "forgotPassword": "Forgot password",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Sign up",
+      "email": "Email",
+      "password": "Password"
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Sign up",
+      "submitting": "Creating...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "email": "Email",
+      "password": "Password (min. 6 characters)",
+      "checkEmail": "Check your inbox to confirm your account."
+    },
+    "oauth": {
+      "continueWithGoogle": "Continue with Google",
+      "or": "or"
+    },
+    "forgotPassword": {
+      "title": "Reset password",
+      "hint": "Enter the email address associated with your account. We'll send you a link to set a new password.",
+      "emailLabel": "Email",
+      "submitting": "Sending...",
+      "submit": "Send link",
+      "checkInbox": "Check your inbox",
+      "checkInboxHint": "If an account with {email} exists, we've sent a password reset link to it. Click it to set a new password.",
+      "backToLogin": "← Back to sign in"
+    },
+    "resetPassword": {
+      "title": "Set new password",
+      "newPasswordLabel": "New password",
+      "confirmPasswordLabel": "Confirm password",
+      "submitting": "Saving...",
+      "submit": "Save new password",
+      "minLengthError": "Password must be at least {min} characters.",
+      "mismatchError": "Passwords do not match.",
+      "success": "Password changed. You can now sign in."
+    },
+    "verifyEmail": {
+      "title": "Confirm your email address",
+      "hint": "We sent a verification link to {email}. Click it to activate your account. If you don't see it, check your spam folder.",
+      "sentAgain": "Link sent again.",
+      "resending": "Sending...",
+      "resend": "Resend",
+      "logout": "Log out",
+      "note": "You can change your email after signing in under account settings, but only after confirming the current address."
+    },
+    "callback": {
+      "completing": "Finishing sign-in…",
+      "error": "Could not complete sign-in. Please try again."
+    }
+  },
+  "onboarding": {
+    "title": "Welcome to Fridge 👋",
+    "subtitle": "Let's set up your household. Create a new one or join with a code from your partner.",
+    "limitNote": "You can belong to up to {limit} households.",
+    "create": {
+      "title": "Create a new household",
+      "label": "Household name",
+      "placeholder": "e.g. Home",
+      "defaultName": "My household",
+      "submitting": "Creating...",
+      "submit": "Create"
+    },
+    "join": {
+      "title": "Join an existing one",
+      "label": "Invite code",
+      "placeholder": "e.g. a1b2c3d4",
+      "submitting": "Joining...",
+      "submit": "Join"
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "passwordMinLength": "Password must be at least {min} characters",
+    "passwordsMismatch": "Passwords do not match"
+  },
+  "errors": {
+    "network": "Network error – check your connection",
+    "unauthorized": "Not authorized",
+    "generic": "Something went wrong"
+  },
+  "relativeExpiry": {
+    "today": "expires today",
+    "tomorrow": "expires tomorrow",
+    "inDays": "expires in {n} days",
+    "overdueDays": "overdue by {n} days",
+    "untilDate": "expires on {date}",
+    "noExpiry": "no expiry",
+    "invalidDate": "invalid date"
+  },
+  "sets": {
+    "title": "Shopping sets",
+    "subtitle": "Save a typical list as a set and add it in one click.",
+    "saveCurrent": "Save current list",
+    "newEmpty": "New empty set",
+    "empty": "You have no sets yet.",
+    "emptyWithItems": "You have {n} items in the to-buy list – save them as your first set.",
+    "emptyNoItems": "Create your first set or add products to your shopping list.",
+    "card": {
+      "items": "{n} items",
+      "apply": "Add to list",
+      "rename": "Rename",
+      "edit": "Manage items",
+      "delete": "Delete"
+    },
+    "nameModal": {
+      "createTitle": "New set",
+      "renameTitle": "Rename set",
+      "label": "Set name",
+      "placeholder": "e.g. Weekly shopping",
+      "close": "Close"
+    },
+    "saveModal": {
+      "title": "Save current list as set",
+      "hint": "{n} items from the to-buy section will be saved.",
+      "label": "Set name",
+      "placeholder": "e.g. Weekly shopping",
+      "submit": "Save set"
+    },
+    "editModal": {
+      "empty": "Set is empty. Add the first item below.",
+      "add": "Add",
+      "close": "Close"
+    },
+    "addFromSet": {
+      "title": "Add from set",
+      "empty": "You have no sets yet.",
+      "createFirst": "Create first set →",
+      "manage": "Manage sets →",
+      "add": "Add"
+    },
+    "toasts": {
+      "created": "Set created",
+      "saved": "Set saved",
+      "renamed": "Name changed",
+      "deleted": "Set deleted",
+      "applied": "Set „{name}\": {parts}",
+      "skippedDetail": "Skipped: {details}",
+      "addedCount": "added {n}",
+      "mergedCount": "merged {n}",
+      "skippedCount": "skipped {n}"
+    },
+    "confirm": {
+      "deleteTitle": "Delete set",
+      "deleteMessage": "Delete set „{name}\"?"
+    }
+  },
+  "shareList": {
+    "title": "Share shopping list",
+    "hint": "Generate a one-time link. The recipient doesn't need an account – they just open it in a browser. They can view and check off items.",
+    "validFor": "Valid for",
+    "ttl": {
+      "1h": "1 hour",
+      "6h": "6 hours",
+      "24h": "24 hours",
+      "3d": "3 days",
+      "7d": "7 days"
+    },
+    "generate": "Generate link",
+    "generating": "Generating...",
+    "ready": "Link ready – copy it now, we won't show it again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "regenerate": "Generate another link",
+    "activeTitle": "Active links",
+    "expiresAt": "until {date}",
+    "revoke": "Revoke",
+    "note": "Link is one-time in the sense that after the recipient finishes shopping (or the time passes) it stops working. You can revoke it at any time.",
+    "toasts": {
+      "created": "Link created",
+      "revoked": "Link revoked",
+      "copyFailed": "Could not copy – select the link manually"
+    },
+    "confirm": {
+      "revokeTitle": "Revoke link",
+      "revokeMessage": "Revoke link {prefix}…? The recipient won't be able to use it anymore."
+    }
+  },
+  "shareAsText": {
+    "title": "Share list",
+    "hint": "Google Keep doesn't provide an API for personal accounts. Share as text via the system panel or copy and paste it into Keep.",
+    "share": "Share...",
+    "sharing": "Sharing...",
+    "copy": "Copy text",
+    "copied": "Copied!",
+    "openKeep": "Open Keep",
+    "note": "On Android, choose „Keep\" in the share panel – the text goes into a new note. On desktop, copy and paste manually.",
+    "toasts": {
+      "clipboard": "Copied to clipboard – paste into Google Keep",
+      "shared": "Shared",
+      "copyFailed": "Could not copy – select the text manually"
+    }
+  },
+  "listFormatter": {
+    "header": "🛒 Shopping list — Mealini",
+    "store": "Store: {name}",
+    "date": "Date: {date}",
+    "empty": "(list is empty)",
+    "toBuy": "To buy ({n}):",
+    "bought": "Bought ({n}):",
+    "unassigned": "Unassigned",
+    "footer": "Generated in Mealini"
+  },
+  "household": {
+    "title": "Household",
+    "subtitle": "Manage name, invite code and members.",
+    "name": {
+      "heading": "Name",
+      "label": "Household name",
+      "placeholder": "Household name",
+      "saving": "Saving...",
+      "save": "Save",
+      "success": "Name changed"
+    },
+    "invite": {
+      "heading": "Invite code",
+      "hint": "Share this code with your partner so they can join the household.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "newCode": "New code",
+      "regenerating": "Generating...",
+      "success": "New code generated",
+      "confirmRegenerateTitle": "New invite code",
+      "confirmRegenerateMessage": "The old code will stop working. Continue?",
+      "copyAlert": "Code: {code}"
+    },
+    "members": {
+      "heading": "Members",
+      "you": "You",
+      "joined": "joined {date}"
+    },
+    "danger": {
+      "heading": "Danger zone",
+      "lastMember": "You're the last member. Leaving will delete the household with all its content.",
+      "otherMembers": "After leaving, you'll lose access to this household's fridge and shopping list.",
+      "limitHint": "Limit: {limit} households per account. Leaving frees a slot for a new one.",
+      "leaveButton": "Leave household",
+      "leaveLastTitle": "Leave household",
+      "leaveLastMessage": "You're leaving your last household – it will be deleted with all its content. Continue?",
+      "leaveOtherTitle": "Leave household",
+      "leaveOtherMessage": "Are you sure you want to leave the household? You'll lose access to its fridge and shopping list.",
+      "leaveSuccess": "Left household"
+    }
+  },
+  "account": {
+    "title": "Account settings",
+    "linkToHousehold": "Go to household settings",
+    "avatar": {
+      "heading": "Avatar",
+      "hint": "Choose one of the available avatars. Without an avatar, we'll show the first letter of your nickname.",
+      "noAvatars": "No avatars available. Add files to {path}.",
+      "changed": "Avatar changed",
+      "removed": "Avatar removed",
+      "noAvatar": "No avatar"
+    },
+    "profile": {
+      "heading": "Profile",
+      "hint": "Nickname is visible to other household members. First and last name will be used only in email correspondence.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "nickname": "Nickname",
+      "nicknamePlaceholder": "e.g. anna",
+      "preview": "This is how others see you:",
+      "save": "Save profile",
+      "saving": "Saving...",
+      "success": "Profile updated"
+    },
+    "preferences": {
+      "heading": "Preferences",
+      "clearInputLabel": "Clear field after adding",
+      "clearInputHint": "After adding a product to the fridge or shopping list, the form field is automatically cleared to speed up adding multiple items. Turn off if you want to keep your input.",
+      "on": "On",
+      "off": "Off"
+    },
+    "password": {
+      "heading": "Change password",
+      "currentLabel": "Current password",
+      "newLabel": "New password",
+      "confirmLabel": "Confirm new password",
+      "submit": "Change password",
+      "submitting": "Processing...",
+      "confirmReauth": "Confirm change",
+      "minLengthError": "New password must be at least {min} characters.",
+      "mismatchError": "New passwords do not match.",
+      "currentRequiredError": "Enter your current password.",
+      "otpRequiredError": "Enter the code from your email.",
+      "otpHint": "For security, you need to confirm the change with a code sent to your email.",
+      "otpLabel": "Code from email",
+      "otpPlaceholder": "Enter code",
+      "currentPasswordHint": "For security, confirm the change with your current password.",
+      "success": "Password changed",
+      "reauthSent": "We sent a code to your email. Enter it below to complete the password change.",
+      "reauthFailed": "Could not send the code.",
+      "failed": "Could not change password"
+    },
+    "email": {
+      "heading": "Change email address",
+      "current": "Current address:",
+      "newLabel": "New email address",
+      "submit": "Change email",
+      "submitting": "Sending...",
+      "success": "We've sent confirmation links to both old and new email addresses",
+      "hint": "For security, the change requires clicking links sent to both the old and new email addresses."
+    },
+    "export": {
+      "heading": "Export data",
+      "hint": "Download a copy of your data in JSON format. The export contains your profile, email and account metadata, and the full content of all households you belong to (fridge, shopping list, history, stores with aisles and assignments). Compliant with data portability (GDPR, art. 20).",
+      "button": "Download data (.json)",
+      "downloading": "Preparing...",
+      "meta": "File is saved locally – data is not sent anywhere.",
+      "success": "Export ready – check your downloads"
+    },
+    "sessions": {
+      "heading": "Active sessions",
+      "signOutOthers": "Sign out other devices",
+      "hint": "These are the devices and browsers where you're signed in. If you don't recognize a session, sign it out and change your password.",
+      "current": "This session",
+      "ipLabel": "IP: {ip}",
+      "lastActive": "Last activity: {date}",
+      "revokeTitle": "Sign out device",
+      "revokeMessage": "Revoke this session? The device will be signed out on the next token refresh.",
+      "revoked": "Session revoked",
+      "signOutOthersTitle": "Sign out other devices",
+      "signOutOthersMessage": "Sign out all other devices? The current session stays active.",
+      "signedOutOthers": "Signed out other devices"
+    },
+    "danger": {
+      "heading": "Danger zone",
+      "hint": "Account deletion is irreversible. We'll delete your profile, login credentials and memberships in all households. If you're the last member of a household, we'll delete it with all its content.",
+      "button": "Delete account",
+      "modal": {
+        "title": "Delete account?",
+        "warningTitle": "This operation is irreversible. We'll delete:",
+        "itemProfile": "Your profile (first name, last name, nickname)",
+        "itemEmail": "Your email address and login credentials",
+        "itemMemberships": "Your memberships in all households",
+        "itemLastMember": "The entire household with its fridge, shopping list, history, stores and aisles – you're its last member.",
+        "itemOtherMembers": "Products you added in the household will remain (without author info).",
+        "confirmLabel": "Type {phrase} to confirm",
+        "confirmPlaceholder": "{phrase}",
+        "mismatchError": "Type exactly \"{phrase}\" to confirm.",
+        "cancel": "Cancel",
+        "submit": "Delete account permanently",
+        "submitting": "Deleting...",
+        "failed": "Could not delete account. Try again or contact support.",
+        "confirmPhrase": "DELETE"
+      }
+    }
+  },
+  "stores": {
+    "title": "Stores",
+    "subtitle": "Store maps and product-to-aisle assignments.",
+    "add": "New store",
+    "empty": "You have no stores yet. Add your first one to assign products to aisles.",
+    "card": {
+      "delete": "Delete"
+    },
+    "form": {
+      "createTitle": "New store",
+      "renameTitle": "Rename store",
+      "nameLabel": "Store name",
+      "close": "Close"
+    },
+    "detail": {
+      "back": "Back to stores",
+      "rename": "Rename",
+      "mapHeading": "Store map",
+      "zonesHeading": "Aisles",
+      "zonesHint": "Aisle order matches the order you walk through the store."
+    },
+    "mapUploader": {
+      "change": "Change",
+      "remove": "Remove",
+      "add": "Add store map",
+      "hint": "PNG, JPEG, WebP or SVG, max 5 MB",
+      "tooLarge": "File is too large (max 5 MB).",
+      "badType": "Allowed formats: PNG, JPEG, WebP, SVG."
+    },
+    "zoneEditor": {
+      "empty": "No aisles. Add the first one below.",
+      "addPlaceholder": "e.g. Bakery",
+      "addButton": "Add aisle",
+      "renameTitle": "Rename",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "toasts": {
+      "created": "Store added",
+      "deleted": "Store deleted",
+      "renamed": "Name changed",
+      "mapUploaded": "Map updated",
+      "mapRemoved": "Map removed",
+      "zoneAdded": "Aisle added",
+      "zoneDeleted": "Aisle deleted"
+    },
+    "confirm": {
+      "deleteStoreTitle": "Delete store",
+      "deleteStoreMessage": "Delete store \"{name}\" with its aisles and assignments?",
+      "removeMapTitle": "Remove map",
+      "removeMapMessage": "Remove the store map?",
+      "deleteZoneTitle": "Delete aisle",
+      "deleteZoneMessage": "Delete aisle? Products assigned to it will return to \"Unassigned\"."
+    }
+  },
+  "recipes": {
+    "title": "Recipes",
+    "subtitle": "Your recipes, fridge-inspired ideas and AI assistant help.",
+    "tabs": {
+      "my": "My recipes",
+      "spoonacular": "From fridge",
+      "ai": "AI assistant"
+    },
+    "my": {
+      "search": "Search recipes…",
+      "new": "New recipe",
+      "empty": "You have no recipes yet. Add your first one – manually or inspired by the \"From fridge\" tab.",
+      "emptySearch": "No recipes match \"{query}\".",
+      "noDescription": "No description."
+    },
+    "spoonacular": {
+      "search": "Search recipes…",
+      "refresh": "Refresh",
+      "searching": "Searching...",
+      "empty": "No recipes. Add more products to the fridge or try again later.",
+      "noFridge": "The fridge is empty – add products to search for recipes.",
+      "usedCount": "You'll use {n} ingredients from the fridge",
+      "missing": "Missing: {list}"
+    },
+    "form": {
+      "createTitle": "New recipe",
+      "editTitle": "Edit recipe",
+      "back": "Back",
+      "sectionBasic": "Basic",
+      "sectionIngredients": "Ingredients",
+      "sectionInstructions": "Instructions",
+      "nameLabel": "Name",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Short description, e.g. \"Quick dinner\"",
+      "servingsLabel": "Servings",
+      "servingsPlaceholder": "e.g. 4",
+      "prepTimeLabel": "Prep time (min)",
+      "prepTimePlaceholder": "e.g. 30",
+      "instructionsLabel": "Step by step",
+      "instructionsPlaceholder": "1. Boil water...\n2. Add pasta...\n3. ...",
+      "submitCreate": "Create recipe",
+      "submitEdit": "Save changes",
+      "cancel": "Cancel",
+      "saving": "Saving...",
+      "successCreate": "Recipe added",
+      "successEdit": "Recipe saved"
+    },
+    "detail": {
+      "back": "Back to recipes",
+      "edit": "Edit",
+      "delete": "Delete",
+      "notFound": "Recipe not found.",
+      "loading": "Loading...",
+      "servings": "{n} serving | {n} servings",
+      "prepTime": "{n} min",
+      "ingredientsHeading": "Ingredients",
+      "availableCount": "({available}/{total} in fridge)",
+      "instructionsHeading": "Preparation"
+    },
+    "ingredientsEditor": {
+      "columnName": "Ingredient",
+      "columnQty": "Quantity",
+      "columnUnit": "Unit",
+      "namePlaceholder": "e.g. milk",
+      "remove": "Remove",
+      "add": "Add ingredient"
+    },
+    "toasts": {
+      "deleted": "Recipe deleted"
+    },
+    "confirm": {
+      "deleteTitle": "Delete recipe",
+      "deleteMessage": "Delete recipe \"{name}\"?"
+    }
+  },
+  "ai": {
+    "promptHeading": "Manual prompt",
+    "promptHint": "Copy the prompt and paste it into ChatGPT, Claude or another assistant. Works without an API key – nothing is sent from this app.",
+    "copyPrompt": "Copy prompt",
+    "copied": "Copied!",
+    "copyFailed": "Could not copy – select the prompt manually.",
+    "askHeading": "Ask AI directly",
+    "askHint": "Sends the prompt to the model through a secure proxy. Requires an OpenAI key configured on the server.",
+    "ask": "Ask AI",
+    "asking": "Generating...",
+    "askFailed": "Could not get an AI response.",
+    "promptTemplate": "I'm in the kitchen and have the following products in the fridge:\n\n{fridge}\n\nOn the shopping list (to buy):\n{shopping}\n\nSuggest 3 simple recipes I can make mostly with what I have.\nFor each recipe give:\n1. Name\n2. Ingredient list (with quantities)\n3. Short preparation description (max 5 steps)\n\nRespond in English, concisely and clearly.",
+    "promptEmptyFridge": "(fridge empty)",
+    "promptEmptyShopping": "(none)"
+  },
+  "labels": {
+    "name": "Name",
+    "fridgeName": "Product name",
+    "shoppingName": "Item name",
+    "storeName": "Store name",
+    "zoneName": "Aisle name",
+    "householdName": "Household name",
+    "setName": "Set name",
+    "recipeName": "Recipe name",
+    "ingredientName": "Ingredient name",
+    "unit": "Unit",
+    "note": "Note",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "nickname": "Nickname",
+    "user": "User",
+    "partner": "Your partner"
+  },
+  "errors": {
+    "ERR_UNKNOWN": "Something went wrong",
+    "ERR_NAME_REQUIRED": "{{label}} cannot be empty.",
+    "ERR_NAME_TOO_LONG": "{{label}} can be at most {{max}} characters.",
+    "ERR_UNIT_REQUIRED": "Unit cannot be empty.",
+    "ERR_UNIT_TOO_LONG": "Unit can be at most {{max}} characters.",
+    "ERR_QTY_POSITIVE": "Quantity must be greater than zero.",
+    "ERR_INVALID_CATEGORY": "Invalid product category.",
+    "ERR_DUPLICATE_FRIDGE": "\"{{name}}\" is already in the fridge – increase the quantity instead.",
+    "ERR_DUPLICATE_SHOPPING": "\"{{name}}\" is already on the shopping list.",
+    "ERR_DUPLICATE_SET": "A set with this name already exists.",
+    "ERR_DUPLICATE_RECIPE": "A recipe with this name already exists.",
+    "ERR_DUPLICATE_STORE": "A store with this name already exists.",
+    "ERR_DUPLICATE_ZONE": "An aisle with this name already exists.",
+    "ERR_DUPLICATE": "An item with this name already exists.",
+    "ERR_MAP_TOO_LARGE": "Map file is too large (max 5 MB).",
+    "ERR_MAP_BAD_TYPE": "Allowed map formats: PNG, JPEG, WebP, SVG.",
+    "ERR_SERVINGS_RANGE": "Servings must be between 1 and 50.",
+    "ERR_PREP_TIME_RANGE": "Prep time must be between 1 and 1440 minutes.",
+    "ERR_SHARE_INVALID": "Link is invalid or has expired.",
+    "ERR_RATE_LIMITED": "Too many failed attempts. Try again later.",
+    "ERR_NOT_AUTHENTICATED": "Not signed in.",
+    "ERR_PERMISSION_DENIED": "Not authorized.",
+    "ERR_NOT_FOUND": "Not found.",
+    "ERR_INVALID_REFERENCE": "Data is inconsistent. Refresh and try again.",
+    "ERR_INVALID_DATA": "Invalid data.",
+    "ERR_HOUSEHOLD_LIMIT": "You can belong to up to {{limit}} households. Leave one to join a new one.",
+    "ERR_SESSION_EXPIRED": "Session expired – sign in again.",
+    "ERR_EXPORT_FAILED": "Could not export data.",
+    "ERR_BACKUP_FAILED": "Could not create backup.",
+    "ERR_STORAGE_FAILED": "Could not save the file.",
+    "ERR_AI_FAILED": "AI didn't respond.",
+    "ERR_SPOONACULAR_FAILED": "Could not fetch recipes."
+  },
+  "userAgent": {
+    "unknownBrowser": "Unknown browser",
+    "unknownOs": "Unknown OS",
+    "browsers": {
+      "edge": "Edge",
+      "chrome": "Chrome",
+      "firefox": "Firefox",
+      "safari": "Safari",
+      "opera": "Opera"
+    },
+    "systems": {
+      "windows10": "Windows 10/11",
+      "windows": "Windows",
+      "macos": "macOS",
+      "android": "Android",
+      "ios": "iOS",
+      "linux": "Linux"
+    }
+  }
+}

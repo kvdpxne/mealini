@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {ArrowUpDown, SlidersHorizontal, X} from 'lucide-vue-next'
 import type {ExpiryFilter, FridgeSort, ProductCategoryFilter} from '@/composables/useFridgeItems'
 import {PRODUCT_CATEGORIES} from '@/lib/productCategories'
@@ -12,34 +13,35 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:search', value: string): void
-  (e: 'update:expiryFilter', value: ExpiryFilter): void
-  (e: 'update:productCategory', value: ProductCategoryFilter): void
-  (e: 'update:sort', value: FridgeSort): void
+  (e: 'update:search', v: string): void
+  (e: 'update:expiryFilter', v: ExpiryFilter): void
+  (e: 'update:productCategory', v: ProductCategoryFilter): void
+  (e: 'update:sort', v: FridgeSort): void
 }>()
 
+const {t} = useI18n()
 const filtersOpen = ref(false)
 
-const expiryOptions: { value: ExpiryFilter; label: string }[] = [
-  {value: 'all', label: 'Wszystkie'},
-  {value: 'expired', label: 'Przeterminowane'},
-  {value: 'expiring', label: 'Wkrótce'},
-  {value: 'fresh', label: 'Świeże'},
-  {value: 'no-date', label: 'Bez daty'},
-]
+const expiryOptions = computed<{ value: ExpiryFilter; label: string }[]>(() => [
+  {value: 'all', label: t('expiry.all')},
+  {value: 'expired', label: t('expiry.expired')},
+  {value: 'expiring', label: t('expiry.expiring')},
+  {value: 'fresh', label: t('expiry.fresh')},
+  {value: 'no-date', label: t('expiry.noDate')},
+])
 
-const categoryOptions: { value: ProductCategoryFilter; label: string }[] = [
-  {value: 'all', label: 'Wszystkie'},
-  ...PRODUCT_CATEGORIES,
-  {value: 'uncategorized', label: 'Bez kategorii'},
-]
+const categoryOptions = computed<{ value: ProductCategoryFilter; label: string }[]>(() => [
+  {value: 'all', label: t('common.all')},
+  ...PRODUCT_CATEGORIES.map(c => ({value: c.value, label: t(`categories.${c.value}`)})),
+  {value: 'uncategorized', label: t('common.uncategorized')},
+])
 
-const sortOptions: { value: FridgeSort; label: string }[] = [
-  {value: 'name-asc', label: 'A–Z'},
-  {value: 'name-desc', label: 'Z–A'},
-  {value: 'created-desc', label: 'Od najnowszych'},
-  {value: 'created-asc', label: 'Od najstarszych'},
-]
+const sortOptions = computed<{ value: FridgeSort; label: string }[]>(() => [
+  {value: 'name-asc', label: t('sort.nameAsc')},
+  {value: 'name-desc', label: t('sort.nameDesc')},
+  {value: 'created-desc', label: t('sort.createdDesc')},
+  {value: 'created-asc', label: t('sort.createdAsc')},
+])
 
 const activeFilterCount = computed(() => {
   let n = 0
@@ -56,13 +58,13 @@ function clearFilters() {
 
 <template>
   <div class="fridge-filters">
-    <h3 class="filters-heading">Znajdź i filtruj</h3>
+    <h3 class="filters-heading">{{ t('fridge.filters.heading') }}</h3>
 
     <div class="toolbar">
       <input
         :value="search"
         type="search"
-        placeholder="Szukaj produktu…"
+        :placeholder="t('fridge.filters.search')"
         class="search"
         @input="emit('update:search', ($event.target as HTMLInputElement).value)"
       />
@@ -74,11 +76,10 @@ function clearFilters() {
         @click="filtersOpen = !filtersOpen"
       >
         <SlidersHorizontal :size="14"/>
-        <span>Filtry</span>
+        <span>{{ t('fridge.filters.filtersButton') }}</span>
         <span v-if="activeFilterCount > 0" class="badge">{{ activeFilterCount }}</span>
       </button>
-
-      <label class="sort-wrap" title="Sortuj">
+      <label class="sort-wrap" :title="t('common.sort')">
         <ArrowUpDown :size="14" class="sort-icon"/>
         <select
           class="sort-select"
@@ -93,7 +94,7 @@ function clearFilters() {
     <Transition name="expand">
       <div v-if="filtersOpen" class="filters-panel">
         <div class="filter-row">
-          <span class="filter-label">Kategoria:</span>
+          <span class="filter-label">{{ t('fridge.filters.categoryLabel') }}</span>
           <div class="chips">
             <button
               v-for="c in categoryOptions"
@@ -101,14 +102,13 @@ function clearFilters() {
               class="chip"
               :class="{ active: productCategory === c.value }"
               @click="emit('update:productCategory', c.value)"
-            >
-              {{ c.label }}
+            >{{ c.label }}
             </button>
           </div>
         </div>
 
         <div class="filter-row">
-          <span class="filter-label">Ważność:</span>
+          <span class="filter-label">{{ t('fridge.filters.expiryLabel') }}</span>
           <div class="chips">
             <button
               v-for="f in expiryOptions"
@@ -116,8 +116,7 @@ function clearFilters() {
               class="chip"
               :class="{ active: expiryFilter === f.value }"
               @click="emit('update:expiryFilter', f.value)"
-            >
-              {{ f.label }}
+            >{{ f.label }}
             </button>
           </div>
         </div>
@@ -125,7 +124,7 @@ function clearFilters() {
         <div v-if="activeFilterCount > 0" class="clear-row">
           <button class="clear-btn" @click="clearFilters">
             <X :size="12"/>
-            <span>Wyczyść filtry</span>
+            <span>{{ t('fridge.filters.clear') }}</span>
           </button>
         </div>
       </div>

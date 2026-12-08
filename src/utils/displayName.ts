@@ -5,17 +5,17 @@ export interface NameableUser {
   last_name?: string | null
 }
 
-/**
- * Nazwa do wyświetlania w UI (listy członków, nagłówek, powitania).
- * Priorytet: nickname → email → generyczny fallback.
- */
-export function displayName(user: NameableUser | null | undefined): string {
-  if (!user) return 'Użytkownik'
+type TFunc = (key: string) => string
+
+const defaultT: TFunc = (key) => (key === 'common.user' ? 'Użytkownik' : key)
+
+export function displayName(user: NameableUser | null | undefined, t: TFunc = defaultT): string {
+  if (!user) return t('common.user')
   const nick = user.nickname?.trim()
   if (nick) return nick
   const email = user.email?.trim()
   if (email) return email
-  return 'Użytkownik'
+  return t('common.user');
 }
 
 /**

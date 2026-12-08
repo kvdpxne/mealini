@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {ArrowDown, ArrowUp, Check, Pencil, Plus, Trash2, X} from 'lucide-vue-next'
 import type {StoreZone} from '@/types/database.types'
 import {LIMITS} from '@/lib/validation'
@@ -11,7 +12,7 @@ const emit = defineEmits<{
   (e: 'delete', id: string): void
   (e: 'move', id: string, direction: -1 | 1): void
 }>()
-
+const {t} = useI18n()
 const newName = ref('')
 const editingId = ref<string | null>(null)
 const editingName = ref('')
@@ -24,7 +25,7 @@ function handleAdd() {
 }
 
 function startRename(zone: StoreZone) {
-  editingId.value = zone.id
+  editingId.value = zone.id;
   editingName.value = zone.name
 }
 
@@ -46,46 +47,44 @@ function cancelRename() {
       <li v-for="(zone, i) in props.zones" :key="zone.id">
         <span class="order">{{ i + 1 }}</span>
         <template v-if="editingId === zone.id">
-          <input
-            v-model="editingName"
-            class="rename-input"
-            :maxlength="LIMITS.storeZoneName"
-            autofocus
-            @keyup.enter="commitRename"
-            @keyup.esc="cancelRename"
-          />
-          <button class="icon-btn" title="Zapisz" @click="commitRename">
+          <input v-model="editingName" class="rename-input" :maxlength="LIMITS.storeZoneName" autofocus
+                 @keyup.enter="commitRename" @keyup.esc="cancelRename"/>
+          <button class="icon-btn" :title="t('stores.zoneEditor.save')" @click="commitRename">
             <Check :size="14"/>
           </button>
-          <button class="icon-btn" title="Anuluj" @click="cancelRename">
+          <button class="icon-btn" :title="t('stores.zoneEditor.cancel')" @click="cancelRename">
             <X :size="14"/>
           </button>
         </template>
         <template v-else>
           <span class="name">{{ zone.name }}</span>
-          <button class="icon-btn" title="Zmień nazwę" :disabled="disabled" @click="startRename(zone)">
+          <button class="icon-btn" :title="t('stores.zoneEditor.renameTitle')" :disabled="disabled"
+                  @click="startRename(zone)">
             <Pencil :size="14"/>
           </button>
-          <button class="icon-btn" title="W górę" :disabled="disabled || i === 0" @click="emit('move', zone.id, -1)">
+          <button class="icon-btn" :title="t('stores.zoneEditor.moveUp')" :disabled="disabled || i === 0"
+                  @click="emit('move', zone.id, -1)">
             <ArrowUp :size="14"/>
           </button>
-          <button class="icon-btn" title="W dół" :disabled="disabled || i === props.zones.length - 1"
-                  @click="emit('move', zone.id, 1)">
+          <button class="icon-btn" :title="t('stores.zoneEditor.moveDown')"
+                  :disabled="disabled || i === props.zones.length - 1" @click="emit('move', zone.id, 1)">
             <ArrowDown :size="14"/>
           </button>
-          <button class="icon-btn danger" title="Usuń" :disabled="disabled" @click="emit('delete', zone.id)">
+          <button class="icon-btn danger" :title="t('stores.card.delete')" :disabled="disabled"
+                  @click="emit('delete', zone.id)">
             <Trash2 :size="14"/>
           </button>
         </template>
       </li>
-      <li v-if="props.zones.length === 0" class="empty">Brak stref. Dodaj pierwszą poniżej.</li>
+      <li v-if="props.zones.length === 0" class="empty">{{ t('stores.zoneEditor.empty') }}</li>
     </ul>
 
     <form class="add-form" @submit.prevent="handleAdd">
-      <input v-model="newName" type="text" :maxlength="LIMITS.storeZoneName" placeholder="np. Pieczywo" :disabled="disabled"/>
+      <input v-model="newName" type="text" :maxlength="LIMITS.storeZoneName"
+             :placeholder="t('stores.zoneEditor.addPlaceholder')" :disabled="disabled"/>
       <button type="submit" :disabled="disabled || !newName.trim()">
         <Plus :size="14"/>
-        <span>Dodaj strefę</span>
+        <span>{{ t('stores.zoneEditor.addButton') }}</span>
       </button>
     </form>
   </div>

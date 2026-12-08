@@ -1,12 +1,13 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {PackagePlus, Trash2} from 'lucide-vue-next'
 import type {ShoppingListItem} from '@/types/database.types'
 import InlineEdit from '@/components/shared/InlineEdit.vue'
+import ItemPhoto from '@/components/shared/ItemPhoto.vue'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
-import {formatQuantityParts} from '@/lib/quantity'
+import {useFormatters} from '@/lib/formatters'
 import {displayStepForUnit} from '@/lib/units'
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
-import ItemPhoto from '@/components/shared/ItemPhoto.vue'
 
 withDefaults(defineProps<{
   items: ShoppingListItem[]
@@ -27,6 +28,9 @@ const emit = defineEmits<{
   (e: 'update-note', id: string, note: string | null): void
   (e: 'update-image', id: string, path: string | null): void
 }>()
+
+const {t} = useI18n()
+const {formatQuantityParts} = useFormatters()
 
 function displayQty(item: ShoppingListItem) {
   return formatQuantityParts(item.quantity, item.unit)
@@ -61,7 +65,6 @@ function handleImageUpdate(id: string, newValue: string | null) {
           @change="emit('toggle', item.id)"
         />
       </label>
-
       <ItemPhoto
         :image-path="item.image_path"
         item-type="shopping"
@@ -103,7 +106,7 @@ function handleImageUpdate(id: string, newValue: string | null) {
             type="text"
             :maxlength="LIMITS.note"
             variant="note"
-            placeholder="Dodaj notatkę"
+            :placeholder="t('shopping.item.addNote')"
             allow-empty
             @update="handleNoteUpdate(item.id, $event as string)"
           />
@@ -112,10 +115,14 @@ function handleImageUpdate(id: string, newValue: string | null) {
       </div>
 
       <div class="actions">
-        <button class="move" title="Przenieś do lodówki" :disabled="disabled" @click="emit('move-to-fridge', item.id)">
+        <button
+          class="move"
+          :title="t('shopping.item.moveToFridge')"
+          :disabled="disabled"
+          @click="emit('move-to-fridge', item.id)">
           <PackagePlus :size="18"/>
         </button>
-        <button title="Usuń" :disabled="disabled" @click="emit('delete', item.id)">
+        <button :title="t('shopping.item.delete')" :disabled="disabled" @click="emit('delete', item.id)">
           <Trash2 :size="18"/>
         </button>
       </div>

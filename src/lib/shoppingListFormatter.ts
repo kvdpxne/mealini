@@ -1,5 +1,10 @@
 import type {ShoppingListItem, StoreZone} from '@/types/database.types'
-import {formatQuantity} from '@/lib/quantity'
+
+export interface FormatterDeps {
+  t: (key: string, named?: Record<string, unknown>) => string
+  formatQuantity: (qty: number, unit: string) => string
+  formatDate?: (date: Date) => string
+}
 
 export interface FormatOptions {
   /** Nazwa sklepu, jeśli wybrany (dla nagłówka). */
@@ -15,22 +20,22 @@ export interface FormatOptions {
 export function formatShoppingList(
   toBuy: ShoppingListItem[],
   bought: ShoppingListItem[],
+  deps: FormatterDeps,
   opts: FormatOptions = {},
 ): string {
+  const {t, formatQuantity} = deps
   const lines: string[] = []
-  const date = new Date().toLocaleDateString('pl-PL', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  })
+  const date = deps.formatDate
+    ? deps.formatDate(new Date())
+    : new Date().toLocaleDateString()
 
-  lines.push('🛒 Lista zakupów — Mealini')
-  if (opts.storeName) lines.push(`Sklep: ${opts.storeName}`)
-  lines.push(`Data: ${date}`)
+  lines.push(t('listFormatter.header'))
+  if (opts.storeName) lines.push(t('listFormatter.store', {name: opts.storeName}))
+  lines.push(t('listFormatter.date', {date}))
   lines.push('')
 
   if (toBuy.length === 0 && (!opts.includeBought || bought.length === 0)) {
-    lines.push('(lista jest pusta)')
+    lines.push(t('listFormatter.empty'))
     return lines.join('\n')
   }
 
@@ -56,33 +61,37 @@ export function formatShoppingList(
       const items = byZone.get(zone.id)
       if (!items || items.length === 0) continue
       lines.push(`📍 ${zone.name}`)
-      for (const item of items) lines.push(formatItemLine(item))
+      for (const item of items) lines.push(formatItemLine(item, formatQuantity))
       lines.push('')
     }
 
     if (unassigned.length > 0) {
-      lines.push('📍 Bez przypisania')
-      for (const item of unassigned) lines.push(formatItemLine(item))
+      lines.push(`📍 ${t('listFormatter.unassigned')}`)
+      for (const item of unassigned) lines.push(formatItemLine(item, formatQuantity))
       lines.push('')
     }
   } else {
-    lines.push(`Do kupienia (${toBuy.length}):`)
-    for (const item of toBuy) lines.push(formatItemLine(item))
+    lines.push(t('listFormatter.toBuy', {n: toBuy.length}))
+    for (const item of toBuy) lines.push(formatItemLine(item, formatQuantity))
     lines.push('')
   }
 
   if (opts.includeBought && bought.length > 0) {
-    lines.push(`Kupione (${bought.length}):`)
-    for (const item of bought) lines.push(`✓ ${formatItemLine(item, false)}`)
+    lines.push(t('listFormatter.bought', {n: bought.length}))
+    for (const item of bought) lines.push(`✓ ${formatItemLine(item, formatQuantity, false)}`)
     lines.push('')
   }
 
   lines.push('—')
-  lines.push('Wygenerowano w Mealini')
+  lines.push(t('listFormatter.footer'))
   return lines.join('\n').trim()
 }
 
-function formatItemLine(item: ShoppingListItem, withBox = true): string {
+function formatItemLine(
+  item: ShoppingListItem,
+  formatQuantity: (qty: number, unit: string) => string,
+  withBox = true,
+): string {
   const prefix = withBox ? '☐ ' : ''
   const qty = formatQuantity(item.quantity, item.unit)
   const note = item.note ? `  (${item.note})` : ''

@@ -1,14 +1,24 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {ArrowLeft} from 'lucide-vue-next'
 import {useRecipeForm} from '@/composables/useRecipeForm'
 import RecipeIngredientsEditor from '@/components/recipes/RecipeIngredientsEditor.vue'
 import {LIMITS} from '@/lib/validation'
 
+const {t} = useI18n()
 const {
   isEdit,
-  name, description, instructions, servings, prepTime, ingredients,
+  name,
+  description,
+  instructions,
+  servings,
+  prepTime,
+  ingredients,
   saving,
-  addIngredient, removeIngredient, handleSubmit, goBack,
+  addIngredient,
+  removeIngredient,
+  handleSubmit,
+  goBack
 } = useRecipeForm()
 
 function updateIngredient(key: number, field: 'name' | 'quantity' | 'unit', value: string | number) {
@@ -24,66 +34,56 @@ function updateIngredient(key: number, field: 'name' | 'quantity' | 'unit', valu
   <div class="recipe-form">
     <button class="back" @click="goBack">
       <ArrowLeft :size="16"/>
-      <span>Wróć</span>
+      <span>{{ t('recipes.form.back') }}</span>
     </button>
-
-    <h1>{{ isEdit ? 'Edytuj przepis' : 'Nowy przepis' }}</h1>
-
+    <h1>{{ isEdit ? t('recipes.form.editTitle') : t('recipes.form.createTitle') }}</h1>
     <form @submit.prevent="handleSubmit">
       <section class="card">
-        <h2>Podstawowe</h2>
+        <h2>{{ t('recipes.form.sectionBasic') }}</h2>
         <label>
-          Nazwa
+          {{ t('recipes.form.nameLabel') }}
           <input v-model="name" type="text" required :maxlength="LIMITS.recipeName"/>
         </label>
         <label>
-          Opis
-          <textarea
-            v-model="description"
-            rows="2"
-            :maxlength="LIMITS.recipeDescription"
-            placeholder="Krótki opis, np. Szybkie danie na kolację"
-          />
+          {{ t('recipes.form.descriptionLabel') }}
+          <textarea v-model="description" rows="2" :maxlength="LIMITS.recipeDescription"
+                    :placeholder="t('recipes.form.descriptionPlaceholder')"/>
         </label>
         <div class="row">
           <label>
-            Porcje
-            <input v-model.number="servings" type="number" min="1" max="50" placeholder="np. 4"/>
+            {{ t('recipes.form.servingsLabel') }}
+            <input v-model.number="servings" type="number" min="1" max="50"
+                   :placeholder="t('recipes.form.servingsPlaceholder')"/>
           </label>
           <label>
-            Czas przygotowania (min)
-            <input v-model.number="prepTime" type="number" min="1" max="1440" placeholder="np. 30"/>
+            {{ t('recipes.form.prepTimeLabel') }}
+            <input v-model.number="prepTime" type="number" min="1" max="1440"
+                   :placeholder="t('recipes.form.prepTimePlaceholder')"/>
           </label>
         </div>
       </section>
 
       <section class="card">
-        <h2>Składniki</h2>
-        <RecipeIngredientsEditor
-          :rows="ingredients"
-          @add="addIngredient"
-          @remove="removeIngredient"
-          @update="updateIngredient"
-        />
+        <h2>{{ t('recipes.form.sectionIngredients') }}</h2>
+        <RecipeIngredientsEditor :rows="ingredients" @add="addIngredient" @remove="removeIngredient"
+                                 @update="updateIngredient"/>
       </section>
 
       <section class="card">
-        <h2>Instrukcje</h2>
+        <h2>{{ t('recipes.form.sectionInstructions') }}</h2>
         <label>
-          Krok po kroku
-          <textarea
-            v-model="instructions"
-            rows="8"
-            :maxlength="LIMITS.recipeInstructions"
-            placeholder="1. Zagotuj wodę...&#10;2. Wrzuć makaron...&#10;3. ..."
-          />
+          {{ t('recipes.form.instructionsLabel') }}
+          <textarea v-model="instructions" rows="8" :maxlength="LIMITS.recipeInstructions"
+                    :placeholder="t('recipes.form.instructionsPlaceholder')"/>
         </label>
       </section>
 
       <div class="actions">
-        <button type="button" class="secondary" @click="goBack">Anuluj</button>
+        <button type="button" class="secondary" @click="goBack">{{ t('recipes.form.cancel') }}</button>
         <button type="submit" class="primary" :disabled="saving">
-          {{ saving ? 'Zapisywanie...' : isEdit ? 'Zapisz zmiany' : 'Utwórz przepis' }}
+          {{
+            saving ? t('recipes.form.saving') : isEdit ? t('recipes.form.submitEdit') : t('recipes.form.submitCreate')
+          }}
         </button>
       </div>
     </form>

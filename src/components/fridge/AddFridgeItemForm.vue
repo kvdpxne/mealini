@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useFridgeStore} from '@/stores/fridge.store'
 import {useAuthStore} from '@/stores/auth.store'
 import {useUserPreferences} from '@/composables/useUserPreferences'
@@ -7,6 +8,8 @@ import {PRODUCT_CATEGORIES} from '@/lib/productCategories'
 import {UNITS} from '@/lib/units'
 import {LIMITS, NAME_MAX_LENGTH} from '@/lib/validation'
 
+const emit = defineEmits<{ (e: 'added'): void }>()
+const {t} = useI18n()
 const fridgeStore = useFridgeStore()
 const authStore = useAuthStore()
 const {preferences} = useUserPreferences()
@@ -19,7 +22,6 @@ const expiryDate = ref('')
 const note = ref('')
 const submitting = ref(false)
 const localError = ref<string | null>(null)
-const emit = defineEmits<{ (e: 'added'): void }>()
 
 async function handleSubmit() {
   if (!authStore.householdId || !name.value.trim()) return
@@ -35,7 +37,7 @@ async function handleSubmit() {
       expiry_date: expiryDate.value || null,
       note: note.value.trim() || null,
     })
-    emit('added');
+    emit('added')
     if (preferences.value.clearInputAfterAdd) {
       name.value = ''
       category.value = ''
@@ -45,7 +47,7 @@ async function handleSubmit() {
       note.value = ''
     }
   } catch (e) {
-    localError.value = e instanceof Error ? e.message : 'Błąd dodawania'
+    localError.value = e instanceof Error ? e.message : t('fridge.form.error')
   } finally {
     submitting.value = false
   }
@@ -54,31 +56,22 @@ async function handleSubmit() {
 
 <template>
   <form class="add-form" @submit.prevent="handleSubmit">
-    <input
-      v-model="name"
-      type="text"
-      placeholder="Nazwa produktu"
-      required
-      :maxlength="NAME_MAX_LENGTH"
-    />
-    <select v-model="category" title="Kategoria">
-      <option value="">Bez kategorii</option>
-      <option v-for="c in PRODUCT_CATEGORIES" :key="c.value" :value="c.value">{{ c.label }}</option>
+    <input v-model="name" type="text" :placeholder="t('fridge.form.namePlaceholder')" required
+           :maxlength="NAME_MAX_LENGTH"/>
+    <select v-model="category" :title="t('common.category')">
+      <option value="">{{ t('common.uncategorized') }}</option>
+      <option v-for="c in PRODUCT_CATEGORIES" :key="c.value" :value="c.value">{{ t(`categories.${c.value}`) }}</option>
     </select>
-    <input v-model.number="quantity" type="number" min="0.01" step="0.01" placeholder="Ilość"/>
+    <input v-model.number="quantity" type="number" min="0.01" step="0.01"
+           :placeholder="t('fridge.form.quantityPlaceholder')"/>
     <select v-model="unit">
       <option v-for="u in UNITS" :key="u" :value="u">{{ u }}</option>
     </select>
-    <input v-model="expiryDate" type="date" title="Data ważności (opcjonalnie)"/>
-    <input
-      v-model="note"
-      type="text"
-      :maxlength="LIMITS.note"
-      placeholder="Notatka (opcjonalnie)"
-      class="add-form__note"
-    />
+    <input v-model="expiryDate" type="date" :title="t('fridge.form.expiryTitle')"/>
+    <input v-model="note" type="text" :maxlength="LIMITS.note" :placeholder="t('fridge.form.notePlaceholder')"
+           class="add-form__note"/>
     <button type="submit" :disabled="submitting">
-      {{ submitting ? 'Dodawanie...' : 'Dodaj do lodówki' }}
+      {{ submitting ? t('fridge.form.submitting') : t('fridge.form.submit') }}
     </button>
     <p v-if="localError" class="error">{{ localError }}</p>
   </form>

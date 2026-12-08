@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {onMounted} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {useAuthStore} from '@/stores/auth.store'
 import {useHouseholdStore} from '@/stores/household.store'
@@ -10,6 +11,7 @@ import HouseholdDangerSection from '@/components/household/HouseholdDangerSectio
 import ErrorBanner from '@/components/shared/ErrorBanner.vue'
 import SkeletonList from '@/components/shared/SkeletonList.vue'
 
+const {t} = useI18n()
 const authStore = useAuthStore()
 const householdStore = useHouseholdStore()
 const {loading, error} = storeToRefs(householdStore)
@@ -26,8 +28,8 @@ onMounted(() => {
 <template>
   <div class="settings-page">
     <header class="page-head">
-      <h1>Gospodarstwo domowe</h1>
-      <p class="sub">Zarządzaj nazwą, kodem zaproszenia i członkami.</p>
+      <h1>{{ t('household.title') }}</h1>
+      <p class="sub">{{ t('household.subtitle') }}</p>
     </header>
 
     <ErrorBanner v-if="error" :message="error" @dismiss="householdStore.error = null"/>

@@ -1,4 +1,5 @@
 import {computed, onMounted, ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {storeToRefs} from 'pinia'
 import {useShoppingStore} from '@/stores/shopping.store'
 import {useAuthStore} from '@/stores/auth.store'
@@ -8,6 +9,7 @@ import {useProductLocationsStore} from '@/stores/productLocations.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {useRealtimeSubscription} from '@/composables/useRealtimeSubscription'
+import {useRealtimePartnerToast} from '@/composables/useRealtimePartnerToast'
 import {type ShoppingSort, useShoppingItems} from '@/composables/useShoppingItems'
 import {useShoppingLocationGroups} from '@/composables/useShoppingLocationGroups'
 import {useSelectedStore} from '@/composables/useSelectedStore'
@@ -19,6 +21,7 @@ import type {ShoppingListItem} from '@/types/database.types'
 import {usePagination} from '@/composables/usePagination'
 
 export function useShoppingView() {
+  const {t} = useI18n()
   const shoppingStore = useShoppingStore()
   const storesStore = useStoresStore()
   const zonesStore = useStoreZonesStore()
@@ -117,8 +120,7 @@ export function useShoppingView() {
         newNote.value.trim() || null,
       )
       return true as const
-    }, {success: 'Dodano do listy'})
-    toBuyPagination.reset()
+    }, {success: t('shopping.toasts.added')})
     if (result && preferences.value.clearInputAfterAdd) {
       newItem.value = ''
       newQuantity.value = 1
@@ -132,7 +134,7 @@ export function useShoppingView() {
     await run(async () => {
       await shoppingStore.addItem(authStore.householdId!, name)
       return true as const
-    }, {success: `Dodano: ${name}`})
+    }, {success: t('shopping.toasts.addedQuick', {name})})
     toBuyPagination.reset()
   }
 
@@ -172,7 +174,7 @@ export function useShoppingView() {
   }
 
   async function handleDelete(id: string) {
-    const ok = await confirm.ask('Usunąć tę pozycję?', 'Usuń pozycję')
+    const ok = await confirm.ask(t('confirm.deleteShoppingItem.message'), t('confirm.deleteShoppingItem.title'))
     if (!ok) return
 
     const deleted = await run(async () => {
@@ -181,11 +183,11 @@ export function useShoppingView() {
     if (!deleted) return
 
     toast.showWithAction(
-      `Usunięto: ${deleted.name}`,
+      `${t('shopping.item.delete')}: ${deleted.name}`,
       'info',
       {
-        label: 'Cofnij',
-        handler: () => handleUndoDelete(deleted),
+        label: t('common.undo'),
+        handler: () => handleUndoDelete(deleted)
       },
       5000,
     )
@@ -193,35 +195,41 @@ export function useShoppingView() {
 
   async function handleUndoDelete(item: ShoppingListItem) {
     await run(async () => {
-      await shoppingStore.restoreItem(item)
+      await shoppingStore.restoreItem(item);
       return true as const
-    }, {success: 'Przywrócono pozycję'})
+    }, {success: t('shopping.toasts.restored')})
   }
 
   async function handleClear() {
-    if (!authStore.householdId) return
-    const ok = await confirm.ask('Usunąć wszystkie kupione pozycje?', 'Wyczyść listę')
-    if (!ok) return
+    if (!authStore.householdId) {
+      return
+    }
+    const ok = await confirm.ask(
+      t('confirm.clearBought.message'),
+      t('confirm.clearBought.title')
+    )
+    if (!ok) {
+      return
+    }
     await run(async () => {
-      await shoppingStore.clearBought(authStore.householdId!)
+      await shoppingStore.clearBought(authStore.householdId!);
       return true as const
-    })
+    }, {success: t('shopping.toasts.clearedBought')})
   }
 
   async function handleMoveToFridge(id: string) {
     await run(async () => {
-      await shoppingStore.moveToFridge(id)
+      await shoppingStore.moveToFridge(id);
       return true as const
-    }, {success: 'Przeniesiono do lodówki'})
+    }, {success: t('shopping.toasts.movedToFridge')})
   }
 
   async function handleMoveAllBought() {
     if (!authStore.householdId) return
     await runMoveAll(async () => {
-      const count = await shoppingStore.moveAllBoughtToFridge(authStore.householdId!)
-      return count
+      return await shoppingStore.moveAllBoughtToFridge(authStore.householdId!)
     }, {
-      success: n => `Przeniesiono ${n} ${n === 1 ? 'produkt' : 'produktów'} do lodówki`,
+      success: n => t('shopping.toasts.movedBulk', {n}),
     })
   }
 
@@ -253,7 +261,13 @@ export function useShoppingView() {
   onMounted(async () => {
     if (isOnline.value) await initialFetch()
   })
-  useRealtimeSubscription('shopping_list_items', realtimeRefresh)
+
+  useRealtimePartnerToast<ShoppingListItem>(
+    'shopping_list_items',
+    (actor, name) => t('shopping.toasts.partnerAdded', {actor, name}),
+    {onChange: realtimeRefresh},
+  )
+
   useRealtimeSubscription('product_locations', () => {
     if (activeStoreId.value) locationsStore.fetchLocations(activeStoreId.value)
   })
@@ -265,7 +279,7 @@ export function useShoppingView() {
     search, sort, newItem, newQuantity, newUnit, newNote,
     toBuy, toBuyPagination, bought, isSearchActive,
     activeStoreId, activeStore, routeSortEnabled, useGroupedView, showBoughtSection,
-    groups, zoneIdFor,
+    groups, zoneIdFor, realtimeRefresh,
     selectStore, handleToggleRouteSort,
     handleAdd, handleQuickAdd, handleToggle,
     handleUpdateName, handleUpdateQuantity, handleUpdateNote, handleUpdateImage,

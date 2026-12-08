@@ -1,27 +1,25 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import {useUserPreferences} from '@/composables/useUserPreferences'
 import ToggleSwitch from '@/components/shared/ToggleSwitch.vue'
 
+const {t} = useI18n()
 const {preferences, set} = useUserPreferences()
 </script>
 
 <template>
   <section class="card">
-    <h2>Preferencje</h2>
+    <h2>{{ t('account.preferences.heading') }}</h2>
     <div class="pref-row">
       <div class="pref-info">
-        <div class="pref-label">Czyść pole po dodaniu</div>
-        <p class="pref-hint">
-          Po dodaniu produktu do lodówki lub listy zakupów pole formularza
-          zostanie automatycznie wyczyszczone, żeby ułatwić szybkie dodawanie
-          kolejnych pozycji. Wyłącz, jeśli chcesz zachować wpisaną treść.
-        </p>
+        <div class="pref-label">{{ t('account.preferences.clearInputLabel') }}</div>
+        <p class="pref-hint">{{ t('account.preferences.clearInputHint') }}</p>
       </div>
       <ToggleSwitch
         :model-value="preferences.clearInputAfterAdd"
         @update:model-value="set('clearInputAfterAdd', $event)"
       >
-        {{ preferences.clearInputAfterAdd ? 'Włączone' : 'Wyłączone' }}
+        {{ preferences.clearInputAfterAdd ? t('account.preferences.on') : t('account.preferences.off') }}
       </ToggleSwitch>
     </div>
   </section>

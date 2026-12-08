@@ -1,10 +1,12 @@
 import {ref} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {useAuthStore} from '@/stores/auth.store'
 import {useConfirmStore} from '@/stores/confirm.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import {type ActiveShare, shoppingShareService} from '@/services/shopping-share.service'
 
 export function useShareListModal() {
+  const {t} = useI18n()
   const authStore = useAuthStore()
   const confirm = useConfirmStore()
   const {run} = useAsyncAction()
@@ -28,7 +30,7 @@ export function useShareListModal() {
     generating.value = true
     const token = await run(async () => {
       return await shoppingShareService.create(authStore.householdId!, ttlHours.value)
-    }, {success: 'Link utworzony'})
+    }, {success: t('shareList.toasts.created')})
     generating.value = false
     if (!token) return
     generatedUrl.value = `${window.location.origin}/share/${token}`
@@ -37,14 +39,14 @@ export function useShareListModal() {
 
   async function revoke(shareId: string, prefix: string) {
     const ok = await confirm.ask(
-      `Unieważnić link ${prefix}…? Odbiorca nie będzie mógł już z niego skorzystać.`,
-      'Unieważnij link',
+      t('shareList.confirm.revokeMessage', {prefix}),
+      t('shareList.confirm.revokeTitle'),
     )
     if (!ok) return
     await run(async () => {
-      await shoppingShareService.revoke(shareId)
+      await shoppingShareService.revoke(shareId);
       return true as const
-    }, {success: 'Link unieważniony'})
+    }, {success: t('shareList.toasts.revoked')})
     await loadActive()
   }
 

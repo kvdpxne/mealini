@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import {ref} from 'vue'
-import {useRouter} from 'vue-router'
+import {RouterLink, useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 import {useAuthStore} from '@/stores/auth.store'
-import GoogleButton from '@/components/auth/GoogleButton.vue'
+import GoogleButton from './GoogleButton.vue'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const {t} = useI18n()
 const email = ref('')
 const password = ref('')
 const localError = ref<string | null>(null)
@@ -16,31 +18,32 @@ async function handleSubmit() {
     await authStore.signIn(email.value, password.value)
     await router.push('/')
   } catch (e) {
-    localError.value = e instanceof Error ? e.message : 'Błąd logowania'
+    localError.value = e instanceof Error ? e.message : t('errors.generic')
   }
 }
 </script>
 
 <template>
-  <GoogleButton/>
-  <div class="divider">
-    <span>lub</span>
-  </div>
   <form class="auth-form" @submit.prevent="handleSubmit">
-    <h2>Zaloguj się</h2>
+    <GoogleButton/>
+    <div class="divider"><span>{{ t('auth.oauth.or') }}</span></div>
+
+    <h2>{{ t('auth.login.title') }}</h2>
     <label>
-      Email
-      <input v-model="email" type="email" required autocomplete="email" autofocus/>
+      {{ t('auth.login.email') }}
+      <input v-model="email" type="email" required autocomplete="email"/>
     </label>
     <label>
-      Hasło
+      {{ t('auth.login.password') }}
       <input v-model="password" type="password" required autocomplete="current-password"/>
     </label>
     <p v-if="localError" class="error">{{ localError }}</p>
     <button type="submit" :disabled="authStore.loading">
-      {{ authStore.loading ? 'Logowanie...' : 'Zaloguj' }}
+      {{ authStore.loading ? t('auth.login.submitting') : t('auth.login.submit') }}
     </button>
-    <RouterLink to="/forgot-password" class="forgot">Nie pamiętam hasła</RouterLink>
+    <RouterLink to="/forgot-password" class="forgot">
+      {{ t('auth.login.forgotPassword') }}
+    </RouterLink>
   </form>
 </template>
 

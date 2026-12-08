@@ -1,18 +1,20 @@
 <script setup lang="ts">
 import {ref, watch} from 'vue'
+import {useI18n} from 'vue-i18n'
 import {Plus, Trash2, X} from 'lucide-vue-next'
 import {storeToRefs} from 'pinia'
 import {useShoppingSetsStore} from '@/stores/shoppingSets.store'
 import {useAsyncAction} from '@/composables/useAsyncAction'
 import InlineEdit from '@/components/shared/InlineEdit.vue'
-import {formatQuantityParts} from '@/lib/quantity'
+import {useFormatters} from '@/lib/formatters'
 import {displayStepForUnit, UNITS} from '@/lib/units'
 import {NAME_MAX_LENGTH} from '@/lib/validation'
 import type {ShoppingSet, ShoppingSetItem} from '@/types/database.types'
 
 const props = defineProps<{ visible: boolean; set: ShoppingSet | null }>()
 const emit = defineEmits<{ (e: 'close'): void }>()
-
+const {t} = useI18n()
+const {formatQuantityParts} = useFormatters()
 const setsStore = useShoppingSetsStore()
 const {itemsBySetId} = storeToRefs(setsStore)
 const {run} = useAsyncAction()
@@ -30,7 +32,7 @@ watch(
       newQty.value = 1
       newUnit.value = 'szt'
     }
-  },
+  }
 )
 
 const items = () => (props.set ? itemsBySetId.value[props.set.id] ?? [] : [])
@@ -43,16 +45,12 @@ async function handleAdd() {
   if (!props.set || !newName.value.trim()) return
   const setId = props.set.id
   const result = await run(async () => {
-    await setsStore.addItem(setId, {
-      name: newName.value,
-      quantity: newQty.value,
-      unit: newUnit.value,
-    })
+    await setsStore.addItem(setId, {name: newName.value, quantity: newQty.value, unit: newUnit.value})
     return true as const
-  }, { success: 'Pozycja dodana' })
+  })
   if (result) {
-    newName.value = ''
-    newQty.value = 1
+    newName.value = '';
+    newQty.value = 1;
     newUnit.value = 'szt'
   }
 }
@@ -61,7 +59,7 @@ async function handleUpdateName(item: ShoppingSetItem, name: string) {
   if (!props.set) return
   const setId = props.set.id
   await run(async () => {
-    await setsStore.updateItem(setId, item.id, { name })
+    await setsStore.updateItem(setId, item.id, {name});
     return true as const
   })
 }
@@ -71,10 +69,7 @@ async function handleUpdateQty(item: ShoppingSetItem, newValue: number) {
   const setId = props.set.id
   const parts = displayQty(item)
   await run(async () => {
-    await setsStore.updateItem(setId, item.id, {
-      quantity: newValue,
-      unit: parts.unit,
-    })
+    await setsStore.updateItem(setId, item.id, {quantity: newValue, unit: parts.unit});
     return true as const
   })
 }
@@ -83,7 +78,7 @@ async function handleDelete(item: ShoppingSetItem) {
   if (!props.set) return
   const setId = props.set.id
   await run(async () => {
-    await setsStore.deleteItem(setId, item.id)
+    await setsStore.deleteItem(setId, item.id);
     return true as const
   })
 }
@@ -95,20 +90,15 @@ async function handleDelete(item: ShoppingSetItem) {
       <div class="dialog">
         <header class="dialog-head">
           <h3>{{ set.name }}</h3>
-          <button class="icon-btn" @click="emit('close')">
+          <button class="icon-btn" :title="t('sets.editModal.close')" @click="emit('close')">
             <X :size="18"/>
           </button>
         </header>
 
         <ul v-if="items().length > 0" class="items">
           <li v-for="item in items()" :key="item.id">
-            <InlineEdit
-              :model-value="item.name"
-              type="text"
-              :maxlength="NAME_MAX_LENGTH"
-              emphasis
-              @update="handleUpdateName(item, $event as string)"
-            />
+            <InlineEdit :model-value="item.name" type="text" :maxlength="NAME_MAX_LENGTH" emphasis
+                        @update="handleUpdateName(item, $event as string)"/>
             <InlineEdit
               :model-value="displayQty(item).value"
               type="number"
@@ -118,22 +108,22 @@ async function handleDelete(item: ShoppingSetItem) {
               variant="muted"
               @update="handleUpdateQty(item, $event as number)"
             />
-            <button class="icon-btn danger" title="Usuń" @click="handleDelete(item)">
+            <button class="icon-btn danger" :title="t('common.delete')" @click="handleDelete(item)">
               <Trash2 :size="16"/>
             </button>
           </li>
         </ul>
-        <p v-else class="empty">Zestaw jest pusty. Dodaj pierwszą pozycję poniżej.</p>
+        <p v-else class="empty">{{ t('sets.editModal.empty') }}</p>
 
         <form class="add-form" @submit.prevent="handleAdd">
-          <input v-model="newName" type="text" placeholder="Nazwa" :maxlength="NAME_MAX_LENGTH" required/>
+          <input v-model="newName" type="text" :placeholder="t('common.name')" :maxlength="NAME_MAX_LENGTH" required/>
           <input v-model.number="newQty" type="number" min="0.01" step="0.01"/>
           <select v-model="newUnit">
             <option v-for="u in UNITS" :key="u" :value="u">{{ u }}</option>
           </select>
           <button type="submit" class="primary" :disabled="!newName.trim()">
             <Plus :size="14"/>
-            <span>Dodaj</span>
+            <span>{{ t('sets.editModal.add') }}</span>
           </button>
         </form>
       </div>

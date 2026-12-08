@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {useI18n} from 'vue-i18n'
 import MapUploader from './MapUploader.vue'
 
 defineProps<{ mapUrl: string | null }>()
@@ -6,16 +7,13 @@ const emit = defineEmits<{
   (e: 'upload', file: File): void
   (e: 'remove'): void
 }>()
+const {t} = useI18n()
 </script>
 
 <template>
   <section class="card">
-    <h2>Mapa sklepu</h2>
-    <MapUploader
-      :map-url="mapUrl"
-      @upload="emit('upload', $event)"
-      @remove="emit('remove')"
-    />
+    <h2>{{ t('stores.detail.mapHeading') }}</h2>
+    <MapUploader :map-url="mapUrl" @upload="emit('upload', $event)" @remove="emit('remove')"/>
   </section>
 </template>
 

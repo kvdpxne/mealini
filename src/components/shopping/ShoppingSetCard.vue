@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import {Package, Pencil, Trash2} from 'lucide-vue-next'
+import {List, Package, Pencil, Trash2} from 'lucide-vue-next'
 import type {ShoppingSet} from '@/types/database.types'
 
 defineProps<{ set: ShoppingSet; itemCount: number }>()
 const emit = defineEmits<{
   (e: 'apply'): void
+  (e: 'rename'): void
   (e: 'edit'): void
   (e: 'delete'): void
 }>()
@@ -21,8 +22,11 @@ const emit = defineEmits<{
     </div>
     <div class="actions">
       <button class="primary" @click="emit('apply')">Dodaj do listy</button>
-      <button class="icon-btn" title="Edytuj" @click="emit('edit')">
+      <button class="icon-btn" title="Zmień nazwę" @click="emit('rename')">
         <Pencil :size="16"/>
+      </button>
+      <button class="icon-btn" title="Zarządzaj pozycjami" @click="emit('edit')">
+        <List :size="16"/>
       </button>
       <button class="icon-btn danger" title="Usuń" @click="emit('delete')">
         <Trash2 :size="16"/>

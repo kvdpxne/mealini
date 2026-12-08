@@ -86,9 +86,15 @@ export const useShoppingSetsStore = defineStore('shoppingSets', () => {
     error.value = null
   }
 
+  async function createEmpty(householdId: string, name: string): Promise<string> {
+    const id = await shoppingSetsService.createEmpty(householdId, name)
+    await fetchSets(householdId)
+    return id
+  }
+
   return {
     sets, itemsBySetId, loading, error,
     fetchSets, fetchItems, saveCurrentList, applyToCurrentList,
-    rename, deleteSet, addItem, updateItem, deleteItem, clearError,
+    rename, createEmpty, deleteSet, addItem, updateItem, deleteItem, clearError,
   }
 })

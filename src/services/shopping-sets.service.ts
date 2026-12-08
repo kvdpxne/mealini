@@ -156,4 +156,22 @@ export const shoppingSetsService = {
     const {error} = await supabase.from('shopping_set_items').delete().eq('id', itemId)
     if (error) throw new Error(`Nie udało się usunąć pozycji: ${error.message}`)
   },
+
+  async createEmpty(householdId: string, name: string): Promise<string> {
+    const trimmed = name.trim()
+    if (!trimmed) throw new Error('Nazwa zestawu nie może być pusta.')
+    if (trimmed.length > 60) throw new Error('Nazwa może mieć maksymalnie 60 znaków.')
+
+    const { data, error } = await supabase
+      .from('shopping_sets')
+      .insert({ household_id: householdId, name: trimmed })
+      .select('id')
+      .single()
+
+    if (error) {
+      if (error.code === '23505') throw new Error('Zestaw o tej nazwie już istnieje.')
+      throw new Error(`Nie udało się utworzyć zestawu: ${error.message}`)
+    }
+    return data.id
+  },
 }
